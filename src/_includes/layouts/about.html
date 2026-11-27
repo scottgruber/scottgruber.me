@@ -1,0 +1,79 @@
+{% extends "layouts/base.html" %}
+
+{% block content %}
+
+<div class="layout" data-layout="notebook">
+
+<div class="margin-note">
+<p class="stamp">{% include "partials/logo.svg" %}</p>
+<p><span lang="zh-Hant">思高德</span> Sī Gāodé</p>
+<p>Los Angeles</p>
+</div>
+
+<header class="opener">
+<h1 class="opener-title">Scott Gruber</h1>
+<p class="opener-lede">I ride long distances, read about deep history, study Chinese and play guitar. I keep notes on all of it here.</p>
+</header>
+
+</div>
+
+<section class="layout" data-layout="notebook" aria-labelledby="about-riding">
+<div class="margin-note"><p><a href="/bike-tours/">Rides</a></p></div>
+<div class="statement">
+<h2 id="about-riding">Riding</h2>
+<p>I like endurance rides and bike touring. Around Los Angeles I ride road and gravel, solo and with friends, mostly in the Palisades and the Santa Monica Mountains, and along the Ballona bike path and the beach path down to Palos Verdes. I’m a member of <a href="https://www.rapha.cc/us/en/clubhouses/los-angeles">Rapha Cycling Club</a> and <a href="https://domestiquecyclingclub.com">Domestique Cycling Club</a>.</p>
+<p>For touring: in 2023 I rode around Taiwan, the <i>huandao</i> (<span lang="zh-Hant">環島</span>) that’s a rite of passage there. Since then I’ve ridden from Taipei to Sun Moon Lake, and down the California coast from Los Altos to Santa Monica. Each tour gets its own notebook, with maps, elevation and the places worth stopping.</p>
+</div>
+</section>
+
+<section class="layout" data-layout="notebook" aria-labelledby="about-reading">
+<div class="margin-note"><p><a href="/library/">Library</a></p></div>
+<div class="statement">
+<h2 id="about-reading">Reading</h2>
+<p>I read mostly history, from prehistory and ancient Rome to modern Europe, and every era of China and Taiwan, with music, sports, design and thrillers mixed in. I keep my highlights in Readwise and put the books I want to share on my <a href="/library/">library shelves</a>.</p>
+</div>
+</section>
+
+<section class="layout" data-layout="notebook" aria-labelledby="about-chinese">
+<div class="margin-note"><p><a href="/practice/chinese/">Chinese</a></p></div>
+<div class="statement">
+<h2 id="about-chinese">Chinese</h2>
+<p>I learn Chinese by making things with it. <a href="https://gardenofpoetry.org/">Garden of Poetry</a> is a site I built for learning classical poems by heart. My Chinese name, <span lang="zh-Hant">思高德</span>, is carved into the seal on every page.</p>
+</div>
+</section>
+
+<section class="layout" data-layout="notebook" aria-labelledby="about-guitar">
+<div class="margin-note"><p><a href="/practice/guitar/">Guitar</a></p></div>
+<div class="statement">
+<h2 id="about-guitar">Guitar</h2>
+<p>I’m learning classical guitar from <a href="https://www.derekgripper.com/guitar-lessons">Derek Gripper’s lessons</a> and the <a href="https://classical.guitarcorneracademy.com">Classical Guitar Corner Academy</a>, and from books like David Leisner’s <i>Playing With Ease</i>.</p>
+</div>
+</section>
+
+<section class="layout" data-layout="notebook" aria-labelledby="about-work">
+<div class="margin-note"><p><a href="/work/">Work</a></p></div>
+<div class="statement">
+<h2 id="about-work">Work</h2>
+<p>I design and build websites that are accessible, fast and easy for the people who run them to look after. By day that’s UCLA, for the <a href="https://www.ioes.ucla.edu">Institute of the Environment and Sustainability</a> and the <a href="https://www.physicalsciences.ucla.edu">Division of Physical Sciences</a>, where I’m also the accessibility officer. I co-chair UCLA UX and lead its year-long program on building accessible websites.</p>
+<p>The rest is freelance, including accessibility audits, and side projects like the <a href="/shengxiao/">Chinese zodiac</a>, plus <a href="https://canopystudio.cloud">Canopy Studio</a>, which I designed for my wife. I’m exploring how AI coding tools change the work of designers.</p>
+</div>
+</section>
+
+<section class="layout" data-layout="notebook" aria-labelledby="about-learning">
+<div class="margin-note"><p>Continuing education</p></div>
+<div>
+<h2 id="about-learning">Recent courses</h2>
+{% include "partials/courses.html" %}
+</div>
+</section>
+
+<section class="layout" data-layout="notebook" aria-labelledby="about-contact" id="contact">
+<div class="margin-note"><p>Contact</p></div>
+<div>
+<h2 id="about-contact">Get in touch</h2>
+{# TODO(Scott): choose a public contact: email, form or LinkedIn #}
+<p>Contact details are coming soon.</p>
+</div>
+</section>
+
+{% endblock %}

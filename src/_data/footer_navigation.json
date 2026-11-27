@@ -1,0 +1,8 @@
+{
+  "items": [
+    { "text": "Accessibility", "url": "/accessibility/" },
+    { "text": "Colophon", "url": "/colophon/" },
+    { "text": "Brand board", "url": "/brand/" },
+    { "text": "Feed", "url": "/feed.xml" }
+  ]
+}

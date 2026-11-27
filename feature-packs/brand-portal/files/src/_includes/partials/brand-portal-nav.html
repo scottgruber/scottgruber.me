@@ -1,0 +1,7 @@
+<nav aria-label="Brand portal sections">
+<ul class="brand-portal-nav">
+{% for item in collections.brandPortalPages %}
+<li><a href="{{ item.url }}"{% if item.url == page.url %} aria-current="page"{% endif %}>{{ item.data.portalNavLabel or item.data.title }}</a></li>
+{% endfor %}
+</ul>
+</nav>

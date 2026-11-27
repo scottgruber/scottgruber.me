@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1080" role="img" aria-labelledby="title desc">
+<title id="title">Square post template</title>
+<desc id="desc">Sample square social post placeholder.</desc>
+<rect width="1080" height="1080" fill="#f5f1e8"/>
+<rect x="72" y="72" width="936" height="936" rx="36" fill="#10243e"/>
+<text x="132" y="252" fill="#f5f1e8" font-family="Georgia, serif" font-size="96">Campaign message</text>
+<rect x="132" y="344" width="816" height="420" rx="28" fill="#c6e3de"/>
+<text x="132" y="850" fill="#f5f1e8" font-family="Arial, sans-serif" font-size="44">Keep the message brief, confident, and easy to scan.</text>
+</svg>

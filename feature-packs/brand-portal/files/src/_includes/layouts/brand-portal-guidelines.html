@@ -1,0 +1,112 @@
+{% extends "layouts/base.html" %}
+
+{% block content %}
+
+<div class="layout" data-layout="tbilisi">
+<div>
+
+{% include "partials/brand-portal-nav.html" %}
+
+<h1>{{ title }}</h1>
+
+{% if lede %}
+{{ lede | markdown | safe }}
+{% endif %}
+
+{{ content | safe }}
+
+{% if principles and principles.length %}
+<section>
+<h2>Brand principles</h2>
+<div class="brand-portal-grid" data-columns="3">
+{% for principle in principles %}
+<article class="brand-portal-card">
+<h3>{{ principle.title }}</h3>
+<p>{{ principle.text }}</p>
+</article>
+{% endfor %}
+</div>
+</section>
+{% endif %}
+
+{% if logoRules and logoRules.length %}
+<section>
+<h2>Logo guidance</h2>
+<div class="brand-portal-grid" data-columns="3">
+{% for rule in logoRules %}
+<article class="brand-portal-card">
+<h3>{{ rule.title }}</h3>
+<p>{{ rule.text }}</p>
+</article>
+{% endfor %}
+</div>
+</section>
+{% endif %}
+
+{% if colourPalette and colourPalette.length %}
+<section>
+<h2>Colour palette</h2>
+<ul class="brand-portal-swatch-list">
+{% for colour in colourPalette %}
+<li>
+<article class="brand-portal-swatch">
+<div class="brand-portal-swatch-preview" style="background-color: {{ colour.hex }};"></div>
+<h3>{{ colour.name }}</h3>
+<p class="brand-portal-meta">{{ colour.hex }}</p>
+<p>{{ colour.usage }}</p>
+</article>
+</li>
+{% endfor %}
+</ul>
+</section>
+{% endif %}
+
+{% if typeStyles and typeStyles.length %}
+<section>
+<h2>Typography</h2>
+<div class="brand-portal-grid" data-columns="3">
+{% for item in typeStyles %}
+<article class="brand-portal-card">
+<p class="brand-portal-meta">{{ item.role }}</p>
+<h3>{{ item.family }}</h3>
+<p>{{ item.notes }}</p>
+</article>
+{% endfor %}
+</div>
+</section>
+{% endif %}
+
+{% if (dos and dos.length) or (donts and donts.length) %}
+<section>
+<h2>Use and avoid</h2>
+<div class="brand-portal-grid" data-columns="2">
+{% if dos and dos.length %}
+<article class="brand-portal-card">
+<h3>Do</h3>
+<ul class="brand-portal-rule-list">
+{% for item in dos %}
+<li>{{ item }}</li>
+{% endfor %}
+</ul>
+</article>
+{% endif %}
+{% if donts and donts.length %}
+<article class="brand-portal-card">
+<h3>Don’t</h3>
+<ul class="brand-portal-rule-list">
+{% for item in donts %}
+<li>{{ item }}</li>
+{% endfor %}
+</ul>
+</article>
+{% endif %}
+</div>
+</section>
+{% endif %}
+
+<p><a class="btn" data-variant="s" href="/brand-portal/assets/">Browse asset downloads</a></p>
+
+</div>
+</div>
+
+{% endblock %}

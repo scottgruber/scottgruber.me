@@ -1,0 +1,47 @@
+{% extends "layouts/base.html" %}
+
+{% block content %}
+
+<div class="layout" data-layout="tbilisi">
+<div>
+
+{% include "partials/brand-portal-nav.html" %}
+
+<h1>{{ title }}</h1>
+
+{% if lede %}
+{{ lede | markdown | safe }}
+{% endif %}
+
+{{ content | safe }}
+
+{% if contactCards and contactCards.length %}
+<section>
+<h2>Contact routes</h2>
+<div class="brand-portal-grid" data-columns="3">
+{% for card in contactCards %}
+<article class="brand-portal-card">
+<h3>{{ card.title }}</h3>
+<p>{{ card.body }}</p>
+{% if card.linkLabel and card.linkUrl %}<p><a href="{{ card.linkUrl }}">{{ card.linkLabel }}</a></p>{% endif %}
+</article>
+{% endfor %}
+</div>
+</section>
+{% endif %}
+
+{% if requestSteps and requestSteps.length %}
+<section>
+<h2 id="request-steps">How to request something new</h2>
+<ol class="brand-portal-steps">
+{% for step in requestSteps %}
+<li>{{ step }}</li>
+{% endfor %}
+</ol>
+</section>
+{% endif %}
+
+</div>
+</div>
+
+{% endblock %}

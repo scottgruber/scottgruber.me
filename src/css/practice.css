@@ -1,0 +1,149 @@
+/* ==========================================================================
+PRACTICE
+The 田字格 practice grid for Chinese, the six-line tab staff for guitar.
+========================================================================== */
+
+.practice-opener .opener-title { font-stretch: 100%; }
+
+/* Hub: two practices, side by side */
+
+.items-practices {
+display: grid;
+gap: var(--grid-column-gap);
+grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+margin-block-end: var(--spacing-xl); }
+
+.item-practice {
+border-block-start: 2px solid var(--ink);
+color: var(--ink);
+display: grid;
+gap: var(--spacing-s);
+padding-block: var(--spacing-r);
+text-decoration: none; }
+
+.item-practice:visited { color: var(--ink); }
+
+.item-practice:hover,
+.item-practice:focus-visible {
+color: var(--ink);
+text-decoration: none; }
+
+.item-practice:hover .item-practice-title,
+.item-practice:focus-visible .item-practice-title {
+text-decoration: underline;
+text-decoration-color: var(--seal);
+text-decoration-thickness: 4px; }
+
+.item-practice-title {
+font-family: var(--font-family-alt);
+font-size: clamp(2.5rem, 1.5rem + 3.5vw, 4.5rem);
+font-stretch: 118%;
+font-weight: 800;
+letter-spacing: -.01em;
+line-height: 1;
+margin: 0; }
+
+.item-practice-meta {
+color: var(--color-text-muted);
+font-size: var(--font-size-s);
+max-inline-size: 36ch; }
+
+.practice-tianzige { margin-block-end: var(--spacing-s); }
+
+/* Six-line tab staff */
+
+.practice-tab {
+background-image: repeating-linear-gradient(to bottom, var(--rule-strong) 0, var(--rule-strong) 1px, transparent 1px, transparent .75rem);
+block-size: calc(.75rem * 5 + 1px);
+border-inline: 2px solid var(--ink);
+display: block;
+margin-block: var(--spacing-r) var(--spacing-s); }
+
+.practice-tab-large {
+background-image: repeating-linear-gradient(to bottom, var(--rule-strong) 0, var(--rule-strong) 1px, transparent 1px, transparent 1.25rem);
+block-size: calc(1.25rem * 5 + 1px);
+margin-block: 0 var(--spacing-r); }
+
+/* Chinese name in the practice grid */
+
+.chinese-name { margin-block: 0 var(--spacing-r); }
+
+.chinese-name span {
+font-size: clamp(2.5rem, 2rem + 2.5vw, 4.25rem);
+inline-size: clamp(4rem, 3rem + 4vw, 6.5rem); }
+
+/* Books from the library */
+
+.items-books {
+border-block-start: 2px solid var(--ink);
+list-style: none;
+margin: 0 0 var(--spacing-l);
+padding: 0; }
+
+.items-books > li::before { content: none; }
+
+.item-book {
+align-items: baseline;
+border-block-end: 1px solid var(--rule);
+column-gap: var(--spacing-r);
+display: flex;
+flex-wrap: wrap;
+margin: 0;
+padding-block: var(--spacing-s); }
+
+.item-book a {
+font-family: var(--font-family-alt);
+font-size: var(--font-size-m);
+font-weight: 700; }
+
+.item-book-author {
+color: var(--color-text-muted);
+font-size: var(--font-size-s); }
+
+.item-book-count {
+color: var(--seal);
+font-size: var(--font-size-s);
+margin-inline-start: auto; }
+
+/* Resources */
+
+.items-resources {
+border-block-start: 2px solid var(--ink);
+list-style: none;
+margin: 0 0 var(--spacing-l);
+padding: 0; }
+
+.items-resources > li::before { content: none; }
+
+.item-resource {
+border-block-end: 1px solid var(--rule-strong);
+column-gap: var(--grid-column-gap);
+display: grid;
+grid-template-columns: 7rem 1fr;
+margin: 0;
+padding-block: var(--spacing-r); }
+
+.item-resource-type {
+color: var(--seal);
+font-family: var(--font-family-alt);
+font-size: var(--font-size-s);
+font-stretch: var(--font-stretch-condensed);
+font-weight: 700;
+letter-spacing: .06em;
+padding-block-start: .3em;
+text-transform: uppercase; }
+
+.item-resource h3 {
+font-size: var(--font-size-l);
+margin-block-end: var(--spacing-xs); }
+
+.item-resource p { margin-block: 0; }
+
+/* An entry with a small book cover beside it */
+.entry-with-cover {
+align-items: start;
+display: grid;
+gap: var(--grid-column-gap);
+grid-template-columns: minmax(4.5rem, 7rem) 1fr; }
+
+.entry-cover { display: block; }

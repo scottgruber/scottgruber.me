@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-labelledby="title desc">
+<title id="title">LinkedIn preview</title>
+<desc id="desc">Preview image for the LinkedIn launch template.</desc>
+<rect width="640" height="360" fill="#10243e"/>
+<rect x="36" y="36" width="568" height="288" rx="24" fill="#f5f1e8"/>
+<text x="76" y="126" fill="#10243e" font-family="Georgia, serif" font-size="54">Launch headline</text>
+<text x="76" y="192" fill="#10243e" font-family="Arial, sans-serif" font-size="24">Supporting line and campaign cue</text>
+<rect x="76" y="236" width="178" height="56" rx="28" fill="#d67b5d"/>
+</svg>

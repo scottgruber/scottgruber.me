@@ -1,0 +1,90 @@
+{% extends "layouts/base.html" %}
+
+{% set groups = [
+  { key: "personal", label: "Side projects", note: "My own projects" },
+  { key: "freelance", label: "For clients", note: "Freelance" },
+  { key: "ucla", label: "UCLA", note: "The day job" }
+] %}
+{% set items = collections.caseStudiesItems %}
+
+{% block content %}
+
+<div class="layout" data-layout="notebook">
+<div class="margin-note">
+<p class="margin-zh" lang="zh-Hant">作品</p>
+<p><span class="data">{{ items.length }}</span> selected projects</p>
+<p>Craft CMS, WordPress, Squarespace, Eleventy and hand-built HTML</p>
+</div>
+<header class="opener work-opener">
+<h1 class="opener-title">Work</h1>
+<p class="opener-lede">{{ lede }}</p>
+</header>
+</div>
+
+<section class="layout" data-layout="notebook" aria-labelledby="work-services">
+<div class="margin-note">
+<p class="work-available">Open for freelance work</p>
+<p><a href="/about/#contact">Get in touch</a></p>
+</div>
+<div class="wide">
+<h2 class="running-head" id="work-services"><span>How I can help</span></h2>
+<ol class="items-services" role="list">
+{% for service in services %}
+<li class="item-service">
+<h3>{{ service.name }}</h3>
+<p>{{ service.summary }}</p>
+</li>
+{% endfor %}
+</ol>
+</div>
+</section>
+
+{% for group in groups %}
+{% set groupItems = items | whereData("group", group.key) %}
+{% if groupItems.length %}
+<section class="layout" data-layout="notebook" aria-labelledby="work-{{ group.key }}">
+
+<div class="margin-note">
+<p>{{ group.note }}</p>
+</div>
+
+<div class="wide">
+<h2 class="running-head" id="work-{{ group.key }}"><span>{{ group.label }}</span><span class="data">{{ groupItems.length }}</span></h2>
+
+<ol class="items-entries items-work" role="list">
+{% for item in groupItems %}
+{% set number = (items.indexOf(item) + 1) %}
+<li class="item-entry item-work">
+<span class="item-entry-number">No. {{ number | pad(3) }}</span>
+<div>
+<h3><a href="{{ item.url if item.url else item.data.url }}">{{ item.data.title }}</a>{% if item.data.titleZh %} <span lang="zh-Hant">{{ item.data.titleZh }}</span>{% endif %}</h3>
+<p>{{ item.data.summary | safe }}</p>
+<p class="item-work-meta">{% if item.data.role %}<span>{{ item.data.role }}</span>{% endif %}{% if item.data.platform %}<span>{{ item.data.platform }}</span>{% endif %}<span class="item-work-host">{{ item.data.url | host }}</span></p>
+</div>
+</li>
+{% endfor %}
+</ol>
+
+{% if group.key == "ucla" %}
+<h3 class="running-head"><span>Also at UCLA and partners</span><span class="data">{{ clients.ucla.length }}</span></h3>
+<ul class="items-clients" role="list">
+{% for client in clients.ucla %}
+<li class="item-client"><a href="{{ client.url }}">{{ client.name }}</a></li>
+{% endfor %}
+</ul>
+{% endif %}
+</div>
+
+</section>
+{% endif %}
+{% endfor %}
+
+<section class="layout" data-layout="notebook" aria-labelledby="work-learning">
+<div class="margin-note"><p>Continuing education</p></div>
+<div class="wide">
+<h2 class="running-head" id="work-learning"><span>Keeping current</span></h2>
+{% include "partials/courses.html" %}
+</div>
+</section>
+
+{% endblock %}

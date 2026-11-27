@@ -1,0 +1,12 @@
+---
+layout: layouts/library-book.html
+pagination:
+  data: library.books
+  size: 1
+  alias: book
+permalink: "/library/{{ book.slug }}/"
+pageStylesheet: library
+eleventyComputed:
+  title: "{{ book.title }}"
+  metaDesc: "Highlights from {{ book.title }}{% if book.author %} by {{ book.author }}{% endif %}, from Scott Gruber’s library."
+---

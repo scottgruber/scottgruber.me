@@ -1,0 +1,29 @@
+{#
+  A thread-bound Chinese book cover, ported from Garden of Poetry: indigo
+  cloth, white stitching on the binding edge, and a paper title slip (題簽)
+  with a double rule. Columns are stacks of one-character spans rather than
+  vertical writing mode, so the Kai glyphs center the same in every browser.
+
+  Usage: {% from "partials/book-cover.html" import bookCover %}
+         {{ bookCover("吟詩園", "聲入詩心", "古典詩歌") }}
+#}
+{% macro stack(text, cls) %}<span class="book-slip-stack {{ cls }}">{% for ch in text | list %}<span>{{ ch }}</span>{% endfor %}</span>{% endmacro %}
+
+{% macro bookCover(title, sideTop="", sideFoot="", extraClass="") %}
+{% set count = title | length %}{% set chars = count if count > 4 else 4 %}
+<span class="book-cover{% if extraClass %} {{ extraClass }}{% endif %}" lang="zh-Hant" style="--chars: {{ chars }}; --count: {{ count }}">
+<span class="book-slip">
+<span class="book-slip-frame">
+{% if sideTop or sideFoot %}
+<span class="book-slip-side">
+{{ stack(sideTop, "book-slip-side-top") }}
+{{ stack(sideFoot, "book-slip-side-foot") }}
+</span>
+{% endif %}
+<span class="book-slip-title">
+{{ stack(title, "book-slip-title-text") }}
+</span>
+</span>
+</span>
+</span>
+{% endmacro %}

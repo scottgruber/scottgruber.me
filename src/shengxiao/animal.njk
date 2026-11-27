@@ -1,0 +1,66 @@
+---
+layout: layouts/notebook.html
+pagination:
+  data: zodiac.animals
+  size: 1
+  alias: animal
+permalink: "/shengxiao/{{ animal.slug }}/"
+pageStylesheet: zodiac
+eleventyComputed:
+  title: "{{ animal.name }} · Chinese zodiac"
+  metaDesc: "The {{ animal.name }} in the Chinese zodiac: traits, compatibility and years."
+---
+{% set count = zodiac.animals.length %}
+{% set prev = zodiac.animals[(animal.order - 2 + count) % count] %}
+{% set next = zodiac.animals[animal.order % count] %}
+
+<article>
+<div class="layout" data-layout="notebook">
+
+<div class="margin-note zodiac-margin">
+<p><a href="/shengxiao/">Chinese zodiac</a></p>
+<p class="zodiac-margin-char" lang="zh-Hant">{{ animal.char }}</p>
+<p lang="zh-Latn-pinyin">{{ animal.pinyin }}</p>
+<p>No. <span class="data">{{ animal.order | pad(2) }}</span> of {{ count }}</p>
+{% if animal.current %}<p class="zodiac-margin-now">This year’s animal</p>{% endif %}
+</div>
+
+<header class="opener zodiac-opener">
+<h1 class="opener-title">{{ animal.name }}</h1>
+<p class="opener-lede">{{ animal.summary }}</p>
+</header>
+
+<figure class="aside-note zodiac-figure">
+<span class="zodiac-tile">{% include "zodiac/" + animal.slug + ".svg" %}</span>
+</figure>
+
+</div>
+
+<section class="layout" data-layout="notebook" aria-labelledby="zodiac-traits">
+<div class="margin-note"><p>Traits</p></div>
+<div class="zodiac-body">
+<h2 id="zodiac-traits" class="visually-hidden">Traits</h2>
+{% for para in animal.body %}<p>{{ para }}</p>{% endfor %}
+</div>
+</section>
+
+<section class="layout" data-layout="notebook" aria-labelledby="zodiac-years">
+<div class="margin-note"><p>Next in <span class="data">{{ animal.next }}</span></p></div>
+<div class="wide">
+<h2 class="running-head" id="zodiac-years"><span>{{ animal.name }} years</span><span class="data">{{ animal.years.length }}</span></h2>
+<ul class="items-years" role="list">
+{% for y in animal.years %}<li class="item-year{% if animal.current and y == zodiac.currentYear %} item-year-now{% endif %}"><span class="data">{{ y }}</span>{% if animal.current and y == zodiac.currentYear %} <span class="visually-hidden">(this year)</span>{% endif %}</li>{% endfor %}
+</ul>
+<p class="zodiac-note">Each year starts at the Lunar New Year, in late January or February, so an early-January birthday belongs to the year before.</p>
+</div>
+</section>
+
+</article>
+
+<nav class="layout" data-layout="notebook" aria-label="Other animals">
+<div class="margin-note"><p><a href="/shengxiao/">All twelve</a></p></div>
+<ul class="wide zodiac-pager" role="list">
+<li><span>Before</span> <a href="/shengxiao/{{ prev.slug }}/">{{ prev.name }} <span lang="zh-Hant">{{ prev.char }}</span></a></li>
+<li><span>After</span> <a href="/shengxiao/{{ next.slug }}/">{{ next.name }} <span lang="zh-Hant">{{ next.char }}</span></a></li>
+</ul>
+</nav>

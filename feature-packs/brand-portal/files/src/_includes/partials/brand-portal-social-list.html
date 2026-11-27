@@ -1,0 +1,21 @@
+{% if brandPortalSocialItems and brandPortalSocialItems.length %}
+<ul class="brand-portal-collection">
+{% for item in brandPortalSocialItems %}
+<li>
+<article class="brand-portal-download">
+{% if item.data.previewImage %}<img class="brand-portal-preview" src="{{ item.data.previewImage }}" alt="{{ item.data.title }} preview">{% endif %}
+<div>
+<ul aria-label="Social asset details" class="brand-portal-chips">
+{% if item.data.channel %}<li>{{ item.data.channel }}</li>{% endif %}
+{% if item.data.dimensions %}<li>{{ item.data.dimensions }}</li>{% endif %}
+</ul>
+<h3>{{ item.data.title }}</h3>
+{% if item.data.summary %}<p>{{ item.data.summary }}</p>{% endif %}
+{% if item.data.usageNotes %}<p class="brand-portal-supporting">{{ item.data.usageNotes }}</p>{% endif %}
+{% if item.data.file %}<p><a class="btn" data-variant="s" href="{{ item.data.file }}">{{ item.data.downloadLabel or "Download template" }}</a></p>{% endif %}
+</div>
+</article>
+</li>
+{% endfor %}
+</ul>
+{% endif %}

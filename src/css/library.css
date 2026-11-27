@@ -1,0 +1,211 @@
+/* ==========================================================================
+LIBRARY
+Shelves of spines, and books as pages of marked passages.
+========================================================================== */
+
+.library-opener .opener-title { font-stretch: 68%; }
+
+.library-sample {
+background-color: color-mix(in srgb, var(--ochre) 22%, transparent);
+border-inline-start: 3px solid var(--ochre);
+font-size: var(--font-size-s);
+max-inline-size: var(--measure);
+padding: var(--spacing-s) var(--spacing-r); }
+
+/* Reading now */
+
+.item-reading {
+align-items: start;
+border-block-start: 2px solid var(--ink);
+display: grid;
+gap: var(--grid-column-gap);
+grid-template-columns: minmax(5rem, 9rem) 1fr;
+margin-block-end: var(--spacing-l);
+padding-block-start: var(--spacing-r); }
+
+.item-reading-cover img {
+block-size: auto;
+box-shadow: 6px 6px 0 color-mix(in srgb, var(--indigo) 18%, transparent);
+display: block;
+inline-size: 100%; }
+
+.item-reading h3 {
+font-size: var(--font-size-2xl);
+margin-block-end: 0; }
+
+.item-reading h3 a { color: var(--ink); }
+
+.item-reading-author {
+color: var(--color-text-muted);
+font-family: var(--font-family-alt);
+font-stretch: var(--font-stretch-condensed);
+font-weight: 600;
+letter-spacing: .03em;
+margin-block: var(--spacing-xs) var(--spacing-r); }
+
+.item-reading-passage {
+border: 0;
+margin: 0;
+max-inline-size: var(--measure);
+padding: 0; }
+
+.item-reading-passage p {
+font-size: var(--font-size-m);
+line-height: 1.5; }
+
+.item-reading-passage footer {
+color: var(--color-text-muted);
+font-size: var(--font-size-s); }
+
+/* Shelves: books as spines. Thickness follows the number of highlights. */
+
+.items-spines {
+align-items: end;
+border-block-end: 6px solid var(--ink);
+display: flex;
+flex-wrap: wrap;
+gap: 4px;
+list-style: none;
+margin: 0 0 var(--spacing-xl);
+padding: 0 0 0 4px; }
+
+.items-spines > li::before { content: none; }
+
+.item-spine {
+block-size: var(--spine-height, 13rem);
+inline-size: var(--spine-width, 3.25rem);
+margin: 0;
+position: relative; }
+
+.item-spine a {
+--spine-ground: var(--indigo);
+--spine-text: var(--paper);
+background-color: var(--spine-ground);
+block-size: 100%; /* vertical-rl: block axis is horizontal, so this is the width */
+box-shadow: inset 0 3px 0 color-mix(in srgb, var(--paper) 35%, transparent), inset 0 -3px 0 color-mix(in srgb, var(--paper) 35%, transparent);
+color: var(--spine-text);
+display: flex;
+gap: var(--spacing-s);
+inline-size: 100%; /* and this is the height */
+justify-content: space-between;
+padding: var(--spacing-s) 0;
+text-decoration: none;
+transition: translate var(--animate-duration-faster) ease;
+writing-mode: vertical-rl; }
+
+.item-spine:nth-child(4n + 2) a { --spine-ground: var(--seal); }
+
+.item-spine:nth-child(4n + 3) a {
+--spine-ground: var(--ochre);
+--spine-text: #1d1b19; }
+
+.item-spine:nth-child(4n + 4) a { --spine-ground: var(--ink); }
+
+.item-spine a:visited { color: var(--spine-text); }
+
+.item-spine a:hover,
+.item-spine a:focus-visible {
+color: var(--spine-text);
+text-decoration: none;
+translate: 0 -.5rem; }
+
+.item-spine-title {
+font-family: var(--font-family-alt);
+font-size: var(--font-size-r);
+font-stretch: var(--font-stretch-condensed);
+font-weight: 700;
+letter-spacing: .02em;
+line-height: 1.1;
+text-transform: uppercase;
+white-space: nowrap; }
+
+.item-spine-author {
+flex-shrink: 0;
+font-family: var(--font-family-alt);
+font-size: var(--font-size-xs);
+font-stretch: var(--font-stretch-condensed);
+letter-spacing: .04em;
+opacity: .85;
+white-space: nowrap; }
+
+.item-spine-stamp {
+inset-block-start: -1.25rem;
+inset-inline-end: -.5rem;
+pointer-events: none;
+position: absolute; }
+
+.item-spine-stamp .seal { inline-size: 1.5rem; }
+
+/* Book page */
+
+.book-opener .opener-title {
+font-size: clamp(2.5rem, 1rem + 5vw, 6rem);
+font-stretch: 100%; }
+
+.book-cover {
+block-size: auto;
+box-shadow: 6px 6px 0 color-mix(in srgb, var(--indigo) 18%, transparent);
+display: block;
+inline-size: 7rem;
+margin-block-end: var(--spacing-r); }
+
+@media screen and (min-width: 64em) {
+.book-margin { margin-block-start: var(--spacing-xl); }
+
+.book-cover { margin-inline-start: auto; }
+
+.book-margin .stamp { margin-inline-start: auto; }
+}
+
+.items-highlights {
+border-block-start: 2px solid var(--ink);
+list-style: none;
+margin: 0 0 var(--spacing-l);
+padding: 0; }
+
+.items-highlights > li::before { content: none; }
+
+.item-highlight {
+border-block-end: 1px solid var(--rule-strong);
+margin: 0;
+padding-block: var(--spacing-r); }
+
+.item-highlight-location {
+color: var(--seal);
+font-size: var(--font-size-s);
+font-weight: 700;
+margin-block: 0 var(--spacing-xs); }
+
+/* A highlighter stripe down the passage, rather than marking every word */
+.item-highlight blockquote {
+border: 0;
+border-inline-start: 4px solid var(--ochre);
+margin: 0;
+padding: 0 0 0 var(--spacing-r); }
+
+.item-highlight blockquote p {
+font-size: var(--font-size-r);
+line-height: 1.6;
+margin-block: 0 var(--spacing-s);
+max-inline-size: var(--measure); }
+
+.item-highlight-note {
+border-inline-start: 2px solid var(--seal);
+font-size: var(--font-size-s);
+margin-block: var(--spacing-s) 0;
+max-inline-size: var(--measure);
+padding-inline-start: var(--spacing-s); }
+
+.item-highlight-note-label {
+color: var(--seal);
+font-family: var(--font-family-alt);
+font-stretch: var(--font-stretch-condensed);
+font-weight: 700;
+letter-spacing: .08em;
+margin-inline-end: var(--spacing-xs);
+text-transform: uppercase; }
+
+.book-note {
+font-size: var(--font-size-m);
+line-height: 1.5;
+max-inline-size: var(--measure); }

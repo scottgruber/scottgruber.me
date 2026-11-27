@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" role="img" aria-labelledby="title desc">
+<title id="title">Instagram story template</title>
+<desc id="desc">Sample Instagram story placeholder.</desc>
+<rect width="1080" height="1920" fill="#10243e"/>
+<rect x="72" y="72" width="936" height="1776" rx="36" fill="#f5f1e8"/>
+<text x="132" y="284" fill="#10243e" font-family="Georgia, serif" font-size="112">Story title</text>
+<rect x="132" y="420" width="816" height="720" rx="28" fill="#c6e3de"/>
+<text x="132" y="1288" fill="#10243e" font-family="Arial, sans-serif" font-size="48">Use this area for a short supporting message and simple campaign cue.</text>
+<rect x="132" y="1540" width="360" height="96" rx="48" fill="#d67b5d"/>
+<text x="312" y="1598" fill="#10243e" font-family="Arial, sans-serif" font-size="40" text-anchor="middle">Swipe action</text>
+</svg>

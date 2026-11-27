@@ -1,0 +1,21 @@
+{# Resources from src/_data/practice-resources.csv: pass `practiceKey` #}
+{% set resources = practiceResources | where("practice", practiceKey) %}
+{% if resources.length %}
+<section class="layout" data-layout="notebook" aria-labelledby="resources-{{ practiceKey }}">
+<div class="margin-note"><p>{% if practiceKey == "guitar" %}Who I learn from{% else %}What I use{% endif %}</p></div>
+<div class="wide">
+<h2 class="running-head" id="resources-{{ practiceKey }}"><span>{% if practiceKey == "guitar" %}Teachers{% else %}Resources and communities{% endif %}</span><span class="data">{{ resources.length }}</span></h2>
+<ul class="items-resources" role="list">
+{% for r in resources %}
+<li class="item-resource">
+<span class="item-resource-type">{{ r.type }}</span>
+<div>
+<h3>{% if r.url %}<a href="{{ r.url }}">{{ r.name }}</a>{% else %}{{ r.name }}{% endif %}</h3>
+{% if r.note %}<p>{{ r.note }}</p>{% endif %}
+</div>
+</li>
+{% endfor %}
+</ul>
+</div>
+</section>
+{% endif %}

@@ -1,0 +1,69 @@
+---
+layout: layouts/notebook.html
+title: Accessibility
+metaDesc: The accessibility statement for scottgruber.me, covering the standard it aims for, how it’s tested, and its known limits.
+permalink: /accessibility/
+pageStylesheet: statement
+---
+{% set audit = a11yAudit %}
+
+<div class="layout" data-layout="notebook">
+<div class="margin-note">
+<p class="margin-zh" lang="zh-Hant">無障礙</p>
+<p>Statement</p>
+<p>Last reviewed <time datetime="{{ audit.date }}">{{ audit.date | dateFilter("d LLLL yyyy") }}</time></p>
+</div>
+<header class="opener">
+<h1 class="opener-title">Accessibility</h1>
+<p class="opener-lede">By day I’m an accessibility officer, so this site is held to the standard I ask of others: WCAG 2.2 at Level AA.</p>
+</header>
+</div>
+
+<section class="layout" data-layout="notebook" aria-labelledby="a11y-built">
+<div class="margin-note"><p>No. 01</p></div>
+<div class="statement">
+<h2 id="a11y-built">What’s built in</h2>
+<ul>
+<li>Semantic HTML with landmarks, one <code>h1</code> per page and headings in order.</li>
+<li>A skip link as the first thing you reach by keyboard, and a clear seal-red focus ring on every link and button.</li>
+<li>Text and background colors that pass AA in both the light and dark themes. Every pair is checked on each build; see the <a href="/brand/#palette-heading">brand board</a>.</li>
+<li>Links inside sentences are underlined, so they never rely on color alone.</li>
+<li>Chinese is marked with <code>lang="zh-Hant"</code>, so screen readers switch voices and it’s set in a Kai typeface.</li>
+<li>Your system’s light or dark setting is followed, and a toggle in the footer lets you override it. Motion stops when you ask for reduced motion.</li>
+<li>Route maps have text alternatives naming the route, and the stats beside them are plain text.</li>
+<li>Everything can be read with JavaScript turned off. The only script runs the theme toggle.</li>
+</ul>
+</div>
+</section>
+
+<section class="layout" data-layout="notebook" aria-labelledby="a11y-tested">
+<div class="margin-note"><p>No. 02</p></div>
+<div class="statement">
+<h2 id="a11y-tested">How it’s tested</h2>
+<p>On <time datetime="{{ audit.date }}">{{ audit.date | dateFilter("d LLLL yyyy") }}</time>, {{ audit.pages.length }} pages were checked with {{ audit.tool }} against {{ audit.rules }}, in both themes. The result was {{ audit.violations }} violations, after fixing these:</p>
+<ul>
+{% for fix in audit.fixed %}<li>{{ fix }}.</li>{% endfor %}
+</ul>
+<p>Keyboard checks covered the skip link, the navigation and the focus ring. Automated tools catch only part of what matters, so a full pass with VoiceOver is still to come.</p>
+</div>
+</section>
+
+<section class="layout" data-layout="notebook" aria-labelledby="a11y-limits">
+<div class="margin-note"><p>No. 03</p></div>
+<div class="statement">
+<h2 id="a11y-limits">Known limits</h2>
+<ul>
+<li>The <a href="/bike-tours/">bike tour notebooks</a> are older, separate sites. They haven’t had the same review yet.</li>
+<li>Book covers in the library are decorative, because each book’s title and author sit next to them as text.</li>
+<li>Links to other sites go to pages I don’t control.</li>
+</ul>
+</div>
+</section>
+
+<section class="layout" data-layout="notebook" aria-labelledby="a11y-feedback">
+<div class="margin-note"><p>No. 04</p></div>
+<div class="statement">
+<h2 id="a11y-feedback">Tell me</h2>
+<p>If something here gets in your way, I want to know. Please <a href="/about/#contact">get in touch</a> and say which page and what happened. I’ll fix it or find another way to get you the content.</p>
+</div>
+</section>

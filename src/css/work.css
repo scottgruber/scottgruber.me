@@ -1,0 +1,47 @@
+/* ==========================================================================
+WORK
+========================================================================== */
+
+.work-opener .opener-title { font-stretch: 125%; }
+
+.items-work { margin-block-end: var(--spacing-l); }
+
+.item-work h3 a {
+color: var(--ink);
+text-decoration: none; }
+
+.item-work h3 a:hover,
+.item-work h3 a:focus-visible {
+text-decoration: underline;
+text-decoration-color: var(--seal);
+text-decoration-thickness: 2px; }
+
+.item-work p { max-inline-size: var(--measure); }
+
+.item-work-meta {
+color: var(--color-text-muted);
+display: flex;
+flex-wrap: wrap;
+font-family: var(--font-family-alt);
+font-size: var(--font-size-s);
+font-stretch: var(--font-stretch-condensed);
+gap: .25rem var(--spacing-r);
+letter-spacing: .03em;
+margin-block-start: var(--spacing-xs) !important; }
+
+.item-work-host { color: var(--indigo); }
+
+.items-clients {
+column-gap: var(--grid-column-gap);
+columns: 2 16rem;
+list-style: none;
+margin: 0 0 var(--spacing-l);
+padding: 0; }
+
+.items-clients > li::before { content: none; }
+
+.item-client {
+border-block-end: 1px solid var(--rule);
+break-inside: avoid;
+margin: 0;
+padding-block: var(--spacing-xs); }

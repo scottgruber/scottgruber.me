@@ -1,0 +1,9 @@
+{# Recent courses from src/_data/learning.json #}
+<ul class="items-courses" role="list">
+{% for course in learning.courses %}
+<li class="item-course">
+<span class="item-course-topic">{{ course.topic }}</span>
+<span>{% if course.url %}<a href="{{ course.url }}">{{ course.title }}</a>{% else %}{{ course.title }}{% endif %}{% if course.provider %}<span class="item-course-provider">, {{ course.provider }}</span>{% endif %}{% if course.when %}<span class="item-course-when"> · {{ course.when }}</span>{% endif %}</span>
+</li>
+{% endfor %}
+</ul>

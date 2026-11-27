@@ -1,0 +1,66 @@
+---
+layout: layouts/notebook.html
+title: Chinese
+metaDesc: How Scott Gruber is learning Chinese, through classical poems, design projects, a ride around Taiwan and books.
+permalink: /practice/chinese/
+pageStylesheet: practice
+---
+{% from "partials/book-cover.html" import bookCover %}
+<div class="layout" data-layout="notebook">
+<div class="margin-note">
+<p class="margin-zh" lang="zh-Hant">中文</p>
+<p><a href="/practice/">Practice</a></p>
+<p>My Chinese name, <span lang="zh-Hant">思高德</span>, is carved into the seal on every page</p>
+</div>
+<header class="opener practice-opener">
+<h1 class="opener-title">Chinese</h1>
+<p class="tianzige chinese-name" lang="zh-Hant"><span>思</span><span>高</span><span>德</span></p>
+<p class="opener-lede">I learn Chinese by making things with it: a site for memorizing classical poems, a zodiac drawn in SVG, and a bilingual memoir site I designed for my wife. And in 2023 I rode around Taiwan, the <i>huandao</i> that’s a rite of passage there.</p>
+</header>
+</div>
+
+<section class="layout" data-layout="notebook" aria-labelledby="chinese-projects">
+<div class="margin-note"><p>Made while learning</p></div>
+<div class="wide">
+<h2 class="running-head" id="chinese-projects"><span>Projects</span></h2>
+<ol class="items-entries" role="list">
+<li class="item-entry">
+<span class="item-entry-number">No. 01</span>
+<div class="entry-with-cover">
+<a class="entry-cover" href="https://gardenofpoetry.org/" tabindex="-1" aria-hidden="true">{{ bookCover("吟詩園", "聲入詩心", "古典詩歌") }}</a>
+<div>
+<h3><a href="https://gardenofpoetry.org/">Garden of Poetry</a> <span lang="zh-Hant">吟詩園</span></h3>
+<p>Classical Chinese poems to learn by heart, with pronunciation, recitation, traditional and simplified scripts side by side, and calligraphy practice sheets.</p>
+</div>
+</div>
+</li>
+<li class="item-entry">
+<span class="item-entry-number">No. 02</span>
+<div class="entry-with-cover">
+<a class="entry-cover" href="/shengxiao/" tabindex="-1" aria-hidden="true"><span class="zodiac-tile">{% include "zodiac/" + zodiac.current.slug + ".svg" %}</span></a>
+<div>
+<h3><a href="/shengxiao/">Chinese zodiac</a> <span lang="zh-Hant">生肖</span></h3>
+<p>The twelve animals, each drawn in SVG, with their traits and years. This is the year of the {{ zodiac.current.name }} (<span lang="zh-Hant">{{ zodiac.current.char }}</span>).</p>
+</div>
+</div>
+</li>
+<li class="item-entry">
+<span class="item-entry-number">No. 03</span>
+<div>
+<h3><a href="/bike-tours/2023/taiwan-huandao/">Riding around Taiwan</a> <span lang="zh-Hant">環島</span></h3>
+<p>In Taiwan, riding all the way around the island, <i>huandao</i>, is a rite of passage. I made mine in November 2023: nine days and 618 miles.</p>
+</div>
+</li>
+<li class="item-entry">
+<span class="item-entry-number">No. 04</span>
+<div>
+<h3><a href="https://canopystudio.cloud">Canopy Studio</a> <span lang="zh-Hant">苍穹</span></h3>
+<p>My wife’s site: a bilingual home for family memoirs, starting with <span lang="zh-Hant">榕城君子王孝泉</span>, A Gentleman from Banyan City. I designed it for her.</p>
+</div>
+</li>
+</ol>
+</div>
+</section>
+
+{% set shelfKey = "china" %}{% include "partials/practice-books.html" %}
+{% set practiceKey = "chinese" %}{% include "partials/practice-resources.html" %}

@@ -1,0 +1,61 @@
+# scottgruber.me
+
+Personal site on Eleventy 3, built from Andy Clarke's "Eleventy in a Box" boilerplate. Brand direction: "field notebook + seal". The plan and brand board live at `/brand/` (`src/brand.njk`).
+
+## Commands
+
+- `npm start`: dev server at http://localhost:8080
+- `npm run build`: clean production build to `dist/`
+- `npm run check:css`: boilerplate CSS conventions
+- `npm run check:contrast`: every brand text pair must pass WCAG AA (palette in `src/_data/palette.js`)
+
+## Structure
+
+- Input `src/`, output `dist/`. Apache serves `dist/`.
+- `bike-tours/` holds standalone microsites, **copied through unchanged** (see `.eleventy.js`). Don’t template or minify them; `scripts/minify-dist-css.js` only touches `dist/css/`.
+- The zodiac (`/shengxiao/`) is built from `src/_data/zodiacAnimals.json` (text), `src/_data/zodiac.js` (years and the current animal; add Lunar New Year dates as years pass) and `src/_includes/zodiac/*.svg` (artwork). The original pages are archived, untracked, in `design-ref/shengxiao-original/`.
+- Brand layer: `src/css/notebook.css`, on top of the boilerplate's `src/css/critical.css` tokens. Per-page sheets load through `pageStylesheet` front matter.
+- Grid: the boilerplate's 4+5 compound grid (`--grid-4-5`), never a 12-column grid. `data-layout="notebook"` puts `.margin-note` in `a1 / b2` and the body in `a2 / a4`.
+- Palette values live in two places, `critical.css` and `src/_data/palette.js`. Keep them in step.
+
+## House rules (from the boilerplate's AGENTS.md, with one change)
+
+- **American English**, not British. This overrides AGENTS.md.
+- Semantic HTML, plain CSS, vanilla JS, inline SVG.
+- CSS: alphabetical properties, no indentation, closing brace on the last property line, individual transform properties, shallow selectors.
+- Parent-based class names (`items-entries` / `item-entry`), not BEM.
+- Sentence-case headings. Curly quotes in copy.
+- Respect `prefers-reduced-motion`. Put `lang="zh-Hant"` on every Chinese run.
+
+## Library (Readwise)
+
+- `src/_data/library.js` reads the Readwise export API when `READWISE_TOKEN` is set in `.env` (see `.env.example`). Responses are cached for a day in `.cache/`.
+- Only books tagged `publish` in Readwise appear. `reading` puts a book under "Reading now", `finished` stamps it with the seal, and `shelf-<name>` picks its shelf: history, china, ideas, nature, design, music, cycling, fiction (aliases such as prehistory, thrillers and sport also work). The `shelf` column in `src/_data/library-shelves.csv` overrides tags.
+- Paper books with no Readwise highlights go in `src/_data/library-books.csv` (title, author, shelf, status, note, cover). They're always published, with the note in place of highlights.
+- With no token, dev builds use the sample exports in `src/notes/` and show a "Sample data" notice; production builds show an empty library. Build production locally, where the token is, and deploy only `dist/`.
+
+## Practice
+
+- `/practice/`, `/practice/chinese/` and `/practice/guitar/` list books from the library's `china` and `music` shelves automatically.
+- Resources and communities come from `src/_data/practice-resources.csv` (columns: practice, type, name, url, note; practice is `chinese` or `guitar`). The section stays hidden until the file has rows.
+
+## Writing
+
+- Posts are Markdown in `src/posts/`, named `YYYY-MM-DD-slug.md`, and published at `/writing/<slug>/`. Start from the draft `src/posts/2026-11-27-how-to-write-a-post.md`.
+- `draft: true` shows a post in dev builds only. Topics come from `src/_data/topics.json`, and each topic has a page at `/writing/tag/<topic>/`.
+- `src/filters/date-filter.js` formats dates in UTC, because Eleventy reads front-matter dates as UTC midnight.
+
+## Now
+
+- `/now/` is `src/now.md`: a Markdown narrative. Update `updated:` in its front matter when you edit it.
+- The short "Currently" list on the home page comes from `src/_data/now.json` and links to `/now/`.
+
+## Rides (Strava)
+
+- "Around Los Angeles" on `/bike-tours/` comes from `src/_data/localRides.js`, which reads the Strava API at build time. It needs `STRAVA_CLIENT_ID`, `STRAVA_CLIENT_SECRET` and `STRAVA_REFRESH_TOKEN` in `.env`.
+- The refresh token must have the `activity:read` scope; the one on Strava's API settings page only has `read`. Get one by authorizing at `https://www.strava.com/oauth/authorize?client_id=ID&response_type=code&redirect_uri=http://localhost&approval_prompt=force&scope=activity:read`, then exchanging the `code` at `https://www.strava.com/oauth/token` with `grant_type=authorization_code`.
+- Strava rotates refresh tokens. The newest is kept in `.cache/strava-token.json`, tied to the `.env` token it came from, so a new `.env` token always takes over.
+- Loops and landmarks live in `src/_data/ride-loops.json`. Landmarks must be public places, never near home. Each drawn route drops its first and last `trimMiles`. No dates, times or start points are published; "big days" show only the month.
+- Responses are cached for a day; `npm run rides:refresh` skips the cache.
+- Each successful fetch saves `snapshots/local-rides.json` (committed; page data only, no coordinates or dates). Without credentials, or if Strava fails, the build uses that snapshot.
+- `STRAVA_FIXTURE=/path/to/activities.json` builds from a saved activity list instead of the API, for testing.

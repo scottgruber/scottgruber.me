@@ -1,0 +1,134 @@
+[
+  {
+    "slug": "shu",
+    "order": 1,
+    "name": "Rat",
+    "char": "鼠",
+    "pinyin": "shǔ",
+    "summary": "You are ambitious yet honest. Prone to spend freely. Seldom makes lasting friendships. Most compatible with dragons and monkeys. Least compatible with horses.",
+    "body": [
+      "Personality traits for the people born in the year of the Rat are intelligent, charming, quick-witted, practical, ambitious, and good at economizing as well as social activities. The weaknesses are that the Rats are likely to be timid, stubborn, wordy, greedy, devious, too eager for power and love to gossip. Ranking the first in the Chinese zodiac, rat represents wisdom."
+    ]
+  },
+  {
+    "slug": "niu",
+    "order": 2,
+    "name": "Ox",
+    "char": "牛",
+    "pinyin": "niú",
+    "summary": "Bright, patient and inspiring to others. You can be happy by yourself yet make an outstanding parent. Marry a snake or rooster. A goat will bring trouble.",
+    "body": [
+      "People under the sign of the Ox are usually hard working, honest, creative, ambitious, cautious, patient and handle things steadily. On the negative side, Ox people might be stubborn, narrow-minded, indifferent, prejudiced, slow and not good at communication. Ox is a symbol of diligence in Chinese culture."
+    ]
+  },
+  {
+    "slug": "hu",
+    "order": 3,
+    "name": "Tiger",
+    "char": "虎",
+    "pinyin": "hǔ",
+    "summary": "Tiger people are aggressive, courageous, candid and sensitive. Look to the horse and dog for happiness. Beware of the monkey.",
+    "body": [
+      "People born in the year of the Tiger are friendly, brave, competitive, charming and endowed with good luck and authority. With indomitable fortitude and great confidence, the tiger people can be competent leaders. On the other side, they are likely to be impetuous, irritable, overindulged and love to boast to others. Ranking as the third animal in the Chinese zodiac, Tigers are the symbol of brave."
+    ]
+  },
+  {
+    "slug": "tu",
+    "order": 4,
+    "name": "Rabbit",
+    "char": "兔",
+    "pinyin": "tù",
+    "summary": "Luckiest of all signs, you are also talented and articulate. Affectionate, yet shy, you seek peace throughout your life. Marry a sheep or Pg. Your opposite is the rooster.",
+    "body": [
+      "It has the fourth position in the Chinese Zodiac. People born under the sign of the Rabbit are kind-hearted, friendly, intelligent, cautious, skillful, gentle, quick and live long. They dislike fighting and like to find solutions through compromise and negotiation. On the negative side, Rabbit people have the potential to be superficial, stubborn, melancholy and overly-discreet. Rabbit represents longevity, discretion and good luck."
+    ]
+  },
+  {
+    "slug": "long",
+    "order": 5,
+    "name": "Dragon",
+    "char": "龍",
+    "pinyin": "lóng",
+    "summary": "You are eccentric and your life complex. You have a very passionate nature and abundant health. Marry a monkey or rate late in life. Avoid the dog.",
+    "body": [
+      "It has the fifth position among the Chinese zodiac animals. People born in the year of the Dragon are powerful, kind-hearted, successful, innovative, brave, healthy courageous and enterprising. However, they tend to be conceited, scrutinizing, tactless, quick-tempered and over-confident. As the symbol of Chinese nation, dragon represents authority and good fortune."
+    ]
+  },
+  {
+    "slug": "she",
+    "order": 6,
+    "name": "Snake",
+    "char": "蛇",
+    "pinyin": "shé",
+    "summary": "Wise and intense with a tendency towards physical beauty. Vain and high tempered. The pig is your enemy. The rooster or ox are your best signs.",
+    "body": [
+      "Some of the positive characteristics of the people born in the year of the Snake are wise, discreet, agile, attractive and full of sympathy. On the other hand, there is a tendency for them to be lazy, greedy, arrogant and indulging in self-admiration. A snake is regarded to be flexible."
+    ]
+  },
+  {
+    "slug": "ma",
+    "order": 7,
+    "name": "Horse",
+    "char": "馬",
+    "pinyin": "mǎ",
+    "summary": "Popular and attractive to the opposite sex. You are often ostentatious and impatient. You need people. Marry a dog or a tiger early, but never a rat.",
+    "body": [
+      "Horse is regarded to be pliable. Some of the positive characteristics of the people born in the Year of the Horse are wise, discreet, agile, attractive and full of sympathy. On the other hand, there is a tendency for them to be lazy, greedy, arrogant and indulging in self-admiration. Among the Chinese Zodiac animals, Horse has the sixth position."
+    ]
+  },
+  {
+    "slug": "yang",
+    "order": 8,
+    "name": "Goat",
+    "char": "羊",
+    "pinyin": "yáng",
+    "summary": "Elegant and creative, you are timid and prefer anonymity. You are most compatible with pigs and rabbits but never an ox.",
+    "body": [
+      "People born in the year of the Sheep are polite, mild mannered, shy, imaginative, determined and have good taste. On the negative side, they are sometimes pessimistic, unrealistic, short-sighted and slow in behavior. Ranking the eighth position of all the animals in Chinese zodiac, Goat represents solidarity, harmony and calmness."
+    ]
+  },
+  {
+    "slug": "hou",
+    "order": 9,
+    "name": "Monkey",
+    "char": "猴",
+    "pinyin": "hóu",
+    "summary": "You are very intelligent and are able to influence people. An enthusiastic achiever, you are easily discouraged and confused. Avoid tigers. Seek a dragon or a rat.",
+    "body": [
+      "They are cheerful and energetic by nature and usually represent flexibility. People under the sign of the Monkey are wise, intelligent, confident, charismatic, loyal, inventive and have leadership. The weaknesses of the Monkeys are being egotistical, arrogant, crafty, restless and snobbish. Monkey ranks ninth position in the Chinese Zodiac."
+    ]
+  },
+  {
+    "slug": "ji",
+    "order": 10,
+    "name": "Rooster",
+    "char": "雞",
+    "pinyin": "jī",
+    "summary": "A pioneer in spirit, you are devoted to work and quest after knowledge. You are selfish and eccentric. Rabbits are trouble. Snakes and ox are fine.",
+    "body": [
+      "In Chinese culture, Rooster represents fidelity and punctuality, for it wakes people up on time. People born in the year of the Rooster are beautiful, kind-hearted, hard-working, courageous, independent, humorous and honest. They like to keep home neat and organized. On the other side, they might be arrogant, self-aggrandizing, persuasive to others and wild as well as admire things or persons blindly. Rooster ranks the tenth among the Chinese zodiac animals."
+    ]
+  },
+  {
+    "slug": "gou",
+    "order": 11,
+    "name": "Dog",
+    "char": "狗",
+    "pinyin": "gǒu",
+    "summary": "Loyal and honest you work well with others. Generous yet stubborn and often selfish. Look to the horse or tiger. Watch out for dragons.",
+    "body": [
+      "People born in the Year of the Dog possess the best traits of human nature. They are honest, friendly, faithful, loyal, smart, straightforward, venerable and have a strong sense of responsibility. On the negative side, they are likely to be self-righteous, cold, terribly stubborn, slippery, critical of others and not good at social activities. Ranking as the eleventh animal in Chinese zodiac, Dog is the symbol of loyalty and honesty."
+    ]
+  },
+  {
+    "slug": "zhu",
+    "order": 12,
+    "name": "Pig",
+    "char": "豬",
+    "pinyin": "zhū",
+    "summary": "Noble and chivalrous. Your friends will be lifelong, yet you are prone to marital strife. Avoid other pigs. Marry a rabbit or a lamb.",
+    "body": [
+      "Personality traits of the people born under the sign of the Pig are happy, easygoing, honest, trusting, educated, sincere and brave. The possible dark sides the Pig people are stubbornness, naive, over-reliant, self-indulgent, easy to anger and materialistic. They are sometimes regarded as being lazy. Occupying the last position in 12 Chinese Zodiac animals, Pig is mild and a lucky animal representing carefree fun, good fortune and wealth."
+    ]
+  }
+]

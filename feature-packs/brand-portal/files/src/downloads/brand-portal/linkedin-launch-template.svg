@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 627" role="img" aria-labelledby="title desc">
+<title id="title">LinkedIn launch template</title>
+<desc id="desc">Sample LinkedIn launch card placeholder.</desc>
+<rect width="1200" height="627" fill="#10243e"/>
+<rect x="56" y="56" width="1088" height="515" rx="28" fill="#f5f1e8"/>
+<text x="112" y="186" fill="#10243e" font-family="Georgia, serif" font-size="84">Launch headline</text>
+<text x="112" y="276" fill="#10243e" font-family="Arial, sans-serif" font-size="36">One supporting line keeps the message clear and easy to share.</text>
+<rect x="112" y="416" width="244" height="76" rx="38" fill="#d67b5d"/>
+<text x="234" y="463" fill="#10243e" font-family="Arial, sans-serif" font-size="30" text-anchor="middle">Call to action</text>
+</svg>

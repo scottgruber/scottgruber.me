@@ -1,0 +1,44 @@
+[
+  {
+    "key": "pacific-coast-2026",
+    "title": "Pacific Coast",
+    "year": 2026,
+    "dates": "Sep 5–12, 2026",
+    "url": "/bike-tours/pacific-coast/2026/",
+    "route": "Los Altos to Santa Monica",
+    "start": "Los Altos",
+    "end": "Santa Monica",
+    "miles": 479,
+    "days": 8,
+    "summary": "Eight days down the California coast, from Los Altos through Santa Cruz, Monterey and the Salinas Valley to Paso Robles, Solvang, Ventura and Santa Monica. Each day has a map, an elevation profile, food stops and live air quality.",
+    "subtitle": "Los Altos to Santa Monica"
+  },
+  {
+    "key": "taipei-sun-moon-lake-2024",
+    "title": "Taipei to Sun Moon Lake",
+    "zh": "臺北 → 日月潭",
+    "year": 2024,
+    "url": "/bike-tours/2024/taipei-sun-moon-lake/",
+    "route": "Taipei to Sun Moon Lake",
+    "start": "Taipei",
+    "end": "Sun Moon Lake",
+    "miles": 238.5,
+    "days": 5,
+    "extra": "plus four day trips",
+    "summary": "Five days from Taipei into the mountains of central Taiwan, ending at Sun Moon Lake, with four day trips. Each day has its route, elevation and climbs."
+  },
+  {
+    "key": "taiwan-huandao-2023",
+    "title": "Cycling around Taiwan",
+    "zh": "環島",
+    "year": 2023,
+    "dates": "Nov 10–18, 2023",
+    "url": "/bike-tours/2023/taiwan-huandao/",
+    "route": "Around the island",
+    "start": "Taipei",
+    "end": "Taipei",
+    "miles": 618,
+    "days": 9,
+    "summary": "Huandao, the ride around the whole island, is a rite of passage in Taiwan. Mine took nine days and 618 miles. The notebook has the story in English and Chinese, photos, maps and a glossary."
+  }
+]

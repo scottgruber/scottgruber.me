@@ -1,0 +1,178 @@
+/* ==========================================================================
+WRITING
+A plain notebook page: the typography does the work.
+========================================================================== */
+
+.writing-opener .opener-title { font-stretch: 118%; }
+
+.writing-topics ul {
+list-style: none;
+margin: 0;
+padding: 0; }
+
+.writing-topics li {
+margin: 0 0 var(--spacing-xs); }
+
+.writing-topics li::before { content: none; }
+
+.writing-empty {
+color: var(--color-text-muted);
+min-block-size: 9.6rem;
+padding-block-start: var(--spacing-xs); }
+
+.writing-empty p {
+font-size: var(--font-size-m);
+margin: 0; }
+
+/* Index entries: the date takes the number column */
+
+.items-posts .item-entry {
+grid-template-columns: 6.5rem 1fr; }
+
+.item-post h3 a {
+color: var(--ink);
+text-decoration: none; }
+
+.item-post h3 a:hover,
+.item-post h3 a:focus-visible {
+text-decoration: underline;
+text-decoration-color: var(--seal);
+text-decoration-thickness: 2px; }
+
+.item-post p { max-inline-size: var(--measure); }
+
+.item-post-tags {
+display: flex;
+flex-wrap: wrap;
+font-family: var(--font-family-alt);
+font-size: var(--font-size-s);
+font-stretch: var(--font-stretch-condensed);
+gap: var(--spacing-r);
+letter-spacing: .03em;
+margin-block-start: var(--spacing-xs) !important; }
+
+.draft-mark {
+border: 1.5px solid var(--seal);
+color: var(--seal);
+display: inline-block;
+font-family: var(--font-family-alt);
+font-size: var(--font-size-xs);
+font-stretch: var(--font-stretch-condensed);
+font-weight: 700;
+letter-spacing: .08em;
+padding: .1em .45em;
+rotate: -3deg;
+text-transform: uppercase;
+vertical-align: middle; }
+
+/* Post */
+
+.post-opener .opener-title {
+font-size: clamp(2.5rem, 1rem + 5vw, 5.5rem);
+font-stretch: 100%;
+max-inline-size: 18ch; }
+
+.post-margin-tags {
+list-style: none;
+margin: 0 0 var(--spacing-xs);
+padding: 0; }
+
+.post-margin-tags li { margin: 0; }
+
+.post-margin-tags li::before { content: none; }
+
+.prose {
+font-size: var(--font-size-r);
+max-inline-size: var(--measure); }
+
+.prose > * + * { margin-block-start: var(--spacing-r); }
+
+.prose p,
+.prose li { font-size: var(--font-size-r); }
+
+.prose h2 {
+font-size: var(--font-size-xl);
+margin-block: var(--spacing-l) var(--spacing-s); }
+
+.prose h3 {
+font-size: var(--font-size-l);
+margin-block: var(--spacing-m) var(--spacing-xs); }
+
+.prose a {
+text-decoration: underline;
+text-decoration-color: color-mix(in srgb, var(--indigo) 40%, transparent);
+text-decoration-thickness: 1px;
+text-underline-offset: .2em; }
+
+.prose a:hover,
+.prose a:focus-visible { text-decoration-color: var(--seal); }
+
+.prose blockquote {
+border: 0;
+border-inline-start: 3px solid var(--seal);
+font-size: var(--font-size-m);
+margin-inline: 0;
+padding-inline-start: var(--spacing-r); }
+
+.prose code {
+background-color: color-mix(in srgb, var(--rule) 60%, transparent);
+border-radius: var(--border-radius-s);
+font-family: ui-monospace, "SF Mono", Menlo, monospace;
+font-size: .88em;
+padding: .1em .3em; }
+
+.prose pre {
+background-color: color-mix(in srgb, var(--rule) 45%, transparent);
+border-inline-start: 3px solid var(--indigo);
+overflow-x: auto;
+padding: var(--spacing-r); }
+
+.prose pre code {
+background: none;
+padding: 0; }
+
+.prose img,
+.prose figure img {
+block-size: auto;
+max-inline-size: 100%; }
+
+.prose figcaption {
+color: var(--color-text-muted);
+font-family: var(--font-family-alt);
+font-size: var(--font-size-s);
+font-stretch: var(--font-stretch-condensed);
+margin-block-start: var(--spacing-xs); }
+
+.post-end { margin-block-start: var(--spacing-l) !important; }
+
+.post-end .seal { inline-size: 1.75rem; }
+
+/* Older / newer */
+
+.post-pager {
+border-block-start: 2px solid var(--ink);
+display: grid;
+gap: var(--spacing-r) var(--grid-column-gap);
+grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+list-style: none;
+margin: 0;
+padding: var(--spacing-r) 0 0; }
+
+.post-pager li { margin: 0; }
+
+.post-pager li::before { content: none; }
+
+.post-pager span {
+color: var(--seal);
+display: block;
+font-family: var(--font-family-alt);
+font-size: var(--font-size-s);
+font-stretch: var(--font-stretch-condensed);
+font-weight: 700;
+letter-spacing: .08em;
+text-transform: uppercase; }
+
+.post-pager a {
+font-family: var(--font-family-alt);
+font-size: var(--font-size-l);
+font-weight: 700; }

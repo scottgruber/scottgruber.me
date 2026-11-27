@@ -1,0 +1,60 @@
+{% extends "layouts/base.html" %}
+
+{% block content %}
+
+<div class="layout" data-layout="tbilisi">
+<div>
+
+{% include "partials/brand-portal-nav.html" %}
+
+<h1>{{ title }}</h1>
+
+{% if lede %}
+{{ lede | markdown | safe }}
+{% endif %}
+
+{{ content | safe }}
+
+<section>
+<h2>Browse the portal</h2>
+<div class="brand-portal-grid" data-columns="3">
+{% for item in collections.brandPortalPages %}
+{% if item.url != page.url %}
+<article class="brand-portal-card">
+<p class="brand-portal-meta">{{ item.data.portalNavLabel or item.data.title }}</p>
+<h3><a href="{{ item.url }}">{{ item.data.title }}</a></h3>
+{% if item.data.summary %}<p>{{ item.data.summary }}</p>{% endif %}
+</article>
+{% endif %}
+{% endfor %}
+</div>
+</section>
+
+{% if collections.featuredBrandPortalAssets.length %}
+<section>
+<h2>Featured assets</h2>
+{% set brandPortalAssetItems = collections.featuredBrandPortalAssets %}
+{% include "partials/brand-portal-asset-list.html" %}
+</section>
+{% endif %}
+
+{% if collections.featuredBrandPortalSocialItems.length %}
+<section>
+<h2>Featured social templates</h2>
+{% set brandPortalSocialItems = collections.featuredBrandPortalSocialItems %}
+{% include "partials/brand-portal-social-list.html" %}
+</section>
+{% endif %}
+
+{% if collections.featuredBrandPortalDocuments.length %}
+<section>
+<h2>Featured documents</h2>
+{% set brandPortalDocumentItems = collections.featuredBrandPortalDocuments %}
+{% include "partials/brand-portal-document-list.html" %}
+</section>
+{% endif %}
+
+</div>
+</div>
+
+{% endblock %}

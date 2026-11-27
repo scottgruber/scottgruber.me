@@ -1,0 +1,40 @@
+{
+  "name": "Scott Gruber",
+  "url": "https://scottgruber.me",
+  "lang": "en",
+  "locale": "en_US",
+  "metaDesc": "Scott Gruber designs and builds accessible websites. A notebook of work, writing, rides, reading and practice.",
+  "socialImage": "",
+  "socialImageAlt": "",
+  "address1": "",
+  "address2": "",
+  "townCity": "",
+  "countyState": "California",
+  "postalZipCode": "",
+  "country": "USA",
+  "copyrightOwner": "Scott Gruber",
+  "email": "",
+  "telephone": "",
+  "bluesky": "",
+  "facebook": "",
+  "imdb": "",
+  "instagram": "",
+  "linkedin": "",
+  "threads": "",
+  "tiktok": "",
+  "youtube": "",
+  "analytics": {
+    "googleAnalyticsId": "",
+    "googleTagManagerId": "",
+    "plausibleDomain": "",
+    "plausibleScriptSrc": "https://plausible.io/js/script.js",
+    "umamiScriptSrc": "https://cloud.umami.is/script.js",
+    "umamiWebsiteId": ""
+  },
+  "fonts": {
+    "mode": "none",
+    "googleFontsUrl": "",
+    "preconnectGoogleFonts": true,
+    "stylesheet": ""
+  }
+}

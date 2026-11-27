@@ -1,0 +1,184 @@
+/* ==========================================================================
+CHINESE ZODIAC
+Each animal sits on a paper tile ruled like a 田字格 practice square.
+The tile stays paper-colored in both themes, so the illustrations keep
+their own colors.
+========================================================================== */
+
+/* This year */
+
+.zodiac-now {
+align-items: center;
+display: grid;
+gap: var(--grid-column-gap);
+grid-template-columns: minmax(8rem, 14rem) 1fr;
+margin-block-end: var(--spacing-l); }
+
+.zodiac-now h2 {
+font-size: var(--font-size-2xl);
+margin-block-end: var(--spacing-s); }
+
+.zodiac-now h2 a {
+color: var(--ink);
+text-decoration: none; }
+
+.zodiac-now h2 a:hover,
+.zodiac-now h2 a:focus-visible {
+text-decoration: underline;
+text-decoration-color: var(--seal);
+text-decoration-thickness: 3px; }
+
+.zodiac-now p {
+font-size: var(--font-size-m);
+max-inline-size: 40ch; }
+
+/* All twelve */
+
+.items-zodiac {
+display: grid;
+gap: var(--spacing-l) var(--grid-column-gap);
+grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+list-style: none;
+margin: 0 0 var(--spacing-l);
+padding: 0; }
+
+.items-zodiac > li::before { content: none; }
+
+.item-zodiac { margin: 0; }
+
+.item-zodiac a {
+color: var(--ink);
+display: grid;
+gap: var(--spacing-xs);
+text-decoration: none; }
+
+.item-zodiac a:visited { color: var(--ink); }
+
+.item-zodiac .zodiac-tile {
+margin-block-end: var(--spacing-xs);
+transition: translate var(--animate-duration-faster) ease; }
+
+.item-zodiac a:hover .zodiac-tile,
+.item-zodiac a:focus-visible .zodiac-tile { translate: 0 -4px; }
+
+.item-zodiac a:hover .item-zodiac-name,
+.item-zodiac a:focus-visible .item-zodiac-name {
+text-decoration: underline;
+text-decoration-color: var(--seal);
+text-decoration-thickness: 2px; }
+
+.item-zodiac-name {
+font-family: var(--font-family-alt);
+font-size: var(--font-size-l);
+font-weight: 700;
+line-height: 1.1; }
+
+.item-zodiac-char {
+color: var(--seal);
+font-weight: 400; }
+
+.item-zodiac-next {
+color: var(--color-text-muted);
+font-size: var(--font-size-s); }
+
+.item-zodiac-current .zodiac-tile {
+box-shadow: 0 0 0 3px var(--paper), 0 0 0 6px var(--seal); }
+
+.item-zodiac-current .item-zodiac-next {
+color: var(--seal);
+font-weight: 700; }
+
+.zodiac-shirts {
+color: var(--color-text-muted);
+font-size: var(--font-size-s); }
+
+/* Animal page */
+
+.zodiac-margin .zodiac-margin-char {
+color: var(--ink);
+font-family: var(--font-family-zh);
+font-size: clamp(3.5rem, 2.5rem + 3vw, 6rem) !important;
+font-stretch: normal;
+line-height: 1;
+margin-block: var(--spacing-s) var(--spacing-xs); }
+
+.zodiac-margin-now {
+color: var(--seal);
+font-weight: 700; }
+
+.zodiac-opener .opener-lede { max-inline-size: 40ch; }
+
+.zodiac-figure {
+margin: 0;
+max-inline-size: 20rem; }
+
+@media screen and (min-width: 64em) {
+.zodiac-figure {
+align-self: center;
+margin-block-start: var(--spacing-xl); }
+}
+
+.zodiac-body { max-inline-size: var(--measure); }
+
+.zodiac-body p { font-size: var(--font-size-r); }
+
+.items-years {
+border-block: 2px solid var(--ink);
+display: flex;
+flex-wrap: wrap;
+list-style: none;
+margin: 0 0 var(--spacing-s);
+padding: 0; }
+
+.items-years > li::before { content: none; }
+
+.item-year {
+border-inline-end: 1px solid var(--rule-strong);
+font-size: var(--font-size-l);
+font-weight: 700;
+margin: 0;
+padding: var(--spacing-s) var(--spacing-r); }
+
+.item-year:last-child { border-inline-end: 0; }
+
+.item-year-now {
+background-color: var(--ink);
+color: var(--paper); }
+
+.zodiac-note {
+color: var(--color-text-muted);
+font-size: var(--font-size-s);
+max-inline-size: var(--measure); }
+
+.zodiac-pager {
+border-block-start: 2px solid var(--ink);
+display: grid;
+gap: var(--spacing-r) var(--grid-column-gap);
+grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+list-style: none;
+margin: 0;
+padding: var(--spacing-r) 0 0; }
+
+.zodiac-pager li { margin: 0; }
+
+.zodiac-pager li::before { content: none; }
+
+.zodiac-pager span:not([lang]) {
+color: var(--color-text-muted);
+display: block;
+font-family: var(--font-family-alt);
+font-size: var(--font-size-s);
+font-stretch: var(--font-stretch-condensed); }
+
+.zodiac-pager a {
+font-family: var(--font-family-alt);
+font-size: var(--font-size-l);
+font-weight: 700; }
+
+/* critical.css shrinks spans in headings; the character is part of the name */
+.zodiac-now h2 span:lang(zh-Hant) {
+color: var(--seal);
+font-size: inherit;
+font-weight: 400; }
+
+.item-zodiac-char { font-size: 1.15em; }

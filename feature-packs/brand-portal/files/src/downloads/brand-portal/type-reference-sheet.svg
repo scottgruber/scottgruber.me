@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" role="img" aria-labelledby="title desc">
+<title id="title">Type reference sheet</title>
+<desc id="desc">Sample typography reference placeholder for the brand portal feature pack.</desc>
+<rect width="960" height="640" fill="#f5f1e8"/>
+<rect x="48" y="48" width="864" height="544" rx="28" fill="#ffffff" stroke="#10243e" stroke-width="4"/>
+<text x="96" y="132" fill="#10243e" font-family="Georgia, serif" font-size="56">Display headline style</text>
+<text x="96" y="232" fill="#10243e" font-family="Arial, sans-serif" font-size="30">Body copy style for practical brand guidance and everyday communication.</text>
+<text x="96" y="320" fill="#10243e" font-family="Arial, sans-serif" font-size="24" font-weight="700">Label style for metadata, buttons, and section markers</text>
+<rect x="96" y="384" width="768" height="104" rx="16" fill="#c6e3de"/>
+<text x="128" y="446" fill="#10243e" font-family="Arial, sans-serif" font-size="28">Use this as a quick typography reminder for suppliers and partners.</text>
+</svg>

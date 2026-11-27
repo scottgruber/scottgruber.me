@@ -1,0 +1,241 @@
+{
+  "note": "Local loops for the Rides page. A ride joins the first loop whose `via` landmarks it all passes and whose `not` landmarks it misses. Landmarks are public places; a ride passes one when it comes within `radiusKm`.",
+  "since": "2025-01-01",
+  "trimMiles": 2,
+  "radiusKm": 1.5,
+  "landmarks": {
+    "ballona": {
+      "name": "Ballona Creek path",
+      "at": [
+        33.979,
+        -118.43
+      ]
+    },
+    "marina": {
+      "name": "Marina del Rey",
+      "at": [
+        33.98,
+        -118.45
+      ]
+    },
+    "pv": {
+      "name": "Palos Verdes Drive",
+      "at": [
+        33.772,
+        -118.421
+      ]
+    },
+    "santaMonica": {
+      "name": "Santa Monica pier",
+      "at": [
+        34.008,
+        -118.498
+      ]
+    },
+    "palisades": {
+      "name": "Pacific Palisades",
+      "at": [
+        34.045,
+        -118.53
+      ]
+    },
+    "mandeville": {
+      "name": "Mandeville Canyon",
+      "at": [
+        34.09,
+        -118.5
+      ]
+    },
+    "topanga": {
+      "name": "Topanga Canyon",
+      "at": [
+        34.09,
+        -118.6
+      ]
+    },
+    "dockweiler": {
+      "name": "Dockweiler Beach",
+      "at": [
+        33.945,
+        -118.442
+      ]
+    },
+    "manhattan": {
+      "name": "Manhattan Beach",
+      "at": [
+        33.897,
+        -118.418
+      ]
+    },
+    "franklin": {
+      "name": "Franklin Canyon",
+      "at": [
+        34.112,
+        -118.408
+      ]
+    }
+  },
+  "loops": [
+    {
+      "key": "palos-verdes",
+      "name": "Palos Verdes",
+      "via": [
+        "pv"
+      ],
+      "not": [],
+      "blurb": "Down the beach path through the South Bay and around the peninsula."
+    },
+    {
+      "key": "mandeville",
+      "name": "Mandeville Canyon",
+      "via": [
+        "mandeville"
+      ],
+      "not": [],
+      "blurb": "“Mandy”: the long, steady climb to the top of the canyon, often with Bundy, Kenter or Tigertail added."
+    },
+    {
+      "key": "franklin",
+      "name": "Franklin Canyon",
+      "via": [
+        "franklin"
+      ],
+      "not": [
+        "mandeville"
+      ],
+      "blurb": "The climb up Franklin Canyon above Beverly Hills, often on Rapha club rides."
+    },
+    {
+      "key": "palisades",
+      "name": "Palisades and Sunset",
+      "via": [
+        "palisades"
+      ],
+      "not": [
+        "mandeville"
+      ],
+      "blurb": "Up the coast from Santa Monica into the Pacific Palisades."
+    },
+    {
+      "key": "south-bay",
+      "name": "Ballona Creek to the South Bay",
+      "via": [
+        "ballona",
+        "manhattan"
+      ],
+      "not": [
+        "mandeville",
+        "pv"
+      ],
+      "blurb": "Down Ballona Creek to the Marina, then the beach path south to Manhattan Beach and beyond."
+    },
+    {
+      "key": "dockweiler",
+      "name": "Ballona Creek and Dockweiler",
+      "via": [
+        "ballona",
+        "dockweiler"
+      ],
+      "not": [
+        "mandeville",
+        "pv",
+        "manhattan"
+      ],
+      "blurb": "Ballona Creek to the Marina and along the beach under the LAX flight path."
+    }
+  ],
+  "area": {
+    "note": "Big days count only if most of the ride is inside this box (greater Los Angeles)",
+    "south": 33.6,
+    "north": 34.45,
+    "west": -118.95,
+    "east": -117.9
+  },
+  "bigDays": {
+    "note": "Hand-picked big days, newest first in each group. `kind` is event (organized rides) or own (solo and with friends). Stats are from Strava, rounded; `strava` is the ride's name there.",
+    "groups": [
+      {
+        "kind": "event",
+        "label": "Events"
+      },
+      {
+        "kind": "own",
+        "label": "On my own and with friends"
+      }
+    ],
+    "rides": [
+      {
+        "kind": "event",
+        "title": "Cool Breeze 100K",
+        "place": "Ventura",
+        "month": "2026-08",
+        "miles": 65,
+        "feet": 1850,
+        "strava": "Cool Breeze 100K"
+      },
+      {
+        "kind": "event",
+        "title": "Finish the Ride Century",
+        "place": "Los Angeles",
+        "month": "2026-05",
+        "miles": 100,
+        "feet": 2280,
+        "strava": "Finish the Ride Century"
+      },
+      {
+        "kind": "event",
+        "title": "Rapha Escape",
+        "place": "San Gabriel Mountains, up Big Tujunga",
+        "month": "2025-04",
+        "miles": 73,
+        "feet": 7680,
+        "strava": "Rapha FAR — Big Tujunga"
+      },
+      {
+        "kind": "event",
+        "title": "L.A. Chinatown Firecracker 50",
+        "place": "Los Angeles",
+        "month": "2025-03",
+        "miles": 49,
+        "feet": 2580,
+        "strava": "L.A. Chinatown Firecracker 50 🧨"
+      },
+      {
+        "kind": "own",
+        "title": "Bundy, Kenter, Tigertail and Mandy",
+        "place": "Los Angeles",
+        "month": "2026-07",
+        "miles": 63,
+        "feet": 4120,
+        "strava": "Bundy, Kenter, Tigertail and Mandy"
+      },
+      {
+        "kind": "own",
+        "title": "Tour of LA",
+        "place": "Los Angeles",
+        "month": "2024-06",
+        "miles": 112,
+        "feet": 3580,
+        "strava": "LA Roundabout 環騎LA"
+      },
+      {
+        "kind": "own",
+        "title": "Ballard Canyon",
+        "place": "Santa Ynez Valley",
+        "month": "2024-05",
+        "miles": 71,
+        "feet": 4220,
+        "strava": "Alamo Pintado - Ballard Canyon - Drum Canyon - Cat Canyon - Foxen Canyon"
+      },
+      {
+        "kind": "own",
+        "title": "Mt. Tam",
+        "place": "Marin County",
+        "month": "2023-09",
+        "miles": 65,
+        "feet": 6540,
+        "strava": "Mt Tam epic"
+      }
+    ]
+  }
+}

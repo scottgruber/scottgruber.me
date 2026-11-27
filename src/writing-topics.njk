@@ -1,0 +1,32 @@
+---
+pagination:
+  data: topics
+  size: 1
+  alias: topic
+permalink: "/writing/tag/{{ topic.name | slug }}/"
+layout: layouts/notebook.html
+pageStylesheet: writing
+eleventyComputed:
+  title: "{{ topic.name }} · Writing"
+---
+{% set topicPosts = collections.blog | filterBlogByTag(topic.name) %}
+<div class="layout" data-layout="notebook">
+<div class="margin-note"><p><a href="/writing/">All writing</a></p></div>
+<header class="opener writing-opener">
+<h1 class="opener-title">{{ topic.name }}</h1>
+<p class="opener-lede">{{ topic.note }}.</p>
+</header>
+</div>
+
+<section class="layout" data-layout="notebook" aria-labelledby="topic-posts">
+<div class="margin-note"><p><span class="data">{{ topicPosts.length }}</span> post{{ "s" if topicPosts.length != 1 }}</p></div>
+<div class="wide">
+<h2 class="running-head" id="topic-posts"><span>Posts</span><span>{{ topic.name }}</span></h2>
+{% if topicPosts.length %}
+{% set postListItems = topicPosts %}
+{% include "partials/post-entries.html" %}
+{% else %}
+<div class="writing-empty ruled"><p>Nothing on this topic yet.</p></div>
+{% endif %}
+</div>
+</section>

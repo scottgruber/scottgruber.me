@@ -1,0 +1,63 @@
+---
+layout: layouts/notebook.html
+title: Colophon
+metaDesc: How scottgruber.me is made, covering its type, color, grid, seal and build.
+permalink: /colophon/
+pageStylesheet: statement
+---
+<div class="layout" data-layout="notebook">
+<div class="margin-note">
+<p class="margin-zh" lang="zh-Hant">版權頁</p>
+<p class="stamp">{% include "partials/logo.svg" %}</p>
+<p>How this notebook is made</p>
+</div>
+<header class="opener">
+<h1 class="opener-title">Colophon</h1>
+<p class="opener-lede">A working notebook: ruled, numbered, annotated in the margin, and stamped with one seal.</p>
+</header>
+</div>
+
+<section class="layout" data-layout="notebook" aria-labelledby="colophon-type">
+<div class="margin-note"><p>Type</p></div>
+<div class="statement">
+<h2 id="colophon-type">Type</h2>
+<p>Set in <a href="https://alannamunro.com/">Tofino</a> and Tofino Text by Alanna Munro. Tofino’s width axis runs from 50% to 125%, so the same family sets the narrow running heads and data and the wide headings. Chinese is set in a Kai (<span lang="zh-Hant">楷</span>) face, the hand of a practice notebook: Kaiti TC or BiauKai, or LXGW WenKai where it’s installed.</p>
+<p class="colophon-specimen" aria-hidden="true"><span style="font-stretch: 50%;">Rides</span> <span style="font-stretch: 85%;">Library</span> <span style="font-stretch: 125%;">Work</span> <span lang="zh-Hant">思高德</span></p>
+</div>
+</section>
+
+<section class="layout" data-layout="notebook" aria-labelledby="colophon-color">
+<div class="margin-note"><p>Color</p></div>
+<div class="statement">
+<h2 id="colophon-color">Color</h2>
+<p>Every color is sampled from something real: notebook paper, fountain-pen ink, pencil graphite, cinnabar seal paste, the indigo cloth of a calligraphy book, and a highlighter. At night the paper turns to that indigo cloth.</p>
+<ul class="colophon-swatches" role="list">
+{% for s in palette.swatches %}<li><span class="colophon-chip" style="background-color: {{ palette.themes.light[s.token] }};"></span>{{ s.name }}</li>{% endfor %}
+</ul>
+<p>The full palette, with contrast ratios, is on the <a href="/brand/">brand board</a>.</p>
+</div>
+</section>
+
+<section class="layout" data-layout="notebook" aria-labelledby="colophon-grid">
+<div class="margin-note"><p>Grid</p></div>
+<div class="statement">
+<h2 id="colophon-grid">Grid and seal</h2>
+<p>Pages sit on a 4+5 compound grid rather than twelve equal columns. Its narrow first column holds the margin notes. The site is built on <a href="https://stuffandnonsense.co.uk">Eleventy in a Box</a> by Andy Clarke of Stuff &amp; Nonsense, whose art-directed work it learns from.</p>
+<p>The seal carves my Chinese name, <span lang="zh-Hant">思高德</span>, in square strokes, read right to left. It’s drawn by hand in SVG, and the favicon carries <span lang="zh-Hant">思</span> alone.</p>
+</div>
+</section>
+
+<section class="layout" data-layout="notebook" aria-labelledby="colophon-build">
+<div class="margin-note"><p>Build</p></div>
+<div class="statement">
+<h2 id="colophon-build">Build</h2>
+<ul>
+<li>Built with <a href="https://www.11ty.dev/">Eleventy</a> 3, in plain HTML and CSS with no framework.</li>
+<li>The only JavaScript is a small script for the light and dark toggle.</li>
+<li>The library is pulled from Readwise when the site is built.</li>
+<li>Each ride’s route map is drawn from its GPS track.</li>
+<li>Served as static files.</li>
+</ul>
+<p>How it holds up for everyone is on the <a href="/accessibility/">accessibility</a> page.</p>
+</div>
+</section>

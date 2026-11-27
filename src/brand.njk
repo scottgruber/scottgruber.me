@@ -1,0 +1,249 @@
+---
+layout: layouts/notebook.html
+title: Brand board
+metaDesc: The working brand board for scottgruber.me, covering the seal, palette, type, grid and motifs.
+permalink: /brand/
+pageStylesheet: brand
+---
+<div class="layout" data-layout="notebook">
+
+<div class="margin-note">
+<p>Brand board</p>
+<p><time datetime="2026-11-27">27 Nov 2026</time></p>
+<p>Draft 2</p>
+</div>
+
+<header class="opener">
+<h1 class="opener-title">A working notebook</h1>
+<p class="opener-lede">Every section is a log: rides, reading, practice and projects. They are ruled, numbered and annotated in the margin, and stamped with one seal.</p>
+</header>
+
+</div>
+
+<hr class="rule-contour">
+
+{# ——— 01 Seal ——— #}
+<section class="layout" data-layout="notebook" aria-labelledby="seal-heading">
+
+<div class="margin-note">
+<p class="item-entry-number">No. 01</p>
+<p>The mark</p>
+</div>
+
+<div>
+<h2 id="seal-heading">Seal <span lang="zh-Hant">印章</span></h2>
+<p>The seal is the single brand mark, and on most pages it is the only saturated color. It is the logo, the favicon, and a stamp on finished things: a completed ride, a book read to the end, shipped work. It carves <span lang="zh-Hant">思高德</span> in square, seal-style strokes, read right to left: <span lang="zh-Hant">思</span> and <span lang="zh-Hant">高</span> in the right column, and <span lang="zh-Hant">德</span> full height on the left. At favicon size, three characters blur, so the favicon carries <span lang="zh-Hant">思</span> alone.</p>
+
+<div class="brand-seals">
+<figure>
+<div class="brand-seal-large">{% include "partials/logo.svg" %}</div>
+<figcaption>Logo, 160px</figcaption>
+</figure>
+<figure>
+<div class="brand-seal-mid">{% include "partials/logo.svg" %}</div>
+<figcaption>Masthead, 44px</figcaption>
+</figure>
+<figure>
+<div><img src="/images/seal.svg" width="16" height="16" alt=""></div>
+<figcaption>Favicon, 16px: <span lang="zh-Hant">思</span></figcaption>
+</figure>
+<figure>
+<p class="brand-stamp-demo">Pacific Coast, day 8 <span class="stamp">{% include "partials/logo.svg" %}</span></p>
+<figcaption>Stamp, rotated −4°</figcaption>
+</figure>
+</div>
+</div>
+
+</section>
+
+<hr>
+
+{# ——— 02 Palette ——— #}
+<section class="layout" data-layout="notebook" aria-labelledby="palette-heading">
+
+<div class="margin-note">
+<p class="item-entry-number">No. 02</p>
+<p>Sampled from real objects, the way the Garden of Poetry palette came from its calligraphy books</p>
+</div>
+
+<div class="wide">
+<h2 id="palette-heading">Palette</h2>
+<p>Ink on paper, a cinnabar seal, and indigo from the cloth of a calligraphy book. The night theme is that indigo cloth rather than generic black.</p>
+
+{% for theme, colors in palette.themes %}
+<h3 class="running-head"><span>{{ "Day paper" if theme == "light" else "Night paper" }}</span><span>{{ theme }}</span></h3>
+<ul class="items-swatches" role="list" style="--swatch-paper: {{ colors.paper }}; --swatch-ink: {{ colors.ink }};">
+{% for s in palette.swatches %}
+<li class="item-swatch">
+<span class="item-swatch-chip" style="background-color: {{ colors[s.token] }};"></span>
+<strong>{{ s.name }}</strong>
+<code>{{ colors[s.token] }}</code>
+<span class="item-swatch-meta">{{ s.source }} · {{ s.use }}</span>
+</li>
+{% endfor %}
+</ul>
+{% endfor %}
+
+<h3 class="running-head"><span>Contrast</span><span>WCAG 2.2</span></h3>
+<table class="brand-contrast">
+<caption class="visually-hidden">Contrast ratios for text color pairs, both themes</caption>
+<thead><tr><th scope="col">Theme</th><th scope="col">Text</th><th scope="col">Background</th><th scope="col">Ratio</th><th scope="col">Rating</th></tr></thead>
+<tbody>
+{% for c in palette.checks %}
+<tr><td>{{ c.theme }}</td><td>{{ c.fg }}</td><td>{{ c.bg }}</td><td class="data">{{ c.ratio }}:1</td><td>{{ c.rating }}</td></tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+
+</section>
+
+<hr>
+
+{# ——— 03 Type ——— #}
+<section class="layout" data-layout="notebook" aria-labelledby="type-heading">
+
+<div class="margin-note">
+<p class="item-entry-number">No. 03</p>
+<p>Tofino Variable: wdth 50–125, wght 100–900</p>
+<p>Tofino Text: wght 300–700</p>
+<p>LXGW WenKai, Kai <span lang="zh-Hant">楷</span></p>
+</div>
+
+<div class="wide">
+<h2 id="type-heading">Type</h2>
+<p>Tofino carries the whole voice, and its width axis is the art-direction lever. It runs wide and heavy for section openers, and condensed for running heads, labels and data.</p>
+
+<ol class="brand-widths" role="list">
+<li style="font-stretch: 50%;"><span class="data">50</span> Rides</li>
+<li style="font-stretch: 68%;"><span class="data">68</span> Library</li>
+<li style="font-stretch: 100%;"><span class="data">100</span> Practice</li>
+<li style="font-stretch: 118%;"><span class="data">118</span> Writing</li>
+<li style="font-stretch: 125%;"><span class="data">125</span> Work</li>
+</ol>
+
+<div class="brand-specimen">
+<p class="running-head"><span>Day 8 · Ventura to Santa Monica</span><span class="data">59.1 mi</span></p>
+<p class="brand-body">Body copy is set in Tofino Text at about 18px, with a 1.6 line height and a measure of no more than 65 characters. It should read like a well-kept notebook, steady and plain. The display face does the shouting so the text never has to.</p>
+<p class="brand-zh" lang="zh-Hant">學而時習之，不亦說乎。</p>
+<p class="margin-note">“Is it not a pleasure to learn and practice what you have learned?” From the <i>Analects</i>, set in Kai.</p>
+</div>
+</div>
+
+</section>
+
+<hr>
+
+{# ——— 04 Grid ——— #}
+<section class="layout" data-layout="notebook" aria-labelledby="grid-heading">
+
+<div class="margin-note">
+<p class="item-entry-number">No. 04</p>
+<p>Margin notes sit here: dates, distances, glosses and page references</p>
+</div>
+
+<div class="wide">
+<h2 id="grid-heading">Grid</h2>
+<p>The site uses the boilerplate's 4+5 compound grid rather than 12 equal columns. Its uneven rhythm gives a narrow margin column for notes, a reading column, and an outer column that openers can break into. Below 64em the grid collapses to one column, and margin notes fall in line above the text they annotate.</p>
+</div>
+
+<div class="full-bleed brand-grid" aria-hidden="true">
+<span style="--fr: 4">a1 · 4</span>
+<span style="--fr: 1">b2 · 1</span>
+<span style="--fr: 3">a2 · 3</span>
+<span style="--fr: 2">b3 · 2</span>
+<span style="--fr: 2">a3 · 2</span>
+<span style="--fr: 3">b4 · 3</span>
+<span style="--fr: 1">a4 · 1</span>
+<span style="--fr: 4">b5 · 4</span>
+</div>
+
+</section>
+
+<hr>
+
+{# ——— 05 Motifs ——— #}
+<section class="layout" data-layout="notebook" aria-labelledby="motifs-heading">
+
+<div class="margin-note">
+<p class="item-entry-number">No. 05</p>
+<p>No cards, gradients, centered heroes or emoji icons</p>
+</div>
+
+<div class="wide">
+<h2 id="motifs-heading">Motifs</h2>
+
+<h3 class="running-head"><span>Numbered entries, not cards</span><span>Work</span></h3>
+<ol class="items-entries" role="list">
+<li class="item-entry">
+<span class="item-entry-number">No. 014</span>
+<div>
+<h3>Canopy Studio <span lang="zh-Hant">苍穹</span></h3>
+<p>My wife’s site: a bilingual home for family memoirs, starting with <span lang="zh-Hant">榕城君子王孝泉</span>, A Gentleman from Banyan City. I designed it for her.</p>
+</div>
+</li>
+<li class="item-entry">
+<span class="item-entry-number">No. 013</span>
+<div>
+<h3>Chinese zodiac <span lang="zh-Hant">生肖</span></h3>
+<p>Twelve animals drawn in SVG.</p>
+</div>
+</li>
+<li class="item-entry">
+<span class="item-entry-number">No. 012</span>
+<div>
+<h3>Pacific Coast 2026 <span class="stamp">{% include "partials/logo.svg" %}</span></h3>
+<p>Eight days by bike, with maps, elevation and live air quality.</p>
+</div>
+</li>
+</ol>
+
+<h3 class="running-head"><span>Contour divider</span><span>Rides</span></h3>
+<hr class="rule-contour">
+
+<h3 class="running-head"><span>Highlight</span><span>Library</span></h3>
+<blockquote class="brand-highlight">
+<p><mark>Fire is a reaction, but it is also a relationship.</mark></p>
+<p class="margin-note">Highlights from Readwise arrive marked in ochre, with their location in the margin. This line is a placeholder, not a quote from the book.</p>
+</blockquote>
+
+<h3 class="running-head"><span>Practice grid <span lang="zh-Hant">田字格</span></span><span>Chinese</span></h3>
+<div class="tianzige" lang="zh-Hant">
+<span>吟</span><span>詩</span><span>園</span><span>生</span><span>肖</span>
+</div>
+
+<h3 class="running-head"><span>Tab staff</span><span>Guitar</span></h3>
+<div class="brand-tab" aria-hidden="true"></div>
+</div>
+
+</section>
+
+<hr>
+
+{# ——— 06 Opener ——— #}
+<section aria-labelledby="opener-heading">
+
+<div class="layout" data-layout="notebook">
+<div class="margin-note">
+<p class="item-entry-number">No. 06</p>
+<p>A section opener, art-directed. The grid stays constant and the composition changes from section to section.</p>
+</div>
+<div>
+<h2 id="opener-heading">Section opener: Rides</h2>
+</div>
+</div>
+
+<div class="brand-ride-opener">
+<svg class="brand-route" viewBox="0 0 1200 220" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+<path d="M0 150 C 90 140, 140 60, 230 80 S 360 180, 450 150 S 560 40, 660 70 S 790 190, 880 160 S 1020 60, 1100 90 S 1180 120, 1200 110"/>
+</svg>
+<ol class="brand-mileposts" role="list">
+<li><span class="data">mi 0</span> Los Altos</li>
+<li><span class="data">mi 219</span> Paso Robles</li>
+<li><span class="data">mi 479</span> Santa Monica</li>
+</ol>
+<p class="opener-title">Rides</p>
+<p class="opener-lede">Long tours on the California coast and around Taiwan. Each one gets its own map, elevation profile and notebook.</p>
+</div>
+
+</section>

@@ -1,0 +1,32 @@
+{
+  "items": [
+    {
+      "text": "Now",
+      "url": "/now/"
+    },
+    {
+      "text": "Writing",
+      "url": "/writing/"
+    },
+    {
+      "text": "Rides",
+      "url": "/bike-tours/"
+    },
+    {
+      "text": "Library",
+      "url": "/library/"
+    },
+    {
+      "text": "Practice",
+      "url": "/practice/"
+    },
+    {
+      "text": "Work",
+      "url": "/work/"
+    },
+    {
+      "text": "About",
+      "url": "/about/"
+    }
+  ]
+}

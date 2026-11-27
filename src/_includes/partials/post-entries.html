@@ -1,0 +1,13 @@
+{# Numbered list of posts: pass `postListItems` #}
+<ol class="items-entries items-posts" role="list">
+{% for post in postListItems %}
+<li class="item-entry item-post">
+<span class="item-entry-number"><time datetime="{{ post.date | isoDate }}">{{ post.date | dateFilter("d LLL yyyy") }}</time></span>
+<div>
+<h3><a href="{{ post.url }}">{{ post.data.title }}</a>{% if post.data.draft %} <span class="draft-mark">Draft</span>{% endif %}</h3>
+{% if post.data.summary %}<p>{{ post.data.summary }}</p>{% endif %}
+{% if post.data.postTags %}<p class="item-post-tags">{% for tag in post.data.postTags %}<a href="/writing/tag/{{ tag | slug }}/">{{ tag }}</a>{% endfor %}</p>{% endif %}
+</div>
+</li>
+{% endfor %}
+</ol>

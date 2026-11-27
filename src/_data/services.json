@@ -1,0 +1,6 @@
+[
+  { "name": "Accessibility audits", "summary": "A review of your site against WCAG 2.2, with a prioritized fix list your team can work through, and help getting the fixes right." },
+  { "name": "Design and build", "summary": "Accessible, fast websites in Craft CMS, WordPress or Eleventy, designed for the people who will run them." },
+  { "name": "Re-platforming", "summary": "Moving a site off a platform that’s holding you back, like the moves from Drupal, Wix and static HTML in my selected work." },
+  { "name": "Training", "summary": "Getting your team comfortable running the site, from publishing to Git, the way TreePeople’s designer grew into a web developer." }
+]

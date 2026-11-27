@@ -2,9 +2,15 @@
 config.codekit3
 100-layouts
 print-to-web
-shengxiao
 assets
 !/bike-tours/2023/taiwan-huandao/assets/
 /bike-tours/2023/taiwan-huandao/assets/videos/
 
 
+
+# Eleventy
+node_modules
+dist
+.cache
+.env
+design-ref

@@ -1,0 +1,40 @@
+{
+  "updated": "2026-11-27",
+  "items": [
+    {
+      "verb": "Riding",
+      "text": "The Pacific Coast, from Los Altos to Santa Monica: 479 miles in eight days.",
+      "url": "/bike-tours/pacific-coast/2026/"
+    },
+    {
+      "verb": "Walking",
+      "text": "The Great Los Angeles Walk: the last 17 miles of Route 66, for its 100th anniversary.",
+      "url": "https://greatlawalk.blogspot.com"
+    },
+    {
+      "verb": "Reading",
+      "text": "Prehistory and history, with highlights in the library.",
+      "url": "/library/"
+    },
+    {
+      "verb": "Learning",
+      "text": "Chinese, one classical poem at a time.",
+      "url": "https://gardenofpoetry.org/",
+      "zh": "吟詩園"
+    },
+    {
+      "verb": "Playing",
+      "text": "Guitar.",
+      "url": "/practice/guitar/"
+    },
+    {
+      "verb": "Exploring",
+      "text": "AI coding for designers: what it changes, and what it doesn’t.",
+      "url": "/writing/"
+    },
+    {
+      "verb": "Teaching",
+      "text": "Co-chairing UCLA UX, and leading its year-long program on building accessible websites."
+    }
+  ]
+}

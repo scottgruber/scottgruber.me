@@ -1,0 +1,592 @@
+/* ==========================================================================
+NOTEBOOK
+The brand layer: seal, masthead, margin notes, rules, entries.
+Sits on top of critical.css and reuses its tokens and 4+5 compound grid.
+========================================================================== */
+
+:root {
+--measure: 65ch;
+--rule-gap: 1.6rem; /* ruled-line spacing, matches body line height */
+--seal-size: 2.75rem; }
+
+/* Chinese text: Kai (楷), the hand of a practice notebook */
+:lang(zh),
+:lang(zh-Hant),
+:lang(zh-Hans) {
+font-family: var(--font-family-zh);
+font-stretch: normal;
+font-weight: 400;
+letter-spacing: .02em; }
+
+/* Data: distances, dates, page counts */
+.data,
+time {
+font-family: var(--font-family-alt);
+font-stretch: var(--font-stretch-condensed);
+font-variant-numeric: tabular-nums;
+letter-spacing: .02em; }
+
+/* ==========================================================================
+ACCESSIBILITY
+========================================================================== */
+
+.skip-link {
+background-color: var(--ink);
+color: var(--paper);
+font-family: var(--font-family-alt);
+font-weight: 600;
+inset-block-start: var(--spacing-s);
+inset-inline-start: var(--spacing-s);
+padding: var(--spacing-s) var(--spacing-r);
+position: absolute;
+translate: 0 -200%;
+z-index: 10; }
+
+.skip-link:focus-visible {
+color: var(--paper);
+translate: 0 0; }
+
+:focus-visible,
+a:focus-visible,
+button:focus-visible {
+outline: 3px solid var(--seal);
+outline-offset: 3px; }
+
+/* The boilerplate removes outlines from links; a visible ring is required */
+
+main:focus { outline: none; }
+
+/* ==========================================================================
+SEAL
+========================================================================== */
+
+.seal {
+block-size: auto;
+display: block;
+inline-size: var(--seal-size); }
+
+.seal-ground { fill: var(--seal); }
+
+.seal-strokes {
+fill: none;
+stroke: var(--paper);
+stroke-linecap: square;
+stroke-linejoin: miter;
+stroke-width: 2.4; }
+
+.seal-frame {
+fill: none;
+stroke: var(--paper);
+stroke-dasharray: 40 2.5 18 1.5 60 3;
+stroke-width: 1.3; }
+
+/* A stamp: set at a slight angle, as if pressed by hand */
+.stamp {
+display: inline-block;
+rotate: -4deg; }
+
+.stamp .seal { inline-size: 1.75rem; }
+
+/* ==========================================================================
+MASTHEAD
+========================================================================== */
+
+.masthead {
+align-items: end;
+border-block-end: 2px solid var(--ink);
+column-gap: var(--grid-column-gap);
+display: flex;
+flex-wrap: wrap;
+justify-content: space-between;
+padding-block: var(--spacing-m) var(--spacing-s);
+row-gap: var(--spacing-s); }
+
+.masthead-home {
+align-items: end;
+color: var(--ink);
+display: flex;
+gap: var(--spacing-s); }
+
+.masthead-home:visited { color: var(--ink); }
+
+.masthead-home:hover,
+.masthead-home:focus-visible { text-decoration: none; }
+
+.masthead-name {
+font-family: var(--font-family-alt);
+font-size: var(--font-size-l);
+font-stretch: var(--font-stretch-condensed);
+font-weight: 700;
+letter-spacing: .01em;
+line-height: 1;
+text-transform: uppercase; }
+
+.masthead-nav ul {
+column-gap: var(--spacing-r);
+display: flex;
+flex-wrap: wrap;
+list-style: none;
+margin: 0;
+padding: 0;
+row-gap: var(--spacing-xs); }
+
+.masthead-nav li { margin: 0; }
+
+.masthead-nav li::before { content: none; }
+
+.masthead-nav a {
+color: var(--ink);
+display: inline-block;
+font-family: var(--font-family-alt);
+font-size: var(--font-size-r);
+font-stretch: var(--font-stretch-condensed);
+font-weight: 600;
+letter-spacing: .04em;
+padding-block: var(--spacing-xs);
+text-transform: uppercase; }
+
+.masthead-nav a:visited { color: var(--ink); }
+
+/* Current section: underlined in seal red, like a pen mark */
+.masthead-nav a[aria-current] {
+text-decoration: underline;
+text-decoration-color: var(--seal);
+text-decoration-thickness: 3px;
+text-underline-offset: .35em; }
+
+/* ==========================================================================
+NOTEBOOK GRID
+The 4+5 compound grid with a margin column for notes.
+a1 |4| b2 |1| a2 |3| b3 |2| a3 |2| b4 |3| a4 |1| b5 |4| a5
+========================================================================== */
+
+@media screen and (min-width: 64em) {
+[data-layout="notebook"] > * { grid-column: a2 / a4; }
+[data-layout="notebook"] > .margin-note { grid-column: a1 / b2; }
+[data-layout="notebook"] > .aside-note { grid-column: b5 / a5; }
+[data-layout="notebook"] > .full-bleed { grid-column: a1 / a5; }
+[data-layout="notebook"] > .wide { grid-column: a2 / a5; }
+}
+
+.margin-note {
+color: var(--color-text-muted);
+font-family: var(--font-family-alt);
+font-size: var(--font-size-s);
+font-stretch: var(--font-stretch-condensed);
+letter-spacing: .03em;
+line-height: 1.4; }
+
+/* The section's name in Chinese, written in the margin */
+.margin-note .margin-zh {
+color: var(--ink);
+font-family: var(--font-family-zh);
+font-stretch: normal;
+font-size: var(--font-size-xl) !important;
+line-height: 1.2; }
+
+.margin-note p {
+font-family: inherit;
+font-size: inherit;
+margin-block: 0 var(--spacing-xs); }
+
+@media screen and (min-width: 64em) {
+.margin-note {
+border-block-start: 1px solid var(--rule-strong);
+padding-block-start: var(--spacing-xs);
+text-align: end; }
+}
+
+/* ==========================================================================
+RULES AND CONTOURS
+========================================================================== */
+
+hr,
+.rule {
+block-size: 0;
+border: 0;
+border-block-start: 1px solid var(--rule-strong);
+margin-block: var(--spacing-l); }
+
+/* Dotted contour line: a map's elevation line used as a divider */
+.rule-contour {
+background-image: radial-gradient(circle, color-mix(in srgb, var(--graphite) 70%, transparent) 1.3px, transparent 1.7px);
+background-position: 0 50%;
+background-repeat: repeat-x;
+background-size: 7px 8px;
+block-size: 8px;
+border: 0;
+margin-block: var(--spacing-l); }
+
+/* Ruled paper, for openers and practice surfaces */
+.ruled {
+background-image: repeating-linear-gradient(to bottom, transparent 0, transparent calc(var(--rule-gap) - 1px), var(--rule) calc(var(--rule-gap) - 1px), var(--rule) var(--rule-gap));
+background-position: 0 .35rem; }
+
+/* ==========================================================================
+RUNNING HEADS AND ENTRIES
+========================================================================== */
+
+/* Section heading over a list: sentence case with a count on the right.
+   Not an eyebrow: it names the list that follows it. */
+.running-head {
+align-items: baseline;
+color: var(--ink);
+display: flex;
+font-family: var(--font-family-alt);
+font-size: var(--font-size-l);
+font-stretch: 100%;
+font-weight: 700;
+gap: var(--spacing-r);
+justify-content: space-between;
+letter-spacing: 0;
+margin-block: var(--spacing-l) var(--spacing-s); }
+
+/* critical.css shrinks spans inside headings; the heading text keeps full size */
+.running-head > span:first-child { font-size: inherit; }
+
+.running-head > span + span {
+color: var(--color-text-muted);
+font-size: var(--font-size-s);
+font-weight: 600; }
+
+.items-entries {
+border-block-start: 2px solid var(--ink);
+list-style: none;
+margin: 0;
+padding: 0; }
+
+.items-entries > li::before { content: none; }
+
+.item-entry {
+border-block-end: 1px solid var(--rule-strong);
+column-gap: var(--grid-column-gap);
+display: grid;
+grid-template-columns: 3.75rem 1fr;
+margin: 0;
+padding-block: var(--spacing-r); }
+
+@media screen and (min-width: 48em) {
+.item-entry { grid-template-columns: 4.5rem 1fr; }
+}
+
+.item-entry-number {
+color: var(--seal);
+font-family: var(--font-family-alt);
+font-size: var(--font-size-s);
+font-stretch: var(--font-stretch-condensed);
+font-variant-numeric: tabular-nums;
+font-weight: 700;
+letter-spacing: .04em;
+padding-block-start: .3em; }
+
+.item-entry h3 {
+font-size: var(--font-size-l);
+margin-block-end: var(--spacing-xs); }
+
+.item-entry p { margin-block: 0; }
+
+/* ==========================================================================
+SECTION OPENER
+The big wide display line. Each section varies the composition.
+========================================================================== */
+
+.opener {
+margin-block: var(--spacing-xl) var(--spacing-l); }
+
+.opener-title {
+font-family: var(--font-family-alt);
+font-size: clamp(3rem, 1rem + 8vw, 8.5rem);
+font-stretch: 125%;
+font-weight: 800;
+letter-spacing: -.02em;
+line-height: .9;
+margin-block: 0 var(--spacing-r);
+text-wrap: balance; }
+
+.opener-lede {
+font-size: var(--font-size-m);
+max-inline-size: 34ch; }
+
+/* ==========================================================================
+HIGHLIGHTS (Readwise)
+========================================================================== */
+
+mark,
+.highlight {
+background-image: linear-gradient(transparent 55%, color-mix(in srgb, var(--ochre) 55%, transparent) 55%);
+background-color: transparent;
+color: inherit;
+padding-inline: .1em; }
+
+/* ==========================================================================
+FOOTER
+========================================================================== */
+
+.colophon-strip {
+border-block-start: 2px solid var(--ink);
+margin-block-start: var(--spacing-xl);
+padding-block: var(--spacing-l); }
+
+.colophon-strip .seal { --seal-size: 2.25rem; }
+
+.colophon-body p {
+color: var(--color-text-muted);
+font-size: var(--font-size-s);
+max-inline-size: var(--measure); }
+
+.colophon-links {
+column-gap: var(--spacing-r);
+display: flex;
+flex-wrap: wrap;
+list-style: none;
+margin: 0 0 var(--spacing-r);
+padding: 0; }
+
+.colophon-links li::before { content: none; }
+
+.colophon-small small { display: block; }
+
+.theme-toggle {
+background: transparent;
+border: 1px solid var(--rule-strong);
+border-radius: var(--border-radius-s);
+color: var(--ink);
+cursor: pointer;
+font-family: var(--font-family-alt);
+font-size: var(--font-size-s);
+font-stretch: var(--font-stretch-condensed);
+font-weight: 600;
+letter-spacing: .06em;
+padding: var(--spacing-xs) var(--spacing-s);
+text-transform: uppercase; }
+
+.theme-toggle[aria-pressed="true"] {
+background-color: var(--ink);
+color: var(--paper); }
+
+/* ==========================================================================
+田字格 PRACTICE GRID
+========================================================================== */
+
+.tianzige {
+display: flex;
+flex-wrap: wrap;
+gap: 0;
+margin-block-end: var(--spacing-l); }
+
+.tianzige span {
+aspect-ratio: 1;
+background-image: linear-gradient(to right, transparent calc(50% - .5px), var(--rule-strong) calc(50% - .5px), var(--rule-strong) calc(50% + .5px), transparent calc(50% + .5px)), linear-gradient(to bottom, transparent calc(50% - .5px), var(--rule-strong) calc(50% - .5px), var(--rule-strong) calc(50% + .5px), transparent calc(50% + .5px));
+border: 1.5px solid var(--seal);
+display: grid;
+font-size: clamp(2.5rem, 2rem + 2vw, 4rem);
+inline-size: clamp(4rem, 3rem + 4vw, 6rem);
+line-height: 1;
+margin-inline-end: -1.5px;
+place-items: center; }
+
+
+/* ==========================================================================
+SERVICES AND COURSES (Work, About)
+========================================================================== */
+
+.items-services {
+border-block-start: 2px solid var(--ink);
+display: grid;
+gap: 0 var(--grid-column-gap);
+list-style: none;
+margin: 0 0 var(--spacing-l);
+padding: 0; }
+
+@media screen and (min-width: 48em) {
+.items-services { grid-template-columns: repeat(2, 1fr); }
+}
+
+.items-services > li::before { content: none; }
+
+.item-service {
+border-block-end: 1px solid var(--rule-strong);
+margin: 0;
+padding-block: var(--spacing-r); }
+
+.item-service h3 {
+font-size: var(--font-size-l);
+margin-block-end: var(--spacing-xs); }
+
+.item-service:first-child h3 { color: var(--seal); }
+
+.item-service p {
+font-size: var(--font-size-r);
+margin: 0;
+max-inline-size: var(--measure); }
+
+.work-available {
+color: var(--seal);
+font-weight: 700; }
+
+.items-courses {
+border-block-start: 2px solid var(--ink);
+list-style: none;
+margin: 0 0 var(--spacing-l);
+padding: 0; }
+
+.items-courses > li::before { content: none; }
+
+.item-course {
+border-block-end: 1px solid var(--rule);
+column-gap: var(--grid-column-gap);
+display: grid;
+grid-template-columns: 9rem 1fr;
+margin: 0;
+padding-block: var(--spacing-s); }
+
+.item-course-topic {
+color: var(--color-text-muted);
+font-family: var(--font-family-alt);
+font-size: var(--font-size-s);
+font-stretch: var(--font-stretch-condensed);
+letter-spacing: .04em;
+padding-block-start: .2em; }
+
+.item-course-provider,
+.item-course-when { color: var(--color-text-muted); }
+
+/* ==========================================================================
+LINKS IN TEXT
+Underlined, so they never rely on color alone (WCAG 1.4.1). Links with a
+class of their own (nav, spines, cards, entry titles) style themselves.
+========================================================================== */
+
+:is(p, li, dd, td, figcaption) a:not([class]) {
+text-decoration: underline;
+text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+text-decoration-thickness: 1px;
+text-underline-offset: .2em; }
+
+:is(p, li, dd, td, figcaption) a:not([class]):hover,
+:is(p, li, dd, td, figcaption) a:not([class]):focus-visible {
+text-decoration-color: var(--seal);
+text-decoration-thickness: 2px; }
+
+/* Entry and list titles are links already set apart by size and weight */
+:is(h2, h3) a:not([class]),
+.masthead-nav li a,
+.colophon-links li a,
+.writing-topics li a,
+.post-margin-tags li a {
+text-decoration-line: none; }
+
+/* ==========================================================================
+CHINESE BOOK COVER
+Ported from Garden of Poetry (partials/book-cover.html). The cloth stays
+indigo in both themes: it's an object, not a surface.
+========================================================================== */
+
+.book-cover {
+--cloth: #14295a;
+--slip-ink: #2a2a2a;
+--slip-paper: #fbfaf6;
+--stitch: rgb(244 241 234 / .85);
+aspect-ratio: 2 / 3;
+background-color: var(--cloth);
+background-image: repeating-linear-gradient(0deg, rgb(255 255 255 / .03) 0 1px, transparent 1px 3px), repeating-linear-gradient(90deg, rgb(0 0 0 / .07) 0 1px, transparent 1px 4px);
+border-radius: 2px 4px 4px 2px;
+box-shadow: inset -1px 0 0 rgb(255 255 255 / .08), 0 1px 2px rgb(0 0 0 / .25), 0 8px 18px -6px rgb(14 31 69 / .45);
+box-sizing: border-box;
+container-type: inline-size;
+display: block;
+padding: 8% 0 0 8%;
+position: relative;
+transition: box-shadow .18s ease, translate .18s ease; }
+
+/* Thread binding on the right edge: the spine thread plus four stitches */
+.book-cover::after {
+background: linear-gradient(var(--stitch), var(--stitch)) 0 11% / 100% 1.5px no-repeat, linear-gradient(var(--stitch), var(--stitch)) 0 37% / 100% 1.5px no-repeat, linear-gradient(var(--stitch), var(--stitch)) 0 63% / 100% 1.5px no-repeat, linear-gradient(var(--stitch), var(--stitch)) 0 89% / 100% 1.5px no-repeat;
+border-inline-start: 1.5px solid var(--stitch);
+content: "";
+inline-size: 7%;
+inset: 0 0 0 auto;
+position: absolute; }
+
+a:hover > .book-cover { translate: 0 -3px; }
+
+.book-slip {
+background: var(--slip-paper);
+block-size: 80%;
+box-shadow: 0 1px 1px rgb(0 0 0 / .3);
+box-sizing: border-box;
+display: block;
+inline-size: 32%;
+padding: 2.2cqw; }
+
+/* Double rule; right to left: the side column first, the title beside it */
+.book-slip-frame {
+block-size: 100%;
+border: .9cqw solid var(--slip-ink);
+box-sizing: border-box;
+color: var(--slip-ink);
+display: flex;
+flex-direction: row-reverse;
+outline: .35cqw solid var(--slip-ink);
+outline-offset: -1.9cqw;
+padding: 3cqw 2.6cqw; }
+
+/* One character per line, centered: reads top to bottom */
+.book-slip-stack {
+align-items: center;
+display: flex;
+flex-direction: column;
+line-height: 1; }
+
+.book-slip-stack > span { display: block; }
+
+.book-slip-side .book-slip-stack { gap: .25em; }
+
+.book-slip-side {
+align-items: center;
+border-inline-start: .35cqw solid var(--slip-ink);
+display: flex;
+flex: none;
+flex-direction: column;
+font-family: var(--font-family-zh);
+font-size: 4cqw;
+justify-content: space-between;
+padding: 0 1.1cqw 0 1.5cqw; }
+
+.book-slip-title {
+align-items: flex-start;
+display: flex;
+flex: 1;
+justify-content: center;
+min-inline-size: 0;
+padding-block-start: 1.5cqw; }
+
+/* Characters share about 88cqw of column height, capped at 10cqw */
+.book-slip-title-text {
+block-size: min(100%, calc(var(--count, 4) * 1.75em));
+font-family: var(--font-family-zh);
+font-size: min(10cqw, calc(88cqw / var(--chars, 4)));
+justify-content: space-between; }
+
+/* ==========================================================================
+ZODIAC TILE
+A paper tile ruled like a 田字格 practice square. It stays paper-colored in
+both themes, so the illustrations keep their own colors.
+========================================================================== */
+
+.zodiac-tile {
+--tile-paper: #fbfaf6;
+--tile-rule: rgb(179 18 58 / .22);
+aspect-ratio: 1;
+background-color: var(--tile-paper);
+background-image: linear-gradient(to right, transparent calc(50% - .5px), var(--tile-rule) calc(50% - .5px), var(--tile-rule) calc(50% + .5px), transparent calc(50% + .5px)), linear-gradient(to bottom, transparent calc(50% - .5px), var(--tile-rule) calc(50% - .5px), var(--tile-rule) calc(50% + .5px), transparent calc(50% + .5px));
+border: 1.5px solid #b3123a;
+box-sizing: border-box;
+display: grid;
+padding: 14%;
+place-items: center; }
+
+.zodiac-art {
+block-size: 100%;
+display: block;
+inline-size: 100%; }

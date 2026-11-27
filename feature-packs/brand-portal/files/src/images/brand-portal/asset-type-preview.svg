@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img" aria-labelledby="title desc">
+<title id="title">Type preview</title>
+<desc id="desc">Preview image for the brand portal typography sheet.</desc>
+<rect width="640" height="480" fill="#f5f1e8"/>
+<rect x="44" y="44" width="552" height="392" rx="28" fill="#ffffff" stroke="#10243e" stroke-width="4"/>
+<text x="92" y="158" fill="#10243e" font-family="Georgia, serif" font-size="58">Display style</text>
+<text x="92" y="240" fill="#10243e" font-family="Arial, sans-serif" font-size="28">Body copy style for practical brand content.</text>
+<text x="92" y="314" fill="#10243e" font-family="Arial, sans-serif" font-size="22" font-weight="700">Label style for UI and metadata</text>
+</svg>

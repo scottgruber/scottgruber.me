@@ -1,0 +1,96 @@
+{% extends "layouts/base.html" %}
+
+{% from "partials/book-cover.html" import bookCover %}
+{% block content %}
+
+<div class="layout" data-layout="notebook">
+
+<div class="margin-note home-margin">
+<p class="stamp home-stamp">{% include "partials/logo.svg" %}</p>
+<p class="margin-zh" lang="zh-Hant">思高德</p>
+<p>Los Angeles</p>
+</div>
+
+<header class="opener home-opener">
+<h1 class="opener-title">Scott Gruber</h1>
+<p class="opener-lede">I ride long distances, read about deep history, study Chinese and play guitar. By day I design and build accessible websites at UCLA. This is my notebook.</p>
+</header>
+
+</div>
+
+<hr class="rule-contour">
+
+<section class="layout" data-layout="notebook" aria-labelledby="home-garden">
+<div class="margin-note">
+<p>A side project</p>
+<p><span class="data">11</span> poems, <span class="data">5</span> poets</p>
+</div>
+<div class="wide home-garden">
+<a class="home-garden-cover" href="https://gardenofpoetry.org/" tabindex="-1" aria-hidden="true">{{ bookCover("吟詩園", "聲入詩心", "古典詩歌") }}</a>
+<div>
+<h2 id="home-garden"><a href="https://gardenofpoetry.org/">Garden of Poetry</a> <span lang="zh-Hant">吟詩園</span></h2>
+<p class="home-garden-lede">A quiet place to learn classical Chinese poems by heart.</p>
+<p>Each poem can be read in traditional or simplified characters, with pinyin shown or hidden. A font playground sets two typefaces side by side, from Song to brush and grass script, or turns the poem to read vertically. Practice sheets print for copying by hand.</p>
+<p><a href="https://gardenofpoetry.org/">Visit gardenofpoetry.org</a></p>
+</div>
+</div>
+</section>
+
+<section class="layout" data-layout="notebook" aria-labelledby="home-now">
+<div class="margin-note">
+<p>Updated <time datetime="{{ now.updated }}">{{ now.updated | dateFilter("d LLL yyyy") }}</time></p>
+<p><a href="/now/">The longer version</a></p>
+</div>
+<div class="wide">
+<h2 class="running-head" id="home-now"><span>Currently</span></h2>
+<dl class="items-now">
+{% for item in now.items %}
+<div class="item-now">
+<dt>{{ item.verb }}</dt>
+<dd>{% if item.url %}<a href="{{ item.url }}">{{ item.text }}</a>{% else %}{{ item.text }}{% endif %}{% if item.zh %} <span lang="zh-Hant">{{ item.zh }}</span>{% endif %}</dd>
+</div>
+{% endfor %}
+</dl>
+</div>
+</section>
+
+<section class="home-rides" aria-labelledby="home-rides">
+<div class="layout" data-layout="notebook">
+<div class="margin-note"><p><a href="/bike-tours/">All rides</a></p></div>
+<div class="wide">
+<h2 class="running-head" id="home-rides"><span>Rides</span><span class="data">2023–2026</span></h2>
+</div>
+</div>
+<svg class="home-route" viewBox="0 0 1200 160" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+<path d="M0 110 C 90 100, 140 40, 230 58 S 360 140, 450 112 S 560 28, 660 52 S 790 140, 880 118 S 1020 40, 1100 66 S 1180 88, 1200 80"/>
+</svg>
+<ol class="items-rides" role="list">
+{% for tour in tours %}
+<li class="item-ride">
+<span class="data">{{ tour.year }}</span>
+<a href="{{ tour.url }}">{{ tour.title }}</a>{% if tour.zh %} <span lang="zh-Hant">{{ tour.zh }}</span>{% endif %}
+<span class="item-ride-meta">{{ tour.route }}{% if tour.miles %} · <span class="data">{{ tour.miles }} mi</span>{% endif %}{% if tour.days %} · {{ tour.days }} days{% endif %}</span>
+</li>
+{% endfor %}
+</ol>
+</section>
+
+<section class="layout" data-layout="notebook" aria-labelledby="home-work">
+<div class="margin-note"><p><a href="/work/">All work</a></p></div>
+<div class="wide">
+<h2 class="running-head" id="home-work"><span>Selected work</span><span class="data">{{ collections.caseStudiesItems.length }}</span></h2>
+<ol class="items-entries" role="list">
+{% for item in collections.caseStudiesItems | withoutSlug("garden-of-poetry") | head(4) %}
+<li class="item-entry">
+<span class="item-entry-number">No. {{ loop.index | pad(3) }}</span>
+<div>
+<h3><a href="{{ item.url if item.url else item.data.url }}">{{ item.data.title }}</a></h3>
+<p>{{ item.data.summary | safe }}</p>
+</div>
+</li>
+{% endfor %}
+</ol>
+</div>
+</section>
+
+{% endblock %}

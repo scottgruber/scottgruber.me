@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" role="img" aria-labelledby="title desc">
+<title id="title">Square post preview</title>
+<desc id="desc">Preview image for the square social template.</desc>
+<rect width="480" height="480" fill="#f5f1e8"/>
+<rect x="36" y="36" width="408" height="408" rx="24" fill="#10243e"/>
+<text x="72" y="132" fill="#f5f1e8" font-family="Georgia, serif" font-size="54">Campaign</text>
+<rect x="72" y="168" width="336" height="170" rx="20" fill="#c6e3de"/>
+<text x="72" y="388" fill="#f5f1e8" font-family="Arial, sans-serif" font-size="24">Square social card</text>
+</svg>

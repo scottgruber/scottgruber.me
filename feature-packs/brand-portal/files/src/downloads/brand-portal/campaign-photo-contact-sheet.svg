@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" role="img" aria-labelledby="title desc">
+<title id="title">Campaign photo contact sheet</title>
+<desc id="desc">Sample contact sheet placeholder for approved photography or stock imagery.</desc>
+<rect width="960" height="640" fill="#f5f1e8"/>
+<rect x="48" y="48" width="864" height="544" rx="28" fill="#ffffff" stroke="#10243e" stroke-width="4"/>
+<text x="96" y="132" fill="#10243e" font-family="Arial, sans-serif" font-size="36">Campaign image pack</text>
+<g>
+<rect x="96" y="176" width="224" height="152" rx="16" fill="#c6e3de"/>
+<rect x="368" y="176" width="224" height="152" rx="16" fill="#d8d3c8"/>
+<rect x="640" y="176" width="224" height="152" rx="16" fill="#d67b5d"/>
+<rect x="96" y="368" width="224" height="152" rx="16" fill="#9db7c7"/>
+<rect x="368" y="368" width="224" height="152" rx="16" fill="#f2c9b0"/>
+<rect x="640" y="368" width="224" height="152" rx="16" fill="#bccfc9"/>
+</g>
+<text x="96" y="568" fill="#10243e" font-family="Arial, sans-serif" font-size="24">Swap for approved photography, stills, or stock selections.</text>
+</svg>

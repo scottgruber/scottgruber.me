@@ -1,0 +1,40 @@
+{% extends "layouts/base.html" %}
+
+{% block content %}
+
+<div class="layout" data-layout="notebook">
+<div class="margin-note">
+<p class="margin-zh" lang="zh-Hant">寫作</p>
+<p><span class="data">{{ collections.blog.length }}</span> post{{ "s" if collections.blog.length != 1 }}</p>
+<p><a href="/feed.xml">Subscribe to the feed</a></p>
+</div>
+<header class="opener writing-opener">
+<h1 class="opener-title">Writing</h1>
+<p class="opener-lede">Notes on accessibility, web craft and design, and on what AI coding tools change for designers.</p>
+</header>
+</div>
+
+<section class="layout" data-layout="notebook" aria-labelledby="writing-posts">
+<div class="margin-note writing-topics">
+<p>Topics</p>
+<ul role="list">
+{% for topic in topics %}
+<li><a href="/writing/tag/{{ topic.name | slug }}/">{{ topic.name }}</a></li>
+{% endfor %}
+</ul>
+</div>
+<div class="wide">
+<h2 class="running-head" id="writing-posts"><span>{% if pagination.pageNumber > 0 %}Page {{ pagination.pageNumber + 1 }}{% else %}Latest{% endif %}</span></h2>
+{% if pagination.items.length %}
+{% set postListItems = pagination.items %}
+{% include "partials/post-entries.html" %}
+{% include "partials/pagination.html" %}
+{% else %}
+<div class="writing-empty ruled">
+<p>Nothing published yet. The first notes will be on the topics in the margin.</p>
+</div>
+{% endif %}
+</div>
+</section>
+
+{% endblock %}

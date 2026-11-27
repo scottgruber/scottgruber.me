@@ -1,0 +1,213 @@
+/* ==========================================================================
+BRAND BOARD
+Specimen-only styles for /brand/. Not loaded elsewhere.
+========================================================================== */
+
+.brand-seals {
+align-items: end;
+display: flex;
+flex-wrap: wrap;
+gap: var(--spacing-l);
+margin-block: var(--spacing-l); }
+
+.brand-seals figure { margin: 0; }
+
+.brand-seals figcaption {
+color: var(--color-text-muted);
+font-family: var(--font-family-alt);
+font-size: var(--font-size-s);
+font-stretch: var(--font-stretch-condensed);
+margin-block-start: var(--spacing-xs); }
+
+.brand-seal-large .seal { inline-size: 10rem; }
+
+.brand-seal-mid .seal { inline-size: 2.75rem; }
+
+.brand-stamp-demo {
+align-items: center;
+display: flex;
+font-family: var(--font-family-alt);
+font-stretch: var(--font-stretch-condensed);
+font-weight: 600;
+gap: var(--spacing-s);
+margin: 0; }
+
+/* Swatches */
+
+.items-swatches {
+display: grid;
+gap: var(--spacing-r);
+grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+list-style: none;
+margin: 0 0 var(--spacing-l);
+padding: 0; }
+
+.items-swatches > li::before { content: none; }
+
+.item-swatch {
+display: grid;
+font-size: var(--font-size-s);
+gap: .15rem;
+margin: 0; }
+
+.item-swatch-chip {
+aspect-ratio: 4 / 3;
+border: 1px solid var(--rule-strong);
+display: block;
+margin-block-end: var(--spacing-xs); }
+
+.item-swatch code {
+font-family: var(--font-family-alt);
+font-stretch: var(--font-stretch-condensed);
+font-variant-numeric: tabular-nums; }
+
+.item-swatch-meta {
+color: var(--color-text-muted);
+line-height: 1.35; }
+
+/* Contrast table */
+
+.brand-contrast {
+border-collapse: collapse;
+font-size: var(--font-size-s);
+inline-size: 100%;
+max-inline-size: 40rem; }
+
+.brand-contrast th,
+.brand-contrast td {
+border-block-end: 1px solid var(--rule);
+padding: var(--spacing-xs) var(--spacing-s) var(--spacing-xs) 0;
+text-align: start; }
+
+.brand-contrast th {
+border-block-end: 2px solid var(--ink);
+font-family: var(--font-family-alt);
+font-stretch: var(--font-stretch-condensed);
+letter-spacing: .04em;
+text-transform: uppercase; }
+
+/* Tofino width axis */
+
+.brand-widths {
+list-style: none;
+margin: var(--spacing-l) 0;
+padding: 0; }
+
+.brand-widths > li {
+align-items: baseline;
+border-block-end: 1px solid var(--rule);
+display: flex;
+font-family: var(--font-family-alt);
+font-size: clamp(2rem, 1rem + 4vw, 4.5rem);
+font-weight: 750;
+gap: var(--spacing-r);
+line-height: 1.05;
+margin: 0;
+padding-block: var(--spacing-xs); }
+
+.brand-widths > li::before { content: none; }
+
+.brand-widths .data {
+color: var(--seal);
+font-size: var(--font-size-s);
+font-weight: 700;
+inline-size: 2.5rem; }
+
+.brand-specimen { max-inline-size: var(--measure); }
+
+.brand-body { font-size: var(--font-size-r); }
+
+.brand-zh {
+font-size: var(--font-size-2xl);
+line-height: 1.4;
+margin-block: var(--spacing-r) var(--spacing-xs); }
+
+/* Grid diagram */
+
+.brand-grid {
+display: none; }
+
+@media screen and (min-width: 64em) {
+.brand-grid {
+display: grid;
+gap: var(--grid-column-gap);
+grid-template-columns: var(--grid-4-5); }
+
+.brand-grid > span {
+background-color: color-mix(in srgb, var(--seal) 10%, transparent);
+block-size: 8rem;
+border-inline: 1px solid color-mix(in srgb, var(--seal) 45%, transparent);
+color: var(--seal);
+font-family: var(--font-family-alt);
+font-size: var(--font-size-s);
+font-stretch: var(--font-stretch-condensed);
+font-weight: 700;
+margin: 0;
+padding: var(--spacing-xs); }
+}
+
+/* Highlight */
+
+.brand-highlight {
+border: 0;
+margin: 0 0 var(--spacing-l);
+padding: 0; }
+
+.brand-highlight > p:first-child {
+font-size: var(--font-size-l);
+line-height: 1.45; }
+
+/* Guitar tab staff: six lines */
+
+.brand-tab {
+background-image: repeating-linear-gradient(to bottom, var(--rule-strong) 0, var(--rule-strong) 1px, transparent 1px, transparent .9rem);
+block-size: calc(.9rem * 5 + 1px);
+border-inline: 2px solid var(--ink);
+margin-block-end: var(--spacing-l); }
+
+/* Rides opener */
+
+.brand-ride-opener {
+margin-block: var(--spacing-l);
+padding-block-start: 1rem;
+position: relative; }
+
+.brand-route {
+block-size: clamp(7rem, 14vw, 14rem);
+display: block;
+inline-size: 100%; }
+
+.brand-route path {
+fill: none;
+stroke: var(--indigo);
+stroke-linecap: round;
+stroke-width: 4;
+vector-effect: non-scaling-stroke; }
+
+.brand-mileposts {
+display: flex;
+justify-content: space-between;
+list-style: none;
+margin: 0 0 var(--spacing-l);
+padding: 0; }
+
+.brand-mileposts > li {
+border-inline-start: 2px solid var(--seal);
+font-family: var(--font-family-alt);
+font-size: var(--font-size-s);
+font-stretch: var(--font-stretch-condensed);
+margin: 0;
+padding-inline-start: var(--spacing-xs); }
+
+.brand-mileposts > li::before { content: none; }
+
+.brand-mileposts .data {
+color: var(--seal);
+display: block;
+font-weight: 700; }
+
+.brand-ride-opener .opener-title { margin-block-end: var(--spacing-s); }
+
+.brand-seals img {
+block-size: 16px;
+inline-size: 16px; }

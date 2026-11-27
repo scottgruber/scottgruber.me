@@ -1,0 +1,242 @@
+/* ==========================================================================
+RIDES
+Each tour is a spread: dates in the margin, the ride in the middle,
+and its real route, drawn from GPS data, in the outer column.
+========================================================================== */
+
+.rides-opener .opener-title { font-stretch: 50%; }
+
+.items-tours {
+list-style: none;
+margin: 0;
+padding: 0; }
+
+.items-tours > li::before { content: none; }
+
+.item-tour {
+border-block-end: 1px solid var(--rule-strong);
+margin: 0 0 var(--spacing-l);
+padding-block-end: var(--spacing-l); }
+
+.item-tour:last-child { border-block-end: 0; }
+
+.item-tour-title {
+font-size: clamp(2.25rem, 1.25rem + 4vw, 4.5rem);
+font-stretch: 112%;
+letter-spacing: -.01em;
+line-height: .95;
+margin-block-end: var(--spacing-r); }
+
+.item-tour-title a {
+color: var(--ink);
+text-decoration: none; }
+
+.item-tour-title a:hover,
+.item-tour-title a:focus-visible {
+text-decoration: underline;
+text-decoration-color: var(--seal);
+text-decoration-thickness: 4px; }
+
+/* The red line under a tour's name: its route, or its name in Chinese */
+.item-tour-title .item-tour-subtitle {
+color: var(--seal);
+display: block;
+font-size: .5em;
+margin-block-start: var(--spacing-xs); }
+
+.item-tour-title .item-tour-subtitle:not(:lang(zh-Hant)) {
+font-weight: 700;
+letter-spacing: 0; }
+
+.item-tour-body p { max-inline-size: var(--measure); }
+
+/* Odometer-style stats */
+
+.item-tour-stats {
+border-block: 2px solid var(--ink);
+display: flex;
+flex-wrap: wrap;
+gap: 0;
+margin: 0 0 var(--spacing-r); }
+
+.item-tour-stats > div {
+border-inline-end: 1px solid var(--rule-strong);
+padding: var(--spacing-s) var(--spacing-r) var(--spacing-s) 0;
+margin-inline-end: var(--spacing-r); }
+
+.item-tour-stats > div:last-child {
+border-inline-end: 0;
+margin-inline-end: 0; }
+
+.item-tour-stats dt {
+color: var(--color-text-muted);
+font-family: var(--font-family-alt);
+font-size: var(--font-size-s);
+font-stretch: var(--font-stretch-condensed);
+font-weight: 600; }
+
+.item-tour-stats dd {
+font-size: var(--font-size-xl);
+font-weight: 700;
+line-height: 1.1;
+margin: 0; }
+
+.item-tour-extra {
+color: var(--color-text-muted);
+font-size: var(--font-size-s); }
+
+.item-tour-link {
+font-family: var(--font-family-alt);
+font-weight: 700;
+text-decoration: underline;
+text-decoration-thickness: 2px;
+text-underline-offset: .2em; }
+
+/* Route drawn from GPS */
+
+.item-tour-route {
+margin: 0;
+max-inline-size: 16rem; }
+
+.item-tour-route svg {
+block-size: auto;
+display: block;
+inline-size: 100%;
+max-block-size: 22rem; }
+
+.item-tour-path {
+fill: none;
+stroke: var(--indigo);
+stroke-linecap: round;
+stroke-linejoin: round;
+stroke-width: 2.75px;
+vector-effect: non-scaling-stroke; }
+
+.item-tour-start {
+fill: var(--paper);
+stroke: var(--indigo);
+stroke-width: 2.5px;
+vector-effect: non-scaling-stroke; }
+
+.item-tour-end { fill: var(--seal); }
+
+.item-tour-route figcaption {
+color: var(--color-text-muted);
+display: flex;
+flex-wrap: wrap;
+font-family: var(--font-family-alt);
+font-size: var(--font-size-xs);
+font-stretch: var(--font-stretch-condensed);
+gap: var(--spacing-r);
+letter-spacing: .04em;
+margin-block-start: var(--spacing-s);
+text-transform: uppercase; }
+
+.item-tour-key-start::before,
+.item-tour-key-end::before {
+block-size: .6rem;
+border-radius: 50%;
+content: "";
+display: inline-block;
+inline-size: .6rem;
+margin-inline-end: .35rem; }
+
+.item-tour-key-start::before {
+background-color: var(--paper);
+box-shadow: inset 0 0 0 2px var(--indigo); }
+
+.item-tour-key-end::before { background-color: var(--seal); }
+
+@media screen and (max-width: 63.99em) {
+.item-tour-route { max-inline-size: 12rem; }
+}
+
+/* Around Los Angeles: regular loops, sketched from Strava */
+
+.rides-local-lede {
+font-size: var(--font-size-m);
+max-inline-size: var(--measure); }
+
+.items-loops {
+border-block-start: 2px solid var(--ink);
+display: grid;
+gap: 0 var(--grid-column-gap);
+list-style: none;
+margin: 0 0 var(--spacing-l);
+padding: 0; }
+
+@media screen and (min-width: 48em) {
+.items-loops { grid-template-columns: repeat(2, 1fr); }
+}
+
+.items-loops > li::before { content: none; }
+
+.item-loop {
+align-items: start;
+border-block-end: 1px solid var(--rule-strong);
+display: grid;
+gap: var(--spacing-r);
+grid-template-columns: 5.5rem 1fr;
+margin: 0;
+padding-block: var(--spacing-r); }
+
+.item-loop-route {
+block-size: 5.5rem;
+display: block;
+inline-size: 5.5rem; }
+
+.item-loop-route path {
+fill: none;
+stroke: var(--indigo);
+stroke-linecap: round;
+stroke-linejoin: round;
+stroke-width: 2.25px;
+vector-effect: non-scaling-stroke; }
+
+.item-loop h3 {
+font-size: var(--font-size-l);
+margin-block-end: var(--spacing-xs); }
+
+.item-loop p {
+font-size: var(--font-size-r);
+margin: 0 0 var(--spacing-xs); }
+
+.item-loop-stats {
+color: var(--color-text-muted);
+font-size: var(--font-size-s) !important; }
+
+.items-bigdays {
+border-block-start: 2px solid var(--ink);
+list-style: none;
+margin: 0 0 var(--spacing-r);
+padding: 0; }
+
+.items-bigdays > li {
+border-block-end: 1px solid var(--rule);
+display: flex;
+flex-wrap: wrap;
+gap: var(--spacing-xs) var(--spacing-r);
+justify-content: space-between;
+margin: 0;
+padding-block: var(--spacing-s); }
+
+.items-bigdays > li::before { content: none; }
+
+.item-bigday-name {
+font-family: var(--font-family-alt);
+font-weight: 700; }
+
+.item-bigday-meta {
+color: var(--color-text-muted);
+font-size: var(--font-size-s); }
+
+.rides-strava {
+color: var(--color-text-muted);
+font-size: var(--font-size-s); }
+
+.bigdays-group {
+color: var(--color-text-muted);
+font-family: var(--font-family-alt);
+font-size: var(--font-size-r);
+font-weight: 700;
+margin-block: var(--spacing-r) var(--spacing-xs); }

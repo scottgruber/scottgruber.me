@@ -1,0 +1,26 @@
+{% extends "layouts/base.html" %}
+
+{% block content %}
+
+<article>
+<div class="layout" data-layout="notebook">
+<div class="margin-note">
+<p class="margin-zh" lang="zh-Hant">現在</p>
+<p>Updated <time datetime="{{ updated | isoDate }}">{{ updated | dateFilter("d LLLL yyyy") }}</time></p>
+<p>A <a href="https://nownownow.com/about">now page</a>: what I’m spending my time on</p>
+</div>
+<header class="opener">
+<h1 class="opener-title">Now</h1>
+{% if lede %}<p class="opener-lede">{{ lede }}</p>{% endif %}
+</header>
+</div>
+
+<div class="layout" data-layout="notebook">
+<div class="prose">
+{{ content | safe }}
+<p class="post-end" aria-hidden="true"><span class="stamp">{% include "partials/logo.svg" %}</span></p>
+</div>
+</div>
+</article>
+
+{% endblock %}

@@ -1,0 +1,46 @@
+<head>
+
+<script>
+(() => {
+const root = document.documentElement;
+let stored = null;
+try { stored = window.localStorage.getItem("user-color-scheme"); } catch (error) {}
+const system = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+root.setAttribute("data-color-mode", stored || system);
+if (stored === "light" || stored === "dark") {
+root.setAttribute("data-user-color-scheme", stored);
+}
+})();
+</script>
+
+{% include "partials/meta.html" %}
+{% include "partials/json-ld.html" %}
+{% include "partials/analytics-head.html" %}
+
+<meta name="theme-color" content="#f6f2ea" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121a2e" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/images/seal.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/TofinoTextVariable.woff2" as="font" type="font/woff2" crossorigin>
+
+{% if features.blog %}
+<link rel="alternate" type="application/atom+xml" title="Scott Gruber: Writing" href="{{ site.assetPath }}/feed.xml" />
+{% endif %}
+<link rel="stylesheet" href="{{ site.assetPath }}/css/critical.css">
+<link rel="stylesheet" href="{{ site.assetPath }}/css/notebook.css">
+{% if pageStylesheet %}<link rel="stylesheet" href="{{ site.assetPath }}/css/{{ pageStylesheet }}.css">{% endif %}
+{% if site.fonts.mode == "google" and site.fonts.googleFontsUrl %}
+{% if site.fonts.preconnectGoogleFonts %}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+{% endif %}
+<link href="{{ site.fonts.googleFontsUrl }}" rel="stylesheet">
+{% endif %}
+{% if site.fonts.mode == "self-hosted" and site.fonts.stylesheet %}
+{% set fontStylesheetUrl = site.fonts.stylesheet %}
+{% if site.assetPath and fontStylesheetUrl.startsWith("/") %}
+{% set fontStylesheetUrl = site.assetPath + fontStylesheetUrl %}
+{% endif %}
+<link rel="stylesheet" href="{{ fontStylesheetUrl }}">
+{% endif %}
+
+</head>

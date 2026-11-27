@@ -1,0 +1,18 @@
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header role="banner" class="masthead">
+
+<a class="masthead-home" href="/" {% if page.url == "/" %}aria-current="page"{% endif %}>
+{% include "partials/logo.svg" %}
+<span class="masthead-name">Scott Gruber</span>
+</a>
+
+<nav class="masthead-nav" aria-label="Primary">
+<ul role="list">
+{% for item in navigation.items %}
+<li><a href="{{ item.url }}"{% if page.url and page.url.startsWith(item.url) %} aria-current="{% if page.url == item.url %}page{% else %}true{% endif %}"{% endif %}>{{ item.text }}</a></li>
+{% endfor %}
+</ul>
+</nav>
+
+</header>

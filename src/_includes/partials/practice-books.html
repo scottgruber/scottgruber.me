@@ -1,0 +1,19 @@
+{# Books from one library shelf: pass `shelfKey` #}
+{% set shelf = library.shelves | findBy("key", shelfKey) %}
+{% if shelf and shelf.books.length %}
+<section class="layout" data-layout="notebook" aria-labelledby="books-{{ shelfKey }}">
+<div class="margin-note"><p>From the <a href="/library/#shelf-{{ shelfKey }}">library</a></p></div>
+<div class="wide">
+<h2 class="running-head" id="books-{{ shelfKey }}"><span>Learning from</span><span class="data">{{ shelf.books.length }} books</span></h2>
+<ul class="items-books" role="list">
+{% for book in shelf.books %}
+<li class="item-book">
+<a href="/library/{{ book.slug }}/">{{ book.title }}</a>
+{% if book.author %}<span class="item-book-author">{{ book.author }}</span>{% endif %}
+<span class="item-book-count data">{{ book.highlights.length }} highlight{{ "s" if book.highlights.length != 1 }}</span>
+</li>
+{% endfor %}
+</ul>
+</div>
+</section>
+{% endif %}

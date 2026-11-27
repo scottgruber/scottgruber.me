@@ -1,0 +1,63 @@
+{% extends "layouts/base.html" %}
+
+{% block content %}
+
+{% set shelf = library.shelves | findBy("key", book.shelf) %}
+
+<article>
+
+<div class="layout" data-layout="notebook">
+
+<div class="margin-note book-margin">
+<p><a href="/library/">Library</a></p>
+{% if book.cover %}<img class="book-cover" src="{{ book.cover }}" alt="" loading="lazy">{% endif %}
+{% if book.finished %}<p class="stamp">{% include "partials/logo.svg" %}</p><p>Finished</p>{% endif %}
+{% if book.reading %}<p>Reading now</p>{% endif %}
+{% if book.fromShelf %}<p>From my bookshelf</p>{% else %}<p><span class="data">{{ book.highlights.length }}</span> highlight{{ "s" if book.highlights.length != 1 }}</p>{% endif %}
+{% if shelf %}<p><a href="/library/#shelf-{{ shelf.key }}">{{ shelf.label }}</a></p>{% endif %}
+{% if book.sourceUrl %}<p><a href="{{ book.sourceUrl }}">Read the original</a></p>{% endif %}
+</div>
+
+<header class="opener book-opener">
+<h1 class="opener-title">{{ book.title }}</h1>
+{% if book.author %}<p class="opener-lede">{{ book.author }}</p>{% endif %}
+{% include "partials/library-sample-note.html" %}
+</header>
+
+</div>
+
+{% if book.note %}
+<section class="layout" data-layout="notebook" aria-labelledby="book-note">
+<div class="margin-note"><p>Why it’s here</p></div>
+<div>
+<h2 class="running-head" id="book-note"><span>Note</span></h2>
+<p class="book-note">{{ book.note }}</p>
+{% if not book.highlights.length %}<p><a href="/library/">Back to the library</a></p>{% endif %}
+</div>
+</section>
+{% endif %}
+
+{% if book.highlights.length %}
+<section class="layout" data-layout="notebook" aria-labelledby="book-highlights">
+<div class="margin-note"><p>Marked passages, in reading order</p></div>
+<div>
+<h2 class="running-head" id="book-highlights"><span>Highlights</span></h2>
+<ol class="items-highlights" role="list">
+{% for h in book.highlights %}
+<li class="item-highlight">
+<p class="item-highlight-location data">{% if h.location %}{{ h.location }}{% else %}No. {{ loop.index | pad(2) }}{% endif %}</p>
+<blockquote>
+{% for para in h.text | split("\n") %}<p>{{ para }}</p>{% endfor %}
+</blockquote>
+{% if h.note %}<p class="item-highlight-note"><span class="item-highlight-note-label">Note</span> {{ h.note }}</p>{% endif %}
+</li>
+{% endfor %}
+</ol>
+<p><a href="/library/">Back to the library</a></p>
+</div>
+</section>
+{% endif %}
+
+</article>
+
+{% endblock %}

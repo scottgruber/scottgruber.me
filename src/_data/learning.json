@@ -1,0 +1,55 @@
+{
+  "note": "Courses and continuing education, newest first. \"when\" is optional.",
+  "courses": [
+    {
+      "title": "Smashing AI 2027 Conference",
+      "provider": "SmashingConf",
+      "url": "https://smashingconf.com/ai-2027-conference",
+      "topic": "AI and design",
+      "when": "Dec 1, 2026"
+    },
+    {
+      "title": "Complete CSS",
+      "provider": "Piccalilli",
+      "url": "https://piccalil.li/complete-css/lessons",
+      "topic": "CSS"
+    },
+    {
+      "title": "Practical Accessibility",
+      "provider": "Sara Soueidan",
+      "url": "https://practical-accessibility.today/",
+      "topic": "Accessibility"
+    },
+    {
+      "title": "Better UX with AI",
+      "provider": "Paul Boag",
+      "url": "https://better-ux-with-ai.boagworld.com",
+      "topic": "AI and design"
+    },
+    {
+      "title": "Essential AI",
+      "provider": "UCLA Extension",
+      "url": "",
+      "topic": "AI and design"
+    },
+    {
+      "title": "Presenting Design with Confidence",
+      "provider": "Mule Design",
+      "url": "https://www.muledesign.com/workshops/presenting-w-confidence",
+      "topic": "Design"
+    },
+    {
+      "title": "Research Done Right",
+      "provider": "Mule Design",
+      "url": "https://www.muledesign.com/workshops/research-done-right",
+      "topic": "Research"
+    },
+    {
+      "title": "Digital project management training",
+      "provider": "Louder Than Ten",
+      "url": "https://louderthanten.com/digital-pm-training",
+      "topic": "Project management",
+      "when": "Earlier"
+    }
+  ]
+}

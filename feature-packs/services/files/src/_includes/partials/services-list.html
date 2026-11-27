@@ -1,0 +1,21 @@
+{% set listedServices = serviceItems or collections.servicesItems %}
+{% set contactReferrer = helpers.getContactReferrer(page) %}
+{% set contactPlacement = contactPlacement or "section-two" %}
+
+{% for item in listedServices %}
+{% if item.url != page.url %}
+<article class="item-service">
+{% if item.data.thumbnail %}
+<a href="{{ item.url }}"><img src="{{ item.data.thumbnail }}" alt="{{ item.data.title }}"></a>
+{% endif %}
+
+<h3><a href="{{ item.url }}">{{ item.data.title }}</a></h3>
+
+{% if item.data.lede %}<p>{{ item.data.lede }}</p>{% endif %}
+
+{% if item.data.ctaText and item.data.ctaUrl %}
+<p data-size="s"><a href="{% if helpers.isContactPageUrl(item.data.ctaUrl) %}/contact/?referrer={{ contactReferrer }}&placement={{ contactPlacement }}{% else %}{{ item.data.ctaUrl }}{% endif %}">{{ item.data.ctaText }}</a></p>
+{% endif %}
+</article>
+{% endif %}
+{% endfor %}

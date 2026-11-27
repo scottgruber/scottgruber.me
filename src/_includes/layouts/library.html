@@ -1,0 +1,72 @@
+{% extends "layouts/base.html" %}
+
+{% block content %}
+
+<div class="layout" data-layout="notebook">
+<div class="margin-note">
+<p class="margin-zh" lang="zh-Hant">書房</p>
+<p><span class="data">{{ library.books.length }}</span> on the shelves</p>
+<p><span class="data">{{ library.highlightCount }}</span> passages marked</p>
+<p>A thicker spine means more passages marked</p>
+</div>
+<header class="opener library-opener">
+<h1 class="opener-title">Library</h1>
+<p class="opener-lede">What I’m reading and what I’ve read, with the passages I marked. Mostly history, from prehistory and ancient Rome to modern Europe, and every era of China and Taiwan, with music, sports, design and thrillers mixed in.</p>
+{% include "partials/library-sample-note.html" %}
+</header>
+</div>
+
+{% if not library.books.length %}
+<div class="layout" data-layout="notebook">
+<div class="margin-note"><p>Empty shelves</p></div>
+<p>The shelves are being stocked. Check back soon.</p>
+</div>
+{% endif %}
+
+{% if library.reading.length %}
+<section class="layout" data-layout="notebook" aria-labelledby="library-reading">
+<div class="margin-note"><p>On the nightstand</p></div>
+<div class="wide">
+<h2 class="running-head" id="library-reading"><span>Reading now</span></h2>
+{% for book in library.reading %}
+{% set passage = book.highlights | last %}
+<article class="item-reading">
+{% if book.cover %}<a class="item-reading-cover" href="/library/{{ book.slug }}/" tabindex="-1" aria-hidden="true"><img src="{{ book.cover }}" alt="" loading="lazy"></a>{% endif %}
+<div>
+<h3><a href="/library/{{ book.slug }}/">{{ book.title }}</a></h3>
+{% if book.author %}<p class="item-reading-author">{{ book.author }}</p>{% endif %}
+{% if passage %}
+<blockquote class="item-reading-passage">
+<p><mark>{{ passage.text | truncate(260) }}</mark></p>
+{% if passage.location %}<footer class="data">Latest highlight · {{ passage.location }}</footer>{% endif %}
+</blockquote>
+{% endif %}
+</div>
+</article>
+{% endfor %}
+</div>
+</section>
+{% endif %}
+
+{% for shelf in library.shelves %}
+<section class="layout" data-layout="notebook" aria-labelledby="shelf-{{ shelf.key }}">
+<div class="margin-note"><p>Shelf <span class="data">{{ loop.index | pad(2) }}</span></p></div>
+<div class="wide">
+<h2 class="running-head" id="shelf-{{ shelf.key }}"><span>{{ shelf.label }}</span><span class="data">{{ shelf.books.length }}</span></h2>
+<ul class="items-spines" role="list">
+{% for book in shelf.books %}
+{% set n = book.highlights.length %}
+<li class="item-spine" style="--spine-height: {{ book.spine.height }}rem; --spine-width: {{ book.spine.width }}rem;">
+<a href="/library/{{ book.slug }}/">
+<span class="item-spine-title">{{ book.spine.title }}</span>
+{% if book.spine.author %}<span class="item-spine-author">{{ book.spine.author }}</span>{% endif %}<span class="visually-hidden">, {% if book.fromShelf %}from my bookshelf{% else %}{{ n }} highlight{{ "s" if n != 1 }}{% endif %}{% if book.finished %}, finished{% endif %}</span>
+</a>
+{% if book.finished %}<span class="stamp item-spine-stamp" aria-hidden="true">{% include "partials/logo.svg" %}</span>{% endif %}
+</li>
+{% endfor %}
+</ul>
+</div>
+</section>
+{% endfor %}
+
+{% endblock %}

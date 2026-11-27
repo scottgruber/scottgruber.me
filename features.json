@@ -1,0 +1,12 @@
+{
+  "blog": true,
+  "brandPortal": false,
+  "caseStudies": true,
+  "changelog": false,
+  "faqs": false,
+  "navigationMenus": false,
+  "portfolio": false,
+  "services": false,
+  "testimonials": false,
+  "team": false
+}

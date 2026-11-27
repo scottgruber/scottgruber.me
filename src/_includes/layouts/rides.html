@@ -1,0 +1,113 @@
+{% extends "layouts/base.html" %}
+
+{% set totalMiles = tours | sum("miles") %}
+{% set totalDays = tours | sum("days") %}
+
+{% block content %}
+
+<div class="layout" data-layout="notebook">
+<div class="margin-note">
+<p class="margin-zh" lang="zh-Hant">騎車</p>
+<p><span class="data">{{ tours.length }}</span> tours</p>
+<p><span class="data">{{ totalMiles | round | int | num }} mi</span> · <span class="data">{{ (totalMiles * 1.609344) | round | int | num }} km</span></p>
+<p><span class="data">{{ totalDays }}</span> days in the saddle</p>
+</div>
+<header class="opener rides-opener">
+<h1 class="opener-title">Rides</h1>
+<p class="opener-lede">Endurance rides around Los Angeles, and long tours down the California coast and around Taiwan.</p>
+</header>
+</div>
+
+<hr class="rule-contour">
+
+{% if localRides.loops.length %}
+<section aria-labelledby="rides-local">
+<div class="layout" data-layout="notebook">
+<div class="margin-note">
+<p>Since {{ localRides.since | dateFilter("LLLL yyyy") }}</p>
+<p><span class="data">{{ localRides.rides | num }}</span> rides outdoors</p>
+<p><span class="data">{{ localRides.miles | num }} mi</span> · <span class="data">{{ localRides.feet | num }} ft</span> climbed</p>
+<p>Clubs: <a href="https://www.rapha.cc/us/en/clubhouses/los-angeles">Rapha Cycling Club</a>, <a href="https://domestiquecyclingclub.com">Domestique Cycling Club</a></p>
+</div>
+<div class="wide">
+<h2 class="running-head" id="rides-local"><span>Around Los Angeles</span><span class="data">{{ localRides.loops.length }} regular loops</span></h2>
+<p class="rides-local-lede">Road and gravel, solo and with friends: the loops I ride most, drawn from my rides. Each sketch leaves off the first and last couple of miles.</p>
+<ol class="items-loops" role="list">
+{% for loop in localRides.loops %}
+<li class="item-loop">
+{% if loop.shape %}<svg class="item-loop-route" viewBox="-8 -8 {{ loop.shape.width + 16 }} {{ loop.shape.height + 16 }}" aria-hidden="true" focusable="false"><path d="{{ loop.shape.d }}"/></svg>{% endif %}
+<div>
+<h3>{{ loop.name }}</h3>
+<p>{{ loop.blurb }}</p>
+<p class="item-loop-stats"><span class="data">{{ loop.count }}</span> ride{{ "s" if loop.count != 1 }} · usually <span class="data">{{ loop.miles }} mi</span>, <span class="data">{{ loop.feet | num }} ft</span></p>
+</div>
+</li>
+{% endfor %}
+</ol>
+
+{% if localRides.highlights.length %}
+<h3 class="running-head"><span>Big days</span></h3>
+{% for group in localRides.highlights %}
+<h4 class="bigdays-group">{{ group.label }}</h4>
+<ul class="items-bigdays" role="list">
+{% for day in group.rides %}
+<li><span class="item-bigday-name">{{ day.title }}</span> <span class="item-bigday-meta">{{ day.place }}, {{ day.month | dateFilter("LLLL yyyy") }} · <span class="data">{{ day.miles }} mi</span>, <span class="data">{{ day.feet | num }} ft</span></span></li>
+{% endfor %}
+</ul>
+{% endfor %}
+{% endif %}
+<p class="rides-strava">Ride data from <a href="https://www.strava.com">Strava</a>.</p>
+</div>
+</div>
+</section>
+
+<div class="layout" data-layout="notebook">
+<div class="margin-note"><p>Long rides with their own notebooks</p></div>
+<div class="wide"><h2 class="running-head" id="rides-tours"><span>Tours</span><span class="data">{{ tours.length }}</span></h2></div>
+</div>
+{% endif %}
+
+<ol class="items-tours" role="list">
+{% for tour in tours %}
+{% set shape = routeShapes[tour.key] %}
+<li class="item-tour">
+<article class="layout" data-layout="notebook" aria-labelledby="tour-{{ tour.key }}">
+
+<div class="margin-note">
+<p class="item-entry-number">No. {{ loop.index | pad(2) }}</p>
+<p><span class="data">{{ tour.year }}</span></p>
+{% if tour.dates %}<p>{{ tour.dates }}</p>{% endif %}
+<p>{{ tour.start }}{% if tour.end != tour.start %} to {{ tour.end }}{% else %}, and back{% endif %}</p>
+</div>
+
+<div class="item-tour-body">
+<h2 class="item-tour-title" id="tour-{{ tour.key }}"><a href="{{ tour.url }}">{{ tour.title }}</a>{% if tour.zh %} <span class="item-tour-subtitle" lang="zh-Hant">{{ tour.zh }}</span>{% elif tour.subtitle %} <span class="item-tour-subtitle">{{ tour.subtitle }}</span>{% endif %}</h2>
+<dl class="item-tour-stats">
+<div><dt>Distance</dt><dd class="data">{{ tour.miles }} mi</dd></div>
+<div><dt>Metric</dt><dd class="data">{{ (tour.miles * 1.609344) | round | int }} km</dd></div>
+<div><dt>Days</dt><dd class="data">{{ tour.days }}</dd></div>
+</dl>
+{% if tour.extra %}<p class="item-tour-extra">{{ tour.extra | capitalize }}.</p>{% endif %}
+<p>{{ tour.summary }}</p>
+<p><a class="item-tour-link" href="{{ tour.url }}">Open the {{ tour.title }} notebook</a></p>
+</div>
+
+{% if shape %}
+<figure class="aside-note item-tour-route">
+<svg viewBox="-10 -10 {{ shape.width + 20 }} {{ shape.height + 20 }}" role="img" aria-labelledby="route-{{ tour.key }}">
+<title id="route-{{ tour.key }}">Route map: {{ tour.route }}</title>
+<path class="item-tour-path" d="{{ shape.d }}"/>
+{% set startPt = shape.d | routeEnd("start") %}{% set endPt = shape.d | routeEnd("end") %}
+<circle class="item-tour-start" cx="{{ startPt[0] }}" cy="{{ startPt[1] }}" r="5"/>
+<circle class="item-tour-end" cx="{{ endPt[0] }}" cy="{{ endPt[1] }}" r="7"/>
+</svg>
+<figcaption><span class="item-tour-key-start">{{ tour.start }}</span>{% if tour.end != tour.start %} <span class="item-tour-key-end">{{ tour.end }}</span>{% endif %}</figcaption>
+</figure>
+{% endif %}
+
+</article>
+</li>
+{% endfor %}
+</ol>
+
+{% endblock %}

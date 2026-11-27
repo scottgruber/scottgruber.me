@@ -1,0 +1,16 @@
+{
+  "featureFlag": "brandPortal",
+  "mainNavigationItems": [
+    {
+      "text": "Brand portal",
+      "url": "/brand-portal/"
+    }
+  ],
+  "footerNavigationItems": [
+    {
+      "text": "Brand portal",
+      "url": "/brand-portal/"
+    }
+  ],
+  "cms": true
+}

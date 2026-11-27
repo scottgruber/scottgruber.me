@@ -1,0 +1,41 @@
+---
+layout: layouts/notebook.html
+title: Practice
+metaDesc: Scott Gruber’s practice logs for learning Chinese and playing guitar, with projects, books and resources.
+permalink: /practice/
+pageStylesheet: practice
+---
+{% set chinaShelf = library.shelves | findBy("key", "china") %}
+{% set musicShelf = library.shelves | findBy("key", "music") %}
+
+<div class="layout" data-layout="notebook">
+<div class="margin-note">
+<p class="margin-zh" lang="zh-Hant">練習</p>
+<p>Two practices</p>
+<p>Kept up between rides and books</p>
+</div>
+<header class="opener practice-opener">
+<h1 class="opener-title">Practice</h1>
+<p class="opener-lede">Two things I keep working at: Chinese and the guitar. Here are the projects they’ve led to, the books I learn from, and the resources I use.</p>
+</header>
+</div>
+
+<hr class="rule-contour">
+
+<div class="layout" data-layout="notebook">
+<div class="wide items-practices">
+
+<a class="item-practice item-practice-chinese" href="/practice/chinese/">
+<span class="tianzige practice-tianzige" lang="zh-Hant" aria-hidden="true"><span>中</span><span>文</span></span>
+<h2 class="item-practice-title">Chinese</h2>
+<span class="item-practice-meta">Poems, the zodiac, my wife’s memoir site and a ride around Taiwan{% if chinaShelf %} · <span class="data">{{ chinaShelf.books.length }}</span> books{% endif %}</span>
+</a>
+
+<a class="item-practice item-practice-guitar" href="/practice/guitar/">
+<span class="practice-tab" aria-hidden="true"></span>
+<h2 class="item-practice-title">Guitar</h2>
+<span class="item-practice-meta">Classical guitar, with two teachers online{% if musicShelf %} · <span class="data">{{ musicShelf.books.length }}</span> books{% endif %}</span>
+</a>
+
+</div>
+</div>

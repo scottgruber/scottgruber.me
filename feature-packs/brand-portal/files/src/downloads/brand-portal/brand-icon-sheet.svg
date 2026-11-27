@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" role="img" aria-labelledby="title desc">
+<title id="title">Brand icon sheet</title>
+<desc id="desc">Sample icon library placeholder for the brand portal feature pack.</desc>
+<rect width="960" height="640" fill="#f5f1e8"/>
+<rect x="48" y="48" width="864" height="544" rx="28" fill="#ffffff" stroke="#10243e" stroke-width="4"/>
+<text x="96" y="132" fill="#10243e" font-family="Arial, sans-serif" font-size="36">Approved icon library</text>
+<g fill="none" stroke="#10243e" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="176" cy="248" r="44"/>
+<path d="M292 208l48 80 48-80 48 80"/>
+<rect x="452" y="204" width="88" height="88" rx="18"/>
+<path d="M656 208v88m-44-44h88"/>
+<path d="M124 408h104m-52-52v104"/>
+<path d="M308 360l80 96m0-96-80 96"/>
+<path d="M468 408h72l24 48 24-48h72"/>
+<path d="M676 360l-52 96h104z"/>
+</g>
+<text x="96" y="560" fill="#10243e" font-family="Arial, sans-serif" font-size="24">Replace with final SVG exports when the client set is ready.</text>
+</svg>

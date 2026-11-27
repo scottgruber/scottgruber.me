@@ -1,0 +1,44 @@
+{% extends "layouts/base.html" %}
+
+{% set postDate = date or page.date %}
+{% set newer = collections.blog | getPreviousCollectionItem(page) %}
+{% set older = collections.blog | getNextCollectionItem(page) %}
+
+{% block content %}
+
+<article>
+
+<div class="layout" data-layout="notebook">
+<div class="margin-note post-margin">
+<p><a href="/writing/">All writing</a></p>
+<p><time datetime="{{ postDate | isoDate }}">{{ postDate | dateFilter("d LLLL yyyy") }}</time></p>
+<p><span class="data">{{ content | readingTime }}</span> min read</p>
+{% if postTags %}<ul class="post-margin-tags" role="list">{% for tag in postTags %}<li><a href="/writing/tag/{{ tag | slug }}/">{{ tag }}</a></li>{% endfor %}</ul>{% endif %}
+{% if draft %}<p class="draft-mark">Draft · not published</p>{% endif %}
+</div>
+<header class="opener post-opener">
+<h1 class="opener-title">{{ title }}</h1>
+{% if summary %}<p class="opener-lede">{{ summary }}</p>{% endif %}
+</header>
+</div>
+
+<div class="layout" data-layout="notebook">
+<div class="prose">
+{{ content | safe }}
+<p class="post-end" aria-hidden="true"><span class="stamp">{% include "partials/logo.svg" %}</span></p>
+</div>
+</div>
+
+</article>
+
+{% if newer or older %}
+<nav class="layout" data-layout="notebook" aria-label="More writing">
+<div class="margin-note"><p>More writing</p></div>
+<ul class="wide post-pager" role="list">
+{% if older %}<li><span>Older</span> <a href="{{ older.url }}">{{ older.data.title }}</a></li>{% endif %}
+{% if newer %}<li><span>Newer</span> <a href="{{ newer.url }}">{{ newer.data.title }}</a></li>{% endif %}
+</ul>
+</nav>
+{% endif %}
+
+{% endblock %}

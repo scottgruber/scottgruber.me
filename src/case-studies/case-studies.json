@@ -1,0 +1,5 @@
+{
+  "layout": "layouts/case-study.html",
+  "permalink": "/work/{{ slug or page.fileSlug }}/index.html",
+  "tags": []
+}

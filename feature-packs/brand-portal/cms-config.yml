@@ -1,0 +1,179 @@
+pagesFiles:
+  - label: "Brand portal overview"
+    name: "brand_portal_overview"
+    file: "src/brand-portal.md"
+    fields:
+      - { label: "Layout", name: "layout", widget: "hidden", default: "layouts/brand-portal-home.html" }
+      - { label: "Permalink", name: "permalink", widget: "hidden", default: "/brand-portal/" }
+      - { label: "Order", name: "order", widget: "hidden", default: 1 }
+      - { label: "Portal navigation label", name: "portalNavLabel", widget: "hidden", default: "Overview" }
+      - { label: "Title", name: "title", widget: "string", default: "Brand portal" }
+      - { label: "Meta description", name: "metaDesc", widget: "text", required: false }
+      - { label: "Summary", name: "summary", widget: "text", required: false }
+      - { label: "Lede", name: "lede", widget: "markdown", required: false }
+      - { label: "Body", name: "body", widget: "markdown", required: false }
+  - label: "Brand portal guidelines"
+    name: "brand_portal_guidelines"
+    file: "src/brand-portal/guidelines.md"
+    fields:
+      - { label: "Layout", name: "layout", widget: "hidden", default: "layouts/brand-portal-guidelines.html" }
+      - { label: "Permalink", name: "permalink", widget: "hidden", default: "/brand-portal/guidelines/" }
+      - { label: "Order", name: "order", widget: "hidden", default: 2 }
+      - { label: "Portal navigation label", name: "portalNavLabel", widget: "hidden", default: "Guidelines" }
+      - { label: "Title", name: "title", widget: "string", default: "Brand guidelines" }
+      - { label: "Meta description", name: "metaDesc", widget: "text", required: false }
+      - { label: "Summary", name: "summary", widget: "text", required: false }
+      - { label: "Lede", name: "lede", widget: "markdown", required: false }
+      - label: "Principles"
+        name: "principles"
+        widget: "list"
+        required: false
+        fields:
+          - { label: "Title", name: "title", widget: "string" }
+          - { label: "Text", name: "text", widget: "text" }
+      - label: "Logo guidance"
+        name: "logoRules"
+        widget: "list"
+        required: false
+        fields:
+          - { label: "Title", name: "title", widget: "string" }
+          - { label: "Text", name: "text", widget: "text" }
+      - label: "Colour palette"
+        name: "colourPalette"
+        widget: "list"
+        required: false
+        fields:
+          - { label: "Name", name: "name", widget: "string" }
+          - { label: "Hex", name: "hex", widget: "string" }
+          - { label: "Usage", name: "usage", widget: "text" }
+      - label: "Type styles"
+        name: "typeStyles"
+        widget: "list"
+        required: false
+        fields:
+          - { label: "Role", name: "role", widget: "string" }
+          - { label: "Family", name: "family", widget: "string" }
+          - { label: "Notes", name: "notes", widget: "text" }
+      - { label: "Do items", name: "dos", widget: "list", required: false, field: { label: "Do", name: "do", widget: "string" } }
+      - { label: "Don’t items", name: "donts", widget: "list", required: false, field: { label: "Don’t", name: "dont", widget: "string" } }
+      - { label: "Body", name: "body", widget: "markdown", required: false }
+  - label: "Brand portal assets"
+    name: "brand_portal_assets_page"
+    file: "src/brand-portal/assets.md"
+    fields:
+      - { label: "Layout", name: "layout", widget: "hidden", default: "layouts/brand-portal-assets.html" }
+      - { label: "Permalink", name: "permalink", widget: "hidden", default: "/brand-portal/assets/" }
+      - { label: "Order", name: "order", widget: "hidden", default: 3 }
+      - { label: "Portal navigation label", name: "portalNavLabel", widget: "hidden", default: "Assets" }
+      - { label: "Title", name: "title", widget: "string", default: "Assets and downloads" }
+      - { label: "Meta description", name: "metaDesc", widget: "text", required: false }
+      - { label: "Summary", name: "summary", widget: "text", required: false }
+      - { label: "Lede", name: "lede", widget: "markdown", required: false }
+      - { label: "Body", name: "body", widget: "markdown", required: false }
+  - label: "Brand portal social assets"
+    name: "brand_portal_social_page"
+    file: "src/brand-portal/social.md"
+    fields:
+      - { label: "Layout", name: "layout", widget: "hidden", default: "layouts/brand-portal-social.html" }
+      - { label: "Permalink", name: "permalink", widget: "hidden", default: "/brand-portal/social/" }
+      - { label: "Order", name: "order", widget: "hidden", default: 4 }
+      - { label: "Portal navigation label", name: "portalNavLabel", widget: "hidden", default: "Social" }
+      - { label: "Title", name: "title", widget: "string", default: "Social assets" }
+      - { label: "Meta description", name: "metaDesc", widget: "text", required: false }
+      - { label: "Summary", name: "summary", widget: "text", required: false }
+      - { label: "Lede", name: "lede", widget: "markdown", required: false }
+      - { label: "Body", name: "body", widget: "markdown", required: false }
+  - label: "Brand portal resources"
+    name: "brand_portal_resources_page"
+    file: "src/brand-portal/resources.md"
+    fields:
+      - { label: "Layout", name: "layout", widget: "hidden", default: "layouts/brand-portal-resources.html" }
+      - { label: "Permalink", name: "permalink", widget: "hidden", default: "/brand-portal/resources/" }
+      - { label: "Order", name: "order", widget: "hidden", default: 5 }
+      - { label: "Portal navigation label", name: "portalNavLabel", widget: "hidden", default: "Resources" }
+      - { label: "Title", name: "title", widget: "string", default: "Documents and resources" }
+      - { label: "Meta description", name: "metaDesc", widget: "text", required: false }
+      - { label: "Summary", name: "summary", widget: "text", required: false }
+      - { label: "Lede", name: "lede", widget: "markdown", required: false }
+      - { label: "Body", name: "body", widget: "markdown", required: false }
+  - label: "Brand portal contact"
+    name: "brand_portal_contact_page"
+    file: "src/brand-portal/contact.md"
+    fields:
+      - { label: "Layout", name: "layout", widget: "hidden", default: "layouts/brand-portal-contact.html" }
+      - { label: "Permalink", name: "permalink", widget: "hidden", default: "/brand-portal/contact/" }
+      - { label: "Order", name: "order", widget: "hidden", default: 6 }
+      - { label: "Portal navigation label", name: "portalNavLabel", widget: "hidden", default: "Contact" }
+      - { label: "Title", name: "title", widget: "string", default: "Help and contact" }
+      - { label: "Meta description", name: "metaDesc", widget: "text", required: false }
+      - { label: "Summary", name: "summary", widget: "text", required: false }
+      - { label: "Lede", name: "lede", widget: "markdown", required: false }
+      - label: "Contact cards"
+        name: "contactCards"
+        widget: "list"
+        required: false
+        fields:
+          - { label: "Title", name: "title", widget: "string" }
+          - { label: "Body", name: "body", widget: "text" }
+          - { label: "Link label", name: "linkLabel", widget: "string", required: false }
+          - { label: "Link URL", name: "linkUrl", widget: "string", required: false }
+      - { label: "Request steps", name: "requestSteps", widget: "list", required: false, field: { label: "Step", name: "step", widget: "string" } }
+      - { label: "Body", name: "body", widget: "markdown", required: false }
+collections:
+  - name: "brand-portal-assets"
+    label: "Brand portal assets"
+    folder: "src/brand-portal/assets"
+    create: true
+    slug: "{{slug}}"
+    preview_path: "brand-portal/assets"
+    fields:
+      - { label: "Layout", name: "layout", widget: "hidden", default: false }
+      - { label: "Permalink", name: "permalink", widget: "hidden", default: false }
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Summary", name: "summary", widget: "text" }
+      - { label: "Asset group", name: "assetGroup", widget: "string" }
+      - { label: "Format", name: "format", widget: "string" }
+      - { label: "Download label", name: "downloadLabel", widget: "string", required: false }
+      - { label: "File", name: "file", widget: "file", media_folder: "src/downloads/brand-portal", public_folder: "/downloads/brand-portal" }
+      - { label: "Preview image", name: "previewImage", widget: "image", required: false, media_folder: "src/images/brand-portal", public_folder: "/images/brand-portal" }
+      - { label: "Usage notes", name: "usageNotes", widget: "text", required: false }
+      - { label: "Featured", name: "featured", widget: "boolean", required: false, default: false }
+      - { label: "Order", name: "order", widget: "number", value_type: "int", min: 1, required: false }
+  - name: "brand-portal-social"
+    label: "Brand portal social assets"
+    folder: "src/brand-portal/social"
+    create: true
+    slug: "{{slug}}"
+    preview_path: "brand-portal/social"
+    fields:
+      - { label: "Layout", name: "layout", widget: "hidden", default: false }
+      - { label: "Permalink", name: "permalink", widget: "hidden", default: false }
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Summary", name: "summary", widget: "text" }
+      - { label: "Channel", name: "channel", widget: "string" }
+      - { label: "Dimensions", name: "dimensions", widget: "string", required: false }
+      - { label: "Download label", name: "downloadLabel", widget: "string", required: false }
+      - { label: "File", name: "file", widget: "file", media_folder: "src/downloads/brand-portal", public_folder: "/downloads/brand-portal" }
+      - { label: "Preview image", name: "previewImage", widget: "image", required: false, media_folder: "src/images/brand-portal", public_folder: "/images/brand-portal" }
+      - { label: "Usage notes", name: "usageNotes", widget: "text", required: false }
+      - { label: "Featured", name: "featured", widget: "boolean", required: false, default: false }
+      - { label: "Order", name: "order", widget: "number", value_type: "int", min: 1, required: false }
+  - name: "brand-portal-documents"
+    label: "Brand portal documents"
+    folder: "src/brand-portal/documents"
+    create: true
+    slug: "{{slug}}"
+    preview_path: "brand-portal/resources"
+    fields:
+      - { label: "Layout", name: "layout", widget: "hidden", default: false }
+      - { label: "Permalink", name: "permalink", widget: "hidden", default: false }
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Summary", name: "summary", widget: "text" }
+      - { label: "Document type", name: "documentType", widget: "string" }
+      - { label: "Updated label", name: "updated", widget: "string", required: false }
+      - { label: "Download label", name: "downloadLabel", widget: "string", required: false }
+      - { label: "File", name: "file", widget: "file", media_folder: "src/downloads/brand-portal", public_folder: "/downloads/brand-portal" }
+      - { label: "Preview image", name: "previewImage", widget: "image", required: false, media_folder: "src/images/brand-portal", public_folder: "/images/brand-portal" }
+      - { label: "Usage notes", name: "usageNotes", widget: "text", required: false }
+      - { label: "Featured", name: "featured", widget: "boolean", required: false, default: false }
+      - { label: "Order", name: "order", widget: "number", value_type: "int", min: 1, required: false }

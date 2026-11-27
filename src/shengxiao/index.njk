@@ -1,0 +1,52 @@
+---
+layout: layouts/notebook.html
+title: Chinese zodiac
+metaDesc: The twelve animals of the Chinese zodiac, each drawn in SVG by Scott Gruber, with their traits and years.
+permalink: /shengxiao/
+pageStylesheet: zodiac
+---
+{% set now = zodiac.current %}
+
+<div class="layout" data-layout="notebook">
+<div class="margin-note">
+<p class="margin-zh" lang="zh-Hant">生肖</p>
+<p>Twelve animals, one for each year of the cycle</p>
+</div>
+<header class="opener">
+<h1 class="opener-title">Chinese zodiac</h1>
+<p class="opener-lede">The twelve animals of the <span lang="zh-Hant">生肖</span> cycle, each drawn in SVG. Find your year, or start with this one.</p>
+</header>
+</div>
+
+<section class="layout" data-layout="notebook" aria-labelledby="zodiac-now">
+<div class="margin-note">
+<p>This year</p>
+{% if now.newYear %}<p>Since <time datetime="{{ now.newYear }}">{{ now.newYear | dateFilter("d LLLL yyyy") }}</time></p>{% endif %}
+</div>
+<div class="wide zodiac-now">
+<a class="zodiac-tile zodiac-now-tile" href="/shengxiao/{{ now.slug }}/" tabindex="-1" aria-hidden="true">{% include "zodiac/" + now.slug + ".svg" %}</a>
+<div>
+<h2 id="zodiac-now"><a href="/shengxiao/{{ now.slug }}/">The year of the {{ now.name }}</a> <span lang="zh-Hant">{{ now.char }}</span></h2>
+<p>{{ now.summary }}</p>
+</div>
+</div>
+</section>
+
+<section class="layout" data-layout="notebook" aria-labelledby="zodiac-all">
+<div class="margin-note"><p>In order, from the Rat</p></div>
+<div class="wide">
+<h2 class="running-head" id="zodiac-all"><span>All twelve</span><span class="data">{{ zodiac.animals.length }}</span></h2>
+<ol class="items-zodiac" role="list">
+{% for animal in zodiac.animals %}
+<li class="item-zodiac{% if animal.current %} item-zodiac-current{% endif %}">
+<a href="/shengxiao/{{ animal.slug }}/">
+<span class="zodiac-tile">{% include "zodiac/" + animal.slug + ".svg" %}</span>
+<span class="item-zodiac-name"><span class="item-zodiac-char" lang="zh-Hant">{{ animal.char }}</span> {{ animal.name }}</span>
+<span class="item-zodiac-next data">{% if animal.current %}This year{% else %}Next in {{ animal.next }}{% endif %}</span>
+</a>
+</li>
+{% endfor %}
+</ol>
+<p class="zodiac-shirts">The animals are also on <a href="https://cottonbureau.com/people/scott-gruber">T-shirts at Cotton Bureau</a>.</p>
+</div>
+</section>

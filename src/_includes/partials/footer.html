@@ -1,0 +1,34 @@
+<footer role="contentinfo" class="colophon-strip">
+
+<div class="layout" data-layout="notebook">
+
+<div class="margin-note">
+<a class="colophon-seal" href="#main" title="Back to top">{% include "partials/logo.svg" %}<span class="visually-hidden">Back to top</span></a>
+</div>
+
+<div class="colophon-body">
+<p>A working notebook by Scott Gruber, a designer and developer in Los Angeles. Set in Tofino. Built with Eleventy.</p>
+
+<ul class="colophon-links" role="list">
+{% for item in footer_navigation.items %}
+<li><a href="{{ item.url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.text }}</a></li>
+{% endfor %}
+</ul>
+
+<div class="theme-switcher">
+<div aria-live="polite" class="visually-hidden" data-mode-status></div>
+<button class="theme-toggle" data-mode-toggle hidden aria-pressed="false">
+<span data-mode-toggle-text>Night paper</span>
+</button>
+</div>
+
+<p class="colophon-small"><small>&#169; {{ global.currentYear() }} Scott Gruber.</small>
+<!-- Do not remove -->
+<small id="alt-credits">Built on <a href="https://stuffandnonsense.co.uk" title="Website design">Eleventy in a Box by Stuff &#38; Nonsense</a>.</small>
+<!-- / Do not remove -->
+</p>
+</div>
+
+</div>
+
+</footer>

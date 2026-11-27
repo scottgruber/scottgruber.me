@@ -1,0 +1,26 @@
+{% extends "layouts/base.html" %}
+
+{# Write-ups: set `permalink` in a case study's front matter to publish one #}
+{% block content %}
+
+<article class="layout" data-layout="notebook">
+
+<div class="margin-note">
+<p><a href="/work/">All work</a></p>
+<p>{{ role }}</p>
+{% if platform %}<p>{{ platform }}</p>{% endif %}
+{% if url %}<p><a href="{{ url }}">{{ url | host }}</a></p>{% endif %}
+</div>
+
+<header class="opener">
+<h1 class="opener-title">{{ title }}{% if titleZh %} <span lang="zh-Hant">{{ titleZh }}</span>{% endif %}</h1>
+<p class="opener-lede">{{ summary | safe }}</p>
+</header>
+
+<div>
+{{ content | safe }}
+</div>
+
+</article>
+
+{% endblock %}

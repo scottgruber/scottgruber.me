@@ -1,0 +1,33 @@
+{
+  "date": "2026-11-27",
+  "tool": "axe-core 4.10.2",
+  "rules": "WCAG 2.0, 2.1 and 2.2 A and AA, plus best practices",
+  "themes": [
+    "light",
+    "dark"
+  ],
+  "pages": [
+    "/",
+    "/work/",
+    "/writing/",
+    "/writing/tag/accessibility/",
+    "/bike-tours/",
+    "/library/",
+    "/library/the-rest-is-noise/",
+    "/practice/",
+    "/practice/chinese/",
+    "/practice/guitar/",
+    "/about/",
+    "/brand/",
+    "/accessibility/",
+    "/colophon/",
+    "/shengxiao/",
+    "/shengxiao/ma/",
+    "/shengxiao/shu/"
+  ],
+  "violations": 0,
+  "fixed": [
+    "Links inside sentences were set apart by color alone; they are now underlined (WCAG 1.4.1)",
+    "Links had no focus outline; every link and button now shows a 3px seal-red ring (WCAG 2.4.7)"
+  ]
+}
