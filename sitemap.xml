@@ -7,7 +7,7 @@
 
 
   <url>
-    <loc>https://scottgruber.me/</loc>
+    <loc>https://scottgruber.me/404.html</loc>
   </url>
 
 
@@ -17,83 +17,7 @@
 
 
   <url>
-    <loc>https://scottgruber.me/writing/tag/accessibility/</loc>
-  </url>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-  <url>
-    <loc>https://scottgruber.me/library/</loc>
-  </url>
-
-
-
-
-
-
-
-  <url>
-    <loc>https://scottgruber.me/library/a-bittersweet-season/</loc>
-  </url>
-
-
-
-
-
-
-
-
-
-  <url>
-    <loc>https://scottgruber.me/bike-tours/</loc>
-  </url>
-
-
-
-
-
-
-
-  <url>
-    <loc>https://scottgruber.me/practice/guitar/</loc>
-  </url>
-
-
-
-
-
-
-
-  <url>
-    <loc>https://scottgruber.me/practice/</loc>
-  </url>
-
-
-
-
-
-
-
-
-
-  <url>
-    <loc>https://scottgruber.me/writing/</loc>
+    <loc>https://scottgruber.me/about/</loc>
   </url>
 
 
@@ -113,7 +37,7 @@
 
 
   <url>
-    <loc>https://scottgruber.me/colophon/</loc>
+    <loc>https://scottgruber.me/bike-tours/</loc>
   </url>
 
 
@@ -123,27 +47,7 @@
 
 
   <url>
-    <loc>https://scottgruber.me/shengxiao/</loc>
-  </url>
-
-
-
-
-
-
-
-  <url>
-    <loc>https://scottgruber.me/shengxiao/shu/</loc>
-  </url>
-
-
-
-
-
-
-
-  <url>
-    <loc>https://scottgruber.me/practice/chinese/</loc>
+    <loc>https://scottgruber.me/writing/</loc>
   </url>
 
 
@@ -163,7 +67,67 @@
 
 
   <url>
-    <loc>https://scottgruber.me/404.html</loc>
+    <loc>https://scottgruber.me/work/</loc>
+  </url>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <url>
+    <loc>https://scottgruber.me/colophon/</loc>
+  </url>
+
+
+
+
+
+
+
+  <url>
+    <loc>https://scottgruber.me/</loc>
+  </url>
+
+
+
+
+
+
+
+  <url>
+    <loc>https://scottgruber.me/library/a-bittersweet-season/</loc>
+  </url>
+
+
+
+
+
+
+
+  <url>
+    <loc>https://scottgruber.me/library/</loc>
   </url>
 
 
@@ -182,14 +146,8 @@
 
 
 
-
-
-
-
-
-
   <url>
-    <loc>https://scottgruber.me/about/</loc>
+    <loc>https://scottgruber.me/practice/</loc>
   </url>
 
 
@@ -199,7 +157,49 @@
 
 
   <url>
-    <loc>https://scottgruber.me/work/</loc>
+    <loc>https://scottgruber.me/practice/chinese/</loc>
+  </url>
+
+
+
+
+
+
+
+  <url>
+    <loc>https://scottgruber.me/practice/guitar/</loc>
+  </url>
+
+
+
+
+
+
+
+
+
+  <url>
+    <loc>https://scottgruber.me/shengxiao/shu/</loc>
+  </url>
+
+
+
+
+
+
+
+  <url>
+    <loc>https://scottgruber.me/shengxiao/</loc>
+  </url>
+
+
+
+
+
+
+
+  <url>
+    <loc>https://scottgruber.me/writing/tag/accessibility/</loc>
   </url>
 
 
