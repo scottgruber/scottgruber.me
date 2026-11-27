@@ -1,0 +1,313 @@
+<!-- GENERATED FILE — edit templates/day.html.jinja + data/day-N.json, then rerun scripts/generate_pages.py -->
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Day 5 — 環島 Around the Island</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css">
+  <meta name="description" content="Day 5: Kaohsiung City (Yancheng District) to Hengchun Township, Pingtung County — 63.1 miles of our 2023 round-Taiwan bike tour.">
+
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.png">
+  <meta name="theme-color" content="#00111f">
+
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <script>
+    try {
+      if (localStorage.getItem("huandao-units") === "metric") document.documentElement.classList.add("metric");
+    } catch (e) {}
+  </script>
+</head>
+
+<body>
+
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header>
+    <h1 class="huandao"><a href="index.html"><span lang="zh-Hant">環島</span> <span>Cycling Around Taiwan</span></a></h1>
+  </header>
+
+  <nav class="site-nav" aria-label="Site">
+  <ul role="list">
+   
+<li>
+      <a href="day-1.html">
+        <span lang="zh-Hant">一</span> Day 1
+      </a>
+    </li>
+<li>
+      <a href="day-2.html">
+        <span lang="zh-Hant">二</span> Day 2
+      </a>
+    </li>
+<li>
+      <a href="day-3.html">
+        <span lang="zh-Hant">三</span> Day 3
+      </a>
+    </li>
+<li>
+      <a href="day-4.html">
+        <span lang="zh-Hant">四</span> Day 4
+      </a>
+    </li>
+<li>
+      <a href="day-5.html" aria-current="page">
+        <span lang="zh-Hant">五</span> Day 5
+      </a>
+    </li>
+<li>
+      <a href="day-6.html">
+        <span lang="zh-Hant">六</span> Day 6
+      </a>
+    </li>
+<li>
+      <a href="day-7.html">
+        <span lang="zh-Hant">七</span> Day 7
+      </a>
+    </li>
+<li>
+      <a href="day-8.html">
+        <span lang="zh-Hant">八</span> Day 8
+      </a>
+    </li>
+<li>
+      <a href="day-9.html">
+        <span lang="zh-Hant">九</span> Day 9
+      </a>
+    </li>
+<li>
+      <a href="story.html">Story</a>
+    </li>
+    <li>
+      <a href="glossary.html">Glossary</a>
+    </li>
+  </ul>
+
+ 
+</nav>
+
+  <main id="main">
+
+    <div class="day-title">
+      <div class="day-title__number">
+        <span lang="zh-Hant">五</span>
+        <span class="day-title__label">Day 5</span>
+      </div>
+      <h2 class="day-title__route town-route">
+        <span class="town-name"><span lang="zh-Hant">高雄</span>Kaohsiung</span>
+        <span class="arrow">&rarr;</span>
+        <span class="town-name"><span lang="zh-Hant">恆春</span>Hengchun</span>
+      </h2>
+    </div>
+
+    <div class="stat-row">
+      <dl class="stat-item">
+        <dt class="stat-label">Distance</dt>
+        <dd class="stat-value"><span class="unit-pair"><span class="unit-pair__imperial">63.1<span class="stat-unit">mi</span></span><span class="unit-pair__metric">101.5<span class="stat-unit">km</span></span></span></dd>
+      </dl>
+      <dl class="stat-item">
+        <dt class="stat-label">Elevation gain</dt>
+        <dd class="stat-value"><span class="unit-pair"><span class="unit-pair__imperial">796<span class="stat-unit">ft</span></span><span class="unit-pair__metric">242.5<span class="stat-unit">m</span></span></span></dd>
+      </dl>
+      <dl class="stat-item">
+        <dt class="stat-label">Avg speed</dt>
+        <dd class="stat-value"><span class="unit-pair"><span class="unit-pair__imperial">13.0<span class="stat-unit">mph</span></span><span class="unit-pair__metric">20.9<span class="stat-unit">kph</span></span></span></dd>
+      </dl>
+      <dl class="stat-item">
+        <dt class="stat-label">Moving time</dt>
+        <dd class="stat-value">4:51:44</dd>
+      </dl>
+      <button type="button" class="unit-toggle" id="unit-toggle" aria-pressed="false" aria-label="Toggle between imperial and metric units">
+        <span class="unit-toggle__option" data-unit="imperial">mi</span>
+        <span class="unit-toggle__option" data-unit="metric">km</span>
+      </button>
+    </div>
+
+    <div class="route-section">
+      <figure class="map-card">
+        <div id="map" class="map-card__map" role="region" aria-label="Map of Day 5's route, Kaohsiung to Hengchun"></div>
+        <figcaption class="map-card__caption">
+          <span lang="zh-Hant">高雄市鹽埕區</span> Kaohsiung City (Yancheng District)
+          &rarr;
+          <span lang="zh-Hant">屏東縣恆春鎮</span> Hengchun Township, Pingtung County
+        </figcaption>
+      </figure>
+      <aside class="route-aside" aria-label="Route notes">
+        <figure class="day-board">
+          <img src="assets/img/day-boards/day-5-board.jpg" alt="Hand-written chalkboard listing Day 5's route, waypoints, and lunch stop" loading="lazy">
+          <figcaption>This morning's route, chalked up before rollout.</figcaption>
+        </figure>
+        <figure class="elevation-card">
+          <h2>Elevation profile</h2>
+          <svg viewBox="0 0 600 74" role="img" aria-labelledby="elev-title-5 elev-desc-5"><title id="elev-title-5">Elevation profile for Day 5</title><desc id="elev-desc-5">Ranges from 5m to 38m elevation over 64.6 miles, plotted on a shared 0–550m scale used for every day.</desc><path d="M6.0,64.9 L6.5,65.0 L7.1,65.0 L7.7,65.0 L8.3,65.1 L8.8,65.1 L9.4,65.2 L9.9,65.2 L10.5,65.4 L11.1,65.5 L11.6,65.6 L12.2,65.8 L12.8,66.0 L13.4,66.1 L13.9,66.1 L14.5,66.2 L15.0,66.2 L15.6,66.2 L16.2,66.3 L16.7,66.3 L17.3,66.4 L17.8,66.5 L18.5,66.6 L19.0,66.6 L19.6,66.7 L20.1,66.8 L20.7,66.8 L21.3,66.8 L21.8,66.9 L22.4,66.8 L22.9,66.8 L23.6,66.8 L24.1,66.8 L24.7,66.8 L25.2,66.8 L25.7,66.8 L26.4,66.8 L26.9,66.8 L27.5,66.8 L28.0,66.8 L28.7,66.8 L29.2,66.8 L29.7,66.7 L30.3,66.7 L30.8,66.7 L31.5,66.7 L32.0,66.7 L32.6,66.8 L33.1,66.8 L33.7,66.8 L34.3,66.9 L34.8,66.9 L35.4,67.0 L35.9,67.0 L36.6,67.0 L37.1,67.0 L37.7,67.1 L38.2,67.1 L38.8,67.2 L39.4,67.2 L39.9,67.1 L40.5,66.9 L41.0,66.9 L41.6,66.8 L42.2,66.8 L42.8,66.9 L43.3,67.1 L43.9,67.1 L44.5,67.2 L45.0,67.2 L45.6,67.2 L46.1,67.2 L46.7,67.3 L47.3,67.3 L47.9,67.3 L48.4,67.3 L48.9,67.3 L49.5,67.3 L50.1,67.3 L50.7,67.3 L51.2,67.2 L51.8,67.2 L52.4,67.1 L53.0,67.1 L53.5,67.1 L54.0,67.1 L54.6,67.2 L55.2,67.2 L55.8,67.1 L56.3,67.1 L56.9,67.1 L57.4,67.1 L58.0,67.1 L58.6,67.1 L59.1,67.1 L59.7,67.0 L60.3,67.0 L60.9,67.0 L61.4,67.0 L62.0,67.0 L62.5,67.0 L63.1,66.9 L63.7,66.9 L64.2,66.9 L64.8,66.9 L65.3,66.9 L66.0,67.0 L66.5,67.0 L67.1,67.1 L67.6,67.0 L68.2,66.9 L68.8,66.8 L69.3,66.7 L69.9,66.5 L70.4,66.5 L71.1,66.4 L71.6,66.4 L72.2,66.4 L72.7,66.4 L73.2,66.4 L73.9,66.4 L74.4,66.4 L75.0,66.4 L75.5,66.3 L76.2,66.3 L76.7,66.3 L77.2,66.4 L77.8,66.4 L78.3,66.4 L79.0,66.4 L79.5,66.5 L80.1,66.5 L80.6,66.5 L81.2,66.5 L81.8,66.5 L82.3,66.4 L82.9,66.3 L83.4,66.1 L84.0,65.9 L84.6,65.7 L85.2,65.6 L85.7,65.6 L86.3,65.6 L86.9,65.7 L87.4,65.7 L88.0,65.7 L88.5,65.7 L89.1,65.7 L89.7,65.8 L90.3,65.8 L90.8,65.8 L91.4,65.9 L91.9,65.9 L92.5,65.9 L93.1,65.9 L93.6,66.0 L94.2,66.0 L94.8,66.0 L95.4,66.0 L95.9,66.1 L96.4,66.1 L97.0,66.2 L97.6,66.3 L98.2,66.3 L98.7,66.4 L99.3,66.4 L99.8,66.4 L100.5,66.4 L101.0,66.4 L101.5,66.4 L102.1,66.4 L102.7,66.4 L103.3,66.5 L103.8,66.5 L104.4,66.6 L104.9,66.7 L105.5,66.7 L106.1,66.8 L106.6,66.8 L107.2,66.8 L107.7,66.8 L108.4,66.7 L108.9,66.7 L109.5,66.6 L110.0,66.6 L110.6,66.6 L111.2,66.6 L111.7,66.5 L112.3,66.5 L112.8,66.5 L113.5,66.5 L114.0,66.5 L114.6,66.5 L115.1,66.4 L115.6,66.4 L116.3,66.4 L116.8,66.3 L117.4,66.3 L117.9,66.2 L118.6,66.2 L119.1,66.1 L119.7,66.1 L120.2,66.1 L120.7,66.1 L121.4,66.0 L121.9,65.8 L122.5,65.6 L123.0,65.4 L123.6,65.2 L124.2,65.2 L124.7,65.3 L125.3,65.4 L125.8,65.4 L126.5,65.4 L127.0,65.4 L127.6,65.4 L128.1,65.4 L128.7,65.4 L129.3,65.5 L129.8,65.5 L130.4,65.5 L130.9,65.5 L131.5,65.5 L132.1,65.6 L132.7,65.6 L133.2,65.6 L133.8,65.6 L134.4,65.6 L134.9,65.6 L135.5,65.6 L136.0,65.6 L136.6,65.6 L137.2,65.6 L137.8,65.6 L138.3,65.7 L138.9,65.9 L139.4,66.0 L140.0,66.2 L140.6,66.3 L141.1,66.4 L141.7,66.4 L142.3,66.4 L142.9,66.4 L143.4,66.4 L143.9,66.4 L144.5,66.4 L145.1,66.4 L145.7,66.4 L146.2,66.5 L146.8,66.4 L147.3,66.4 L147.9,66.3 L148.5,66.3 L149.0,66.2 L149.6,66.2 L150.1,66.2 L150.8,66.2 L151.3,66.2 L151.9,66.2 L152.4,66.3 L153.0,66.2 L153.6,66.2 L154.1,66.3 L154.7,66.3 L155.2,66.3 L155.9,66.4 L156.4,66.4 L157.0,66.4 L157.5,66.4 L158.1,66.5 L158.7,66.5 L159.2,66.5 L159.8,66.5 L160.3,66.5 L161.0,66.5 L161.5,66.5 L162.1,66.5 L162.6,66.6 L163.1,66.6 L163.8,66.7 L164.3,66.8 L164.9,66.8 L165.4,66.9 L166.0,67.0 L166.6,67.0 L167.1,67.1 L167.7,67.1 L168.2,67.2 L168.9,67.2 L169.4,67.2 L170.0,67.2 L170.5,67.2 L171.1,67.2 L171.7,67.2 L172.2,67.3 L172.8,67.3 L173.3,67.3 L173.9,67.3 L174.5,67.3 L175.1,67.4 L175.6,67.3 L176.2,67.3 L176.8,67.3 L177.3,67.3 L177.9,67.3 L178.4,67.2 L179.0,67.2 L179.6,67.1 L180.2,67.1 L180.7,67.1 L181.3,67.0 L181.8,67.0 L182.4,67.0 L183.0,66.9 L183.5,66.8 L184.1,66.8 L184.7,66.7 L185.3,66.7 L185.8,66.6 L186.3,66.6 L186.9,66.6 L187.5,66.7 L188.1,66.7 L188.6,66.7 L189.2,66.8 L189.7,66.7 L190.4,66.7 L190.9,66.6 L191.4,66.5 L192.0,66.4 L192.6,66.4 L193.2,66.4 L193.7,66.4 L194.3,66.4 L194.8,66.4 L195.4,66.4 L196.0,66.4 L196.5,66.4 L197.1,66.3 L197.6,66.3 L198.3,66.2 L198.8,65.9 L199.4,65.6 L199.9,65.4 L200.5,65.2 L201.1,65.2 L201.6,65.3 L202.2,65.5 L202.7,65.6 L203.4,65.7 L203.9,65.6 L204.5,65.6 L205.0,65.5 L205.5,65.5 L206.2,65.5 L206.7,65.5 L207.3,65.5 L207.8,65.4 L208.5,65.3 L209.0,65.2 L209.6,65.1 L210.1,65.1 L210.6,65.1 L211.3,65.1 L211.8,65.0 L212.4,65.0 L212.9,65.0 L213.5,64.9 L214.1,64.9 L214.6,64.9 L215.2,64.9 L215.7,64.8 L216.4,64.8 L216.9,64.8 L217.5,64.8 L218.0,64.8 L218.6,64.8 L219.2,64.7 L219.7,64.7 L220.3,64.7 L220.8,64.6 L221.4,64.6 L222.0,64.5 L222.6,64.5 L223.1,64.5 L223.7,64.5 L224.2,64.5 L224.8,64.5 L225.4,64.5 L225.9,64.4 L226.5,64.4 L227.1,64.4 L227.7,64.4 L228.2,64.5 L228.8,64.5 L229.3,64.6 L229.9,64.6 L230.5,64.7 L231.0,64.7 L231.6,64.7 L232.1,64.7 L232.8,64.7 L233.3,64.7 L233.8,64.7 L234.4,64.7 L235.0,64.7 L235.6,64.6 L236.1,64.6 L236.7,64.6 L237.2,64.6 L237.9,64.7 L238.4,64.7 L238.9,64.7 L239.5,64.7 L240.0,64.7 L240.7,64.7 L241.2,64.7 L241.8,64.8 L242.3,64.8 L242.9,64.8 L243.5,64.8 L244.0,64.7 L244.6,64.7 L245.1,64.7 L245.8,64.7 L246.3,64.7 L246.9,64.7 L247.4,64.8 L248.0,64.7 L248.6,64.7 L249.1,64.7 L249.7,64.7 L250.2,64.7 L250.9,64.7 L251.4,64.7 L252.0,64.8 L252.5,64.8 L253.0,64.8 L253.7,64.8 L254.2,64.9 L254.8,64.9 L255.3,64.9 L255.9,65.0 L256.5,65.0 L257.1,65.1 L257.6,65.1 L258.1,65.1 L258.8,65.1 L259.3,65.1 L259.9,65.1 L260.4,65.1 L261.0,65.0 L261.6,64.9 L262.1,64.7 L262.7,64.5 L263.2,64.4 L263.8,64.4 L264.4,64.5 L265.0,64.6 L265.5,64.7 L266.1,64.8 L266.7,64.8 L267.2,64.9 L267.8,64.9 L268.3,64.9 L268.9,64.9 L269.5,64.8 L270.1,64.8 L270.6,64.8 L271.2,64.8 L271.7,64.8 L272.3,64.8 L272.9,64.8 L273.4,64.8 L274.0,64.8 L274.6,64.8 L275.2,64.8 L275.7,64.8 L276.3,64.8 L276.8,64.8 L277.4,64.8 L278.0,64.8 L278.5,64.8 L279.1,64.7 L279.6,64.7 L280.3,64.7 L280.8,64.7 L281.3,64.6 L281.9,64.6 L282.5,64.6 L283.1,64.5 L283.6,64.4 L284.2,64.4 L284.7,64.4 L285.4,64.3 L285.9,64.3 L286.4,64.3 L287.0,64.3 L287.5,64.2 L288.2,64.2 L288.7,64.2 L289.3,64.2 L289.8,64.2 L290.4,64.2 L291.0,64.1 L291.5,64.1 L292.1,64.0 L292.6,64.0 L293.3,63.9 L293.8,63.9 L294.4,63.8 L294.9,63.8 L295.5,63.8 L296.1,63.8 L296.6,63.8 L297.2,63.8 L297.7,63.8 L298.3,63.8 L298.9,63.9 L299.5,63.9 L300.0,63.9 L300.5,63.9 L301.2,64.0 L301.7,64.0 L302.3,64.0 L302.8,64.1 L303.4,64.1 L304.0,64.2 L304.5,64.2 L305.1,64.3 L305.6,64.4 L306.2,64.4 L306.8,64.5 L307.4,64.6 L307.9,64.7 L308.5,64.9 L309.1,65.0 L309.6,65.0 L310.2,65.1 L310.7,65.1 L311.3,65.2 L311.9,65.2 L312.5,65.2 L313.0,65.3 L313.6,65.3 L314.1,65.4 L314.7,65.4 L315.3,65.5 L315.8,65.6 L316.4,65.7 L317.0,65.8 L317.6,65.9 L318.1,66.0 L318.7,66.1 L319.2,66.1 L319.8,66.2 L320.4,66.2 L320.9,66.3 L321.5,66.3 L322.0,66.3 L322.7,66.3 L323.2,66.3 L323.7,66.3 L324.3,66.3 L324.9,66.3 L325.5,66.3 L326.0,66.3 L326.6,66.4 L327.1,66.4 L327.8,66.3 L328.3,66.3 L328.8,66.3 L329.4,66.2 L329.9,66.2 L330.6,66.2 L331.1,66.2 L331.7,66.2 L332.2,66.2 L332.8,66.1 L333.4,66.1 L333.9,66.1 L334.5,66.1 L335.0,66.1 L335.7,65.9 L336.2,65.7 L336.8,65.5 L337.3,65.4 L337.9,65.3 L338.5,65.4 L339.0,65.5 L339.6,65.7 L340.1,65.8 L340.8,66.0 L341.3,66.0 L341.9,66.1 L342.4,66.2 L342.9,66.3 L343.6,66.3 L344.1,66.3 L344.7,66.3 L345.2,66.3 L345.8,66.3 L346.4,66.3 L347.0,66.3 L347.5,66.2 L348.0,66.1 L348.7,66.0 L349.2,66.0 L349.8,66.0 L350.3,66.2 L350.9,66.3 L351.5,66.4 L352.0,66.5 L352.6,66.6 L353.1,66.6 L353.7,66.7 L354.3,66.7 L354.9,66.8 L355.4,66.8 L356.0,66.9 L356.6,66.9 L357.1,67.0 L357.7,67.0 L358.2,67.0 L358.8,67.0 L359.4,67.0 L360.0,67.0 L360.5,67.1 L361.1,67.1 L361.6,67.1 L362.2,67.1 L362.8,67.0 L363.3,67.0 L363.9,66.9 L364.4,66.8 L365.1,66.7 L365.6,66.6 L366.2,66.6 L366.7,66.5 L367.3,66.5 L367.9,66.4 L368.4,66.4 L369.0,66.4 L369.5,66.4 L370.2,66.4 L370.7,66.4 L371.2,66.4 L371.8,66.4 L372.3,66.4 L373.0,66.4 L373.5,66.4 L374.1,66.4 L374.6,66.4 L375.3,66.3 L375.8,66.3 L376.3,66.2 L376.9,66.2 L377.4,66.1 L378.1,66.0 L378.6,65.9 L379.2,65.8 L379.7,65.8 L380.3,65.8 L380.9,65.8 L381.4,65.9 L382.0,65.9 L382.5,65.9 L383.2,66.0 L383.7,66.1 L384.3,66.2 L384.8,66.2 L385.4,66.3 L386.0,66.4 L386.5,66.5 L387.1,66.6 L387.6,66.6 L388.2,66.6 L388.8,66.5 L389.4,66.4 L389.9,66.4 L390.4,66.4 L391.1,66.4 L391.6,66.5 L392.2,66.6 L392.7,66.6 L393.3,66.6 L393.9,66.5 L394.5,66.5 L395.0,66.5 L395.5,66.5 L396.1,66.5 L396.7,66.5 L397.3,66.3 L397.8,66.1 L398.4,65.9 L399.0,65.9 L399.5,65.9 L400.1,66.1 L400.6,66.2 L401.2,66.3 L401.8,66.4 L402.4,66.4 L402.9,66.4 L403.5,66.4 L404.0,66.4 L404.6,66.4 L405.2,66.4 L405.7,66.4 L406.3,66.4 L406.9,66.4 L407.5,66.5 L408.0,66.5 L408.6,66.5 L409.1,66.5 L409.7,66.5 L410.3,66.5 L410.8,66.5 L411.4,66.5 L411.9,66.5 L412.6,66.4 L413.1,66.4 L413.7,66.4 L414.2,66.4 L414.8,66.4 L415.4,66.4 L415.9,66.4 L416.5,66.4 L417.0,66.5 L417.7,66.4 L418.2,66.4 L418.7,66.4 L419.3,66.4 L419.8,66.5 L420.5,66.5 L421.0,66.6 L421.6,66.6 L422.1,66.6 L422.8,66.6 L423.3,66.6 L423.8,66.6 L424.4,66.6 L424.9,66.6 L425.6,66.6 L426.1,66.6 L426.7,66.6 L427.2,66.6 L427.8,66.6 L428.4,66.6 L428.9,66.5 L429.5,66.5 L430.0,66.4 L430.6,66.4 L431.2,66.3 L431.8,66.3 L432.3,66.3 L432.9,66.3 L433.5,66.3 L434.0,66.3 L434.6,66.2 L435.1,66.1 L435.7,66.0 L436.3,65.9 L436.9,65.9 L437.4,65.9 L437.9,65.9 L438.5,66.0 L439.1,66.0 L439.7,66.0 L440.2,66.0 L440.8,65.9 L441.4,65.8 L441.9,65.8 L442.5,65.8 L443.0,65.8 L443.6,65.9 L444.2,66.0 L444.8,66.0 L445.3,66.0 L445.9,66.1 L446.4,66.1 L447.0,66.1 L447.6,66.0 L448.1,66.0 L448.7,65.9 L449.3,65.9 L449.9,65.9 L450.4,65.9 L451.0,65.9 L451.5,65.9 L452.1,66.0 L452.7,66.0 L453.2,66.1 L453.8,66.2 L454.3,66.2 L455.0,66.1 L455.5,65.9 L456.1,65.7 L456.6,65.5 L457.2,65.2 L457.8,65.2 L458.3,65.4 L458.9,65.5 L459.4,65.7 L460.1,65.9 L460.6,66.0 L461.1,66.0 L461.7,66.1 L462.2,66.1 L462.9,66.0 L463.4,66.0 L464.0,66.1 L464.5,66.1 L465.2,66.1 L465.7,66.1 L466.2,66.0 L466.8,66.0 L467.3,65.9 L468.0,65.9 L468.5,65.8 L469.1,65.7 L469.6,65.6 L470.2,65.4 L470.8,65.3 L471.3,65.2 L471.9,65.1 L472.4,65.2 L473.1,65.3 L473.6,65.3 L474.2,65.2 L474.7,65.1 L475.3,64.8 L475.9,64.6 L476.4,64.4 L477.0,64.2 L477.5,64.1 L478.1,64.2 L478.7,64.3 L479.3,64.5 L479.8,64.7 L480.3,65.0 L481.0,65.1 L481.5,65.2 L482.1,65.3 L482.6,65.4 L483.2,65.4 L483.8,65.5 L484.4,65.6 L484.9,65.6 L485.4,65.5 L486.0,65.4 L486.6,65.2 L487.2,65.0 L487.7,64.7 L488.3,64.5 L488.9,64.4 L489.4,64.3 L490.0,64.4 L490.5,64.7 L491.1,65.0 L491.7,65.3 L492.3,65.6 L492.8,65.8 L493.4,65.8 L493.9,65.7 L494.5,65.6 L495.1,65.4 L495.6,65.2 L496.2,65.1 L496.8,65.0 L497.4,64.9 L497.9,64.8 L498.5,64.8 L499.0,64.9 L499.6,65.0 L500.2,65.1 L500.7,65.3 L501.3,65.5 L501.8,65.6 L502.5,65.7 L503.0,65.6 L503.6,65.5 L504.1,65.3 L504.6,65.1 L505.3,65.0 L505.8,64.9 L506.4,65.0 L506.9,65.1 L507.6,65.2 L508.1,65.5 L508.6,65.7 L509.2,66.0 L509.7,66.2 L510.4,66.4 L510.9,66.5 L511.5,66.5 L512.0,66.4 L512.6,66.3 L513.2,66.1 L513.7,65.9 L514.3,65.9 L514.8,65.8 L515.5,65.7 L516.0,65.6 L516.6,65.5 L517.1,65.4 L517.7,65.5 L518.3,65.4 L518.8,65.4 L519.4,65.4 L519.9,65.3 L520.5,65.2 L521.1,65.3 L521.7,65.5 L522.2,65.7 L522.8,66.1 L523.4,66.4 L523.9,66.6 L524.5,66.8 L525.0,66.9 L525.6,66.9 L526.2,66.9 L526.8,66.9 L527.3,66.9 L527.8,66.9 L528.4,66.9 L529.0,66.8 L529.6,66.9 L530.1,66.8 L530.7,66.9 L531.3,66.9 L531.9,67.0 L532.4,67.1 L532.9,67.3 L533.5,67.4 L534.1,67.4 L534.7,67.5 L535.2,67.4 L535.8,67.4 L536.3,67.3 L536.9,67.3 L537.5,67.2 L538.0,67.2 L538.6,67.2 L539.2,67.2 L539.8,67.1 L540.3,67.1 L540.9,67.0 L541.4,67.0 L542.0,67.0 L542.6,66.9 L543.1,66.9 L543.7,66.8 L544.2,66.7 L544.9,66.6 L545.4,66.6 L546.0,66.6 L546.5,66.5 L547.1,66.5 L547.7,66.3 L548.2,66.2 L548.8,66.0 L549.3,66.0 L550.0,66.0 L550.5,66.0 L551.1,66.2 L551.6,66.2 L552.1,66.2 L552.8,66.2 L553.3,66.2 L553.9,66.2 L554.4,66.1 L555.1,66.1 L555.6,66.1 L556.1,66.1 L556.7,66.1 L557.2,66.0 L557.9,65.9 L558.4,65.8 L559.0,65.8 L559.5,65.7 L560.1,65.7 L560.7,65.7 L561.2,65.7 L561.8,65.7 L562.3,65.6 L563.0,65.5 L563.5,65.4 L564.1,65.4 L564.6,65.4 L565.2,65.4 L565.8,65.3 L566.3,65.3 L566.9,65.3 L567.4,65.3 L568.0,65.3 L568.6,65.3 L569.2,65.3 L569.7,65.2 L570.3,65.2 L570.8,65.2 L571.4,65.1 L572.0,65.0 L572.5,65.0 L573.1,65.0 L573.7,64.9 L574.3,64.9 L574.8,64.9 L575.3,64.8 L575.9,64.7 L576.5,64.6 L577.1,64.5 L577.6,64.4 L578.2,64.3 L578.7,64.2 L579.4,64.1 L579.9,64.0 L580.4,63.9 L581.0,63.8 L581.6,63.8 L582.2,63.7 L582.7,63.7 L583.3,63.8 L583.8,63.8 L584.4,63.9 L585.0,64.0 L585.5,64.1 L586.1,64.2 L586.6,64.3 L587.3,64.4 L587.8,64.5 L588.4,64.5 L588.9,64.5 L589.5,64.5 L590.1,64.6 L590.6,64.6 L591.2,64.7 L591.7,64.8 L592.4,64.9 L592.9,64.9 L593.5,64.9 L594.0,64.9 L594.0,68 L6.0,68 Z" fill="var(--color-theme)" fill-opacity="0.18" stroke="none"/><path d="M6.0,64.9 L6.5,65.0 L7.1,65.0 L7.7,65.0 L8.3,65.1 L8.8,65.1 L9.4,65.2 L9.9,65.2 L10.5,65.4 L11.1,65.5 L11.6,65.6 L12.2,65.8 L12.8,66.0 L13.4,66.1 L13.9,66.1 L14.5,66.2 L15.0,66.2 L15.6,66.2 L16.2,66.3 L16.7,66.3 L17.3,66.4 L17.8,66.5 L18.5,66.6 L19.0,66.6 L19.6,66.7 L20.1,66.8 L20.7,66.8 L21.3,66.8 L21.8,66.9 L22.4,66.8 L22.9,66.8 L23.6,66.8 L24.1,66.8 L24.7,66.8 L25.2,66.8 L25.7,66.8 L26.4,66.8 L26.9,66.8 L27.5,66.8 L28.0,66.8 L28.7,66.8 L29.2,66.8 L29.7,66.7 L30.3,66.7 L30.8,66.7 L31.5,66.7 L32.0,66.7 L32.6,66.8 L33.1,66.8 L33.7,66.8 L34.3,66.9 L34.8,66.9 L35.4,67.0 L35.9,67.0 L36.6,67.0 L37.1,67.0 L37.7,67.1 L38.2,67.1 L38.8,67.2 L39.4,67.2 L39.9,67.1 L40.5,66.9 L41.0,66.9 L41.6,66.8 L42.2,66.8 L42.8,66.9 L43.3,67.1 L43.9,67.1 L44.5,67.2 L45.0,67.2 L45.6,67.2 L46.1,67.2 L46.7,67.3 L47.3,67.3 L47.9,67.3 L48.4,67.3 L48.9,67.3 L49.5,67.3 L50.1,67.3 L50.7,67.3 L51.2,67.2 L51.8,67.2 L52.4,67.1 L53.0,67.1 L53.5,67.1 L54.0,67.1 L54.6,67.2 L55.2,67.2 L55.8,67.1 L56.3,67.1 L56.9,67.1 L57.4,67.1 L58.0,67.1 L58.6,67.1 L59.1,67.1 L59.7,67.0 L60.3,67.0 L60.9,67.0 L61.4,67.0 L62.0,67.0 L62.5,67.0 L63.1,66.9 L63.7,66.9 L64.2,66.9 L64.8,66.9 L65.3,66.9 L66.0,67.0 L66.5,67.0 L67.1,67.1 L67.6,67.0 L68.2,66.9 L68.8,66.8 L69.3,66.7 L69.9,66.5 L70.4,66.5 L71.1,66.4 L71.6,66.4 L72.2,66.4 L72.7,66.4 L73.2,66.4 L73.9,66.4 L74.4,66.4 L75.0,66.4 L75.5,66.3 L76.2,66.3 L76.7,66.3 L77.2,66.4 L77.8,66.4 L78.3,66.4 L79.0,66.4 L79.5,66.5 L80.1,66.5 L80.6,66.5 L81.2,66.5 L81.8,66.5 L82.3,66.4 L82.9,66.3 L83.4,66.1 L84.0,65.9 L84.6,65.7 L85.2,65.6 L85.7,65.6 L86.3,65.6 L86.9,65.7 L87.4,65.7 L88.0,65.7 L88.5,65.7 L89.1,65.7 L89.7,65.8 L90.3,65.8 L90.8,65.8 L91.4,65.9 L91.9,65.9 L92.5,65.9 L93.1,65.9 L93.6,66.0 L94.2,66.0 L94.8,66.0 L95.4,66.0 L95.9,66.1 L96.4,66.1 L97.0,66.2 L97.6,66.3 L98.2,66.3 L98.7,66.4 L99.3,66.4 L99.8,66.4 L100.5,66.4 L101.0,66.4 L101.5,66.4 L102.1,66.4 L102.7,66.4 L103.3,66.5 L103.8,66.5 L104.4,66.6 L104.9,66.7 L105.5,66.7 L106.1,66.8 L106.6,66.8 L107.2,66.8 L107.7,66.8 L108.4,66.7 L108.9,66.7 L109.5,66.6 L110.0,66.6 L110.6,66.6 L111.2,66.6 L111.7,66.5 L112.3,66.5 L112.8,66.5 L113.5,66.5 L114.0,66.5 L114.6,66.5 L115.1,66.4 L115.6,66.4 L116.3,66.4 L116.8,66.3 L117.4,66.3 L117.9,66.2 L118.6,66.2 L119.1,66.1 L119.7,66.1 L120.2,66.1 L120.7,66.1 L121.4,66.0 L121.9,65.8 L122.5,65.6 L123.0,65.4 L123.6,65.2 L124.2,65.2 L124.7,65.3 L125.3,65.4 L125.8,65.4 L126.5,65.4 L127.0,65.4 L127.6,65.4 L128.1,65.4 L128.7,65.4 L129.3,65.5 L129.8,65.5 L130.4,65.5 L130.9,65.5 L131.5,65.5 L132.1,65.6 L132.7,65.6 L133.2,65.6 L133.8,65.6 L134.4,65.6 L134.9,65.6 L135.5,65.6 L136.0,65.6 L136.6,65.6 L137.2,65.6 L137.8,65.6 L138.3,65.7 L138.9,65.9 L139.4,66.0 L140.0,66.2 L140.6,66.3 L141.1,66.4 L141.7,66.4 L142.3,66.4 L142.9,66.4 L143.4,66.4 L143.9,66.4 L144.5,66.4 L145.1,66.4 L145.7,66.4 L146.2,66.5 L146.8,66.4 L147.3,66.4 L147.9,66.3 L148.5,66.3 L149.0,66.2 L149.6,66.2 L150.1,66.2 L150.8,66.2 L151.3,66.2 L151.9,66.2 L152.4,66.3 L153.0,66.2 L153.6,66.2 L154.1,66.3 L154.7,66.3 L155.2,66.3 L155.9,66.4 L156.4,66.4 L157.0,66.4 L157.5,66.4 L158.1,66.5 L158.7,66.5 L159.2,66.5 L159.8,66.5 L160.3,66.5 L161.0,66.5 L161.5,66.5 L162.1,66.5 L162.6,66.6 L163.1,66.6 L163.8,66.7 L164.3,66.8 L164.9,66.8 L165.4,66.9 L166.0,67.0 L166.6,67.0 L167.1,67.1 L167.7,67.1 L168.2,67.2 L168.9,67.2 L169.4,67.2 L170.0,67.2 L170.5,67.2 L171.1,67.2 L171.7,67.2 L172.2,67.3 L172.8,67.3 L173.3,67.3 L173.9,67.3 L174.5,67.3 L175.1,67.4 L175.6,67.3 L176.2,67.3 L176.8,67.3 L177.3,67.3 L177.9,67.3 L178.4,67.2 L179.0,67.2 L179.6,67.1 L180.2,67.1 L180.7,67.1 L181.3,67.0 L181.8,67.0 L182.4,67.0 L183.0,66.9 L183.5,66.8 L184.1,66.8 L184.7,66.7 L185.3,66.7 L185.8,66.6 L186.3,66.6 L186.9,66.6 L187.5,66.7 L188.1,66.7 L188.6,66.7 L189.2,66.8 L189.7,66.7 L190.4,66.7 L190.9,66.6 L191.4,66.5 L192.0,66.4 L192.6,66.4 L193.2,66.4 L193.7,66.4 L194.3,66.4 L194.8,66.4 L195.4,66.4 L196.0,66.4 L196.5,66.4 L197.1,66.3 L197.6,66.3 L198.3,66.2 L198.8,65.9 L199.4,65.6 L199.9,65.4 L200.5,65.2 L201.1,65.2 L201.6,65.3 L202.2,65.5 L202.7,65.6 L203.4,65.7 L203.9,65.6 L204.5,65.6 L205.0,65.5 L205.5,65.5 L206.2,65.5 L206.7,65.5 L207.3,65.5 L207.8,65.4 L208.5,65.3 L209.0,65.2 L209.6,65.1 L210.1,65.1 L210.6,65.1 L211.3,65.1 L211.8,65.0 L212.4,65.0 L212.9,65.0 L213.5,64.9 L214.1,64.9 L214.6,64.9 L215.2,64.9 L215.7,64.8 L216.4,64.8 L216.9,64.8 L217.5,64.8 L218.0,64.8 L218.6,64.8 L219.2,64.7 L219.7,64.7 L220.3,64.7 L220.8,64.6 L221.4,64.6 L222.0,64.5 L222.6,64.5 L223.1,64.5 L223.7,64.5 L224.2,64.5 L224.8,64.5 L225.4,64.5 L225.9,64.4 L226.5,64.4 L227.1,64.4 L227.7,64.4 L228.2,64.5 L228.8,64.5 L229.3,64.6 L229.9,64.6 L230.5,64.7 L231.0,64.7 L231.6,64.7 L232.1,64.7 L232.8,64.7 L233.3,64.7 L233.8,64.7 L234.4,64.7 L235.0,64.7 L235.6,64.6 L236.1,64.6 L236.7,64.6 L237.2,64.6 L237.9,64.7 L238.4,64.7 L238.9,64.7 L239.5,64.7 L240.0,64.7 L240.7,64.7 L241.2,64.7 L241.8,64.8 L242.3,64.8 L242.9,64.8 L243.5,64.8 L244.0,64.7 L244.6,64.7 L245.1,64.7 L245.8,64.7 L246.3,64.7 L246.9,64.7 L247.4,64.8 L248.0,64.7 L248.6,64.7 L249.1,64.7 L249.7,64.7 L250.2,64.7 L250.9,64.7 L251.4,64.7 L252.0,64.8 L252.5,64.8 L253.0,64.8 L253.7,64.8 L254.2,64.9 L254.8,64.9 L255.3,64.9 L255.9,65.0 L256.5,65.0 L257.1,65.1 L257.6,65.1 L258.1,65.1 L258.8,65.1 L259.3,65.1 L259.9,65.1 L260.4,65.1 L261.0,65.0 L261.6,64.9 L262.1,64.7 L262.7,64.5 L263.2,64.4 L263.8,64.4 L264.4,64.5 L265.0,64.6 L265.5,64.7 L266.1,64.8 L266.7,64.8 L267.2,64.9 L267.8,64.9 L268.3,64.9 L268.9,64.9 L269.5,64.8 L270.1,64.8 L270.6,64.8 L271.2,64.8 L271.7,64.8 L272.3,64.8 L272.9,64.8 L273.4,64.8 L274.0,64.8 L274.6,64.8 L275.2,64.8 L275.7,64.8 L276.3,64.8 L276.8,64.8 L277.4,64.8 L278.0,64.8 L278.5,64.8 L279.1,64.7 L279.6,64.7 L280.3,64.7 L280.8,64.7 L281.3,64.6 L281.9,64.6 L282.5,64.6 L283.1,64.5 L283.6,64.4 L284.2,64.4 L284.7,64.4 L285.4,64.3 L285.9,64.3 L286.4,64.3 L287.0,64.3 L287.5,64.2 L288.2,64.2 L288.7,64.2 L289.3,64.2 L289.8,64.2 L290.4,64.2 L291.0,64.1 L291.5,64.1 L292.1,64.0 L292.6,64.0 L293.3,63.9 L293.8,63.9 L294.4,63.8 L294.9,63.8 L295.5,63.8 L296.1,63.8 L296.6,63.8 L297.2,63.8 L297.7,63.8 L298.3,63.8 L298.9,63.9 L299.5,63.9 L300.0,63.9 L300.5,63.9 L301.2,64.0 L301.7,64.0 L302.3,64.0 L302.8,64.1 L303.4,64.1 L304.0,64.2 L304.5,64.2 L305.1,64.3 L305.6,64.4 L306.2,64.4 L306.8,64.5 L307.4,64.6 L307.9,64.7 L308.5,64.9 L309.1,65.0 L309.6,65.0 L310.2,65.1 L310.7,65.1 L311.3,65.2 L311.9,65.2 L312.5,65.2 L313.0,65.3 L313.6,65.3 L314.1,65.4 L314.7,65.4 L315.3,65.5 L315.8,65.6 L316.4,65.7 L317.0,65.8 L317.6,65.9 L318.1,66.0 L318.7,66.1 L319.2,66.1 L319.8,66.2 L320.4,66.2 L320.9,66.3 L321.5,66.3 L322.0,66.3 L322.7,66.3 L323.2,66.3 L323.7,66.3 L324.3,66.3 L324.9,66.3 L325.5,66.3 L326.0,66.3 L326.6,66.4 L327.1,66.4 L327.8,66.3 L328.3,66.3 L328.8,66.3 L329.4,66.2 L329.9,66.2 L330.6,66.2 L331.1,66.2 L331.7,66.2 L332.2,66.2 L332.8,66.1 L333.4,66.1 L333.9,66.1 L334.5,66.1 L335.0,66.1 L335.7,65.9 L336.2,65.7 L336.8,65.5 L337.3,65.4 L337.9,65.3 L338.5,65.4 L339.0,65.5 L339.6,65.7 L340.1,65.8 L340.8,66.0 L341.3,66.0 L341.9,66.1 L342.4,66.2 L342.9,66.3 L343.6,66.3 L344.1,66.3 L344.7,66.3 L345.2,66.3 L345.8,66.3 L346.4,66.3 L347.0,66.3 L347.5,66.2 L348.0,66.1 L348.7,66.0 L349.2,66.0 L349.8,66.0 L350.3,66.2 L350.9,66.3 L351.5,66.4 L352.0,66.5 L352.6,66.6 L353.1,66.6 L353.7,66.7 L354.3,66.7 L354.9,66.8 L355.4,66.8 L356.0,66.9 L356.6,66.9 L357.1,67.0 L357.7,67.0 L358.2,67.0 L358.8,67.0 L359.4,67.0 L360.0,67.0 L360.5,67.1 L361.1,67.1 L361.6,67.1 L362.2,67.1 L362.8,67.0 L363.3,67.0 L363.9,66.9 L364.4,66.8 L365.1,66.7 L365.6,66.6 L366.2,66.6 L366.7,66.5 L367.3,66.5 L367.9,66.4 L368.4,66.4 L369.0,66.4 L369.5,66.4 L370.2,66.4 L370.7,66.4 L371.2,66.4 L371.8,66.4 L372.3,66.4 L373.0,66.4 L373.5,66.4 L374.1,66.4 L374.6,66.4 L375.3,66.3 L375.8,66.3 L376.3,66.2 L376.9,66.2 L377.4,66.1 L378.1,66.0 L378.6,65.9 L379.2,65.8 L379.7,65.8 L380.3,65.8 L380.9,65.8 L381.4,65.9 L382.0,65.9 L382.5,65.9 L383.2,66.0 L383.7,66.1 L384.3,66.2 L384.8,66.2 L385.4,66.3 L386.0,66.4 L386.5,66.5 L387.1,66.6 L387.6,66.6 L388.2,66.6 L388.8,66.5 L389.4,66.4 L389.9,66.4 L390.4,66.4 L391.1,66.4 L391.6,66.5 L392.2,66.6 L392.7,66.6 L393.3,66.6 L393.9,66.5 L394.5,66.5 L395.0,66.5 L395.5,66.5 L396.1,66.5 L396.7,66.5 L397.3,66.3 L397.8,66.1 L398.4,65.9 L399.0,65.9 L399.5,65.9 L400.1,66.1 L400.6,66.2 L401.2,66.3 L401.8,66.4 L402.4,66.4 L402.9,66.4 L403.5,66.4 L404.0,66.4 L404.6,66.4 L405.2,66.4 L405.7,66.4 L406.3,66.4 L406.9,66.4 L407.5,66.5 L408.0,66.5 L408.6,66.5 L409.1,66.5 L409.7,66.5 L410.3,66.5 L410.8,66.5 L411.4,66.5 L411.9,66.5 L412.6,66.4 L413.1,66.4 L413.7,66.4 L414.2,66.4 L414.8,66.4 L415.4,66.4 L415.9,66.4 L416.5,66.4 L417.0,66.5 L417.7,66.4 L418.2,66.4 L418.7,66.4 L419.3,66.4 L419.8,66.5 L420.5,66.5 L421.0,66.6 L421.6,66.6 L422.1,66.6 L422.8,66.6 L423.3,66.6 L423.8,66.6 L424.4,66.6 L424.9,66.6 L425.6,66.6 L426.1,66.6 L426.7,66.6 L427.2,66.6 L427.8,66.6 L428.4,66.6 L428.9,66.5 L429.5,66.5 L430.0,66.4 L430.6,66.4 L431.2,66.3 L431.8,66.3 L432.3,66.3 L432.9,66.3 L433.5,66.3 L434.0,66.3 L434.6,66.2 L435.1,66.1 L435.7,66.0 L436.3,65.9 L436.9,65.9 L437.4,65.9 L437.9,65.9 L438.5,66.0 L439.1,66.0 L439.7,66.0 L440.2,66.0 L440.8,65.9 L441.4,65.8 L441.9,65.8 L442.5,65.8 L443.0,65.8 L443.6,65.9 L444.2,66.0 L444.8,66.0 L445.3,66.0 L445.9,66.1 L446.4,66.1 L447.0,66.1 L447.6,66.0 L448.1,66.0 L448.7,65.9 L449.3,65.9 L449.9,65.9 L450.4,65.9 L451.0,65.9 L451.5,65.9 L452.1,66.0 L452.7,66.0 L453.2,66.1 L453.8,66.2 L454.3,66.2 L455.0,66.1 L455.5,65.9 L456.1,65.7 L456.6,65.5 L457.2,65.2 L457.8,65.2 L458.3,65.4 L458.9,65.5 L459.4,65.7 L460.1,65.9 L460.6,66.0 L461.1,66.0 L461.7,66.1 L462.2,66.1 L462.9,66.0 L463.4,66.0 L464.0,66.1 L464.5,66.1 L465.2,66.1 L465.7,66.1 L466.2,66.0 L466.8,66.0 L467.3,65.9 L468.0,65.9 L468.5,65.8 L469.1,65.7 L469.6,65.6 L470.2,65.4 L470.8,65.3 L471.3,65.2 L471.9,65.1 L472.4,65.2 L473.1,65.3 L473.6,65.3 L474.2,65.2 L474.7,65.1 L475.3,64.8 L475.9,64.6 L476.4,64.4 L477.0,64.2 L477.5,64.1 L478.1,64.2 L478.7,64.3 L479.3,64.5 L479.8,64.7 L480.3,65.0 L481.0,65.1 L481.5,65.2 L482.1,65.3 L482.6,65.4 L483.2,65.4 L483.8,65.5 L484.4,65.6 L484.9,65.6 L485.4,65.5 L486.0,65.4 L486.6,65.2 L487.2,65.0 L487.7,64.7 L488.3,64.5 L488.9,64.4 L489.4,64.3 L490.0,64.4 L490.5,64.7 L491.1,65.0 L491.7,65.3 L492.3,65.6 L492.8,65.8 L493.4,65.8 L493.9,65.7 L494.5,65.6 L495.1,65.4 L495.6,65.2 L496.2,65.1 L496.8,65.0 L497.4,64.9 L497.9,64.8 L498.5,64.8 L499.0,64.9 L499.6,65.0 L500.2,65.1 L500.7,65.3 L501.3,65.5 L501.8,65.6 L502.5,65.7 L503.0,65.6 L503.6,65.5 L504.1,65.3 L504.6,65.1 L505.3,65.0 L505.8,64.9 L506.4,65.0 L506.9,65.1 L507.6,65.2 L508.1,65.5 L508.6,65.7 L509.2,66.0 L509.7,66.2 L510.4,66.4 L510.9,66.5 L511.5,66.5 L512.0,66.4 L512.6,66.3 L513.2,66.1 L513.7,65.9 L514.3,65.9 L514.8,65.8 L515.5,65.7 L516.0,65.6 L516.6,65.5 L517.1,65.4 L517.7,65.5 L518.3,65.4 L518.8,65.4 L519.4,65.4 L519.9,65.3 L520.5,65.2 L521.1,65.3 L521.7,65.5 L522.2,65.7 L522.8,66.1 L523.4,66.4 L523.9,66.6 L524.5,66.8 L525.0,66.9 L525.6,66.9 L526.2,66.9 L526.8,66.9 L527.3,66.9 L527.8,66.9 L528.4,66.9 L529.0,66.8 L529.6,66.9 L530.1,66.8 L530.7,66.9 L531.3,66.9 L531.9,67.0 L532.4,67.1 L532.9,67.3 L533.5,67.4 L534.1,67.4 L534.7,67.5 L535.2,67.4 L535.8,67.4 L536.3,67.3 L536.9,67.3 L537.5,67.2 L538.0,67.2 L538.6,67.2 L539.2,67.2 L539.8,67.1 L540.3,67.1 L540.9,67.0 L541.4,67.0 L542.0,67.0 L542.6,66.9 L543.1,66.9 L543.7,66.8 L544.2,66.7 L544.9,66.6 L545.4,66.6 L546.0,66.6 L546.5,66.5 L547.1,66.5 L547.7,66.3 L548.2,66.2 L548.8,66.0 L549.3,66.0 L550.0,66.0 L550.5,66.0 L551.1,66.2 L551.6,66.2 L552.1,66.2 L552.8,66.2 L553.3,66.2 L553.9,66.2 L554.4,66.1 L555.1,66.1 L555.6,66.1 L556.1,66.1 L556.7,66.1 L557.2,66.0 L557.9,65.9 L558.4,65.8 L559.0,65.8 L559.5,65.7 L560.1,65.7 L560.7,65.7 L561.2,65.7 L561.8,65.7 L562.3,65.6 L563.0,65.5 L563.5,65.4 L564.1,65.4 L564.6,65.4 L565.2,65.4 L565.8,65.3 L566.3,65.3 L566.9,65.3 L567.4,65.3 L568.0,65.3 L568.6,65.3 L569.2,65.3 L569.7,65.2 L570.3,65.2 L570.8,65.2 L571.4,65.1 L572.0,65.0 L572.5,65.0 L573.1,65.0 L573.7,64.9 L574.3,64.9 L574.8,64.9 L575.3,64.8 L575.9,64.7 L576.5,64.6 L577.1,64.5 L577.6,64.4 L578.2,64.3 L578.7,64.2 L579.4,64.1 L579.9,64.0 L580.4,63.9 L581.0,63.8 L581.6,63.8 L582.2,63.7 L582.7,63.7 L583.3,63.8 L583.8,63.8 L584.4,63.9 L585.0,64.0 L585.5,64.1 L586.1,64.2 L586.6,64.3 L587.3,64.4 L587.8,64.5 L588.4,64.5 L588.9,64.5 L589.5,64.5 L590.1,64.6 L590.6,64.6 L591.2,64.7 L591.7,64.8 L592.4,64.9 L592.9,64.9 L593.5,64.9 L594.0,64.9" fill="none" stroke="var(--color-theme)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>
+          <figcaption class="elevation-card__summary">
+            <span>Climbed <strong><span class="unit-pair"><span class="unit-pair__imperial">796<span class="stat-unit">ft</span></span><span class="unit-pair__metric">242.5<span class="stat-unit">m</span></span></span></strong></span>
+            <span>Descended <strong><span class="unit-pair"><span class="unit-pair__imperial">794<span class="stat-unit">ft</span></span><span class="unit-pair__metric">242.0<span class="stat-unit">m</span></span></span></strong></span>
+          </figcaption>
+          <p class="elevation-card__note">Vertical scale exaggerated ~20&times; for readability.</p>
+        </figure>
+      </aside>
+    </div>
+
+    <div class="day-videos">
+      <video class="day-hero" controls preload="metadata" poster="assets/img/posters/day-5.jpg">
+        <source src="assets/videos/Day-5.mp4" type="video/mp4">
+      </video>
+      <video class="route-card-video" muted loop autoplay playsinline aria-hidden="true">
+        <source src="assets/videos/Day-5-Yellow.mp4" type="video/mp4">
+      </video>
+    </div>
+
+    <h2>Along the way</h2>
+    <div class="day-gallery">
+      <figure>
+        <img src="assets/img/day-5/day-5-001-1600w.jpg" srcset="assets/img/day-5/day-5-001-480w.jpg 480w, assets/img/day-5/day-5-001-960w.jpg 960w, assets/img/day-5/day-5-001-1600w.jpg 1600w" sizes="(min-width: 64em) 47vw, 94vw" alt="Stretching together in the hotel lobby before rollout" loading="lazy" decoding="async" width="1600" height="1067">
+        <figcaption>Stretching together in the hotel lobby before rollout</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/img/day-5/day-5-002-1600w.jpg" srcset="assets/img/day-5/day-5-002-480w.jpg 480w, assets/img/day-5/day-5-002-960w.jpg 960w, assets/img/day-5/day-5-002-1600w.jpg 1600w" sizes="(min-width: 64em) 47vw, 94vw" alt="Sunrise over the river and its cable-stayed bridge" loading="lazy" decoding="async" width="1600" height="1066">
+        <figcaption>Sunrise over the river and its cable-stayed bridge</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/img/day-5/day-5-003-1600w.jpg" srcset="assets/img/day-5/day-5-003-480w.jpg 480w, assets/img/day-5/day-5-003-960w.jpg 960w, assets/img/day-5/day-5-003-1600w.jpg 1600w" sizes="(min-width: 64em) 47vw, 94vw" alt="Riding the levee path as the sun comes up" loading="lazy" decoding="async" width="1600" height="1066">
+        <figcaption>Riding the levee path as the sun comes up</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/img/day-5/day-5-004-1600w.jpg" srcset="assets/img/day-5/day-5-004-480w.jpg 480w, assets/img/day-5/day-5-004-960w.jpg 960w, assets/img/day-5/day-5-004-1600w.jpg 1600w" sizes="(min-width: 64em) 47vw, 94vw" alt="Dawn light over the honeycomb-shaped exhibition hall" loading="lazy" decoding="async" width="1600" height="1066">
+        <figcaption>Dawn light over the honeycomb-shaped exhibition hall</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/img/day-5/day-5-005-1600w.jpg" srcset="assets/img/day-5/day-5-005-480w.jpg 480w, assets/img/day-5/day-5-005-960w.jpg 960w, assets/img/day-5/day-5-005-1600w.jpg 1600w" sizes="(min-width: 64em) 47vw, 94vw" alt="Riders passing under a skyscraper on the way out of the city" loading="lazy" decoding="async" width="1600" height="1067">
+        <figcaption>Riders passing under a skyscraper on the way out of the city</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/img/day-5/day-5-006-1600w.jpg" srcset="assets/img/day-5/day-5-006-480w.jpg 480w, assets/img/day-5/day-5-006-960w.jpg 960w, assets/img/day-5/day-5-006-1600w.jpg 1600w" sizes="(min-width: 64em) 47vw, 94vw" alt="The pack threading past the skyline" loading="lazy" decoding="async" width="1600" height="1067">
+        <figcaption>The pack threading past the skyline</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/img/day-5/day-5-007-1600w.jpg" srcset="assets/img/day-5/day-5-007-480w.jpg 480w, assets/img/day-5/day-5-007-960w.jpg 960w, assets/img/day-5/day-5-007-1600w.jpg 1600w" sizes="(min-width: 64em) 47vw, 94vw" alt="The pack rolling along a tree-lined path" loading="lazy" decoding="async" width="1600" height="1067">
+        <figcaption>The pack rolling along a tree-lined path</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/img/day-5/day-5-008-1600w.jpg" srcset="assets/img/day-5/day-5-008-480w.jpg 480w, assets/img/day-5/day-5-008-960w.jpg 960w, assets/img/day-5/day-5-008-1600w.jpg 1600w" sizes="(min-width: 64em) 47vw, 94vw" alt="Mango orchards below the mountain ridge" loading="lazy" decoding="async" width="1600" height="1067">
+        <figcaption>Mango orchards below the mountain ridge</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/img/day-5/day-5-009-1600w.jpg" srcset="assets/img/day-5/day-5-009-480w.jpg 480w, assets/img/day-5/day-5-009-960w.jpg 960w, assets/img/day-5/day-5-009-1600w.jpg 1600w" sizes="(min-width: 64em) 47vw, 94vw" alt="Mountains layered above the coastal plain" loading="lazy" decoding="async" width="1600" height="1066">
+        <figcaption>Mountains layered above the coastal plain</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/img/day-5/day-5-010-1600w.jpg" srcset="assets/img/day-5/day-5-010-480w.jpg 480w, assets/img/day-5/day-5-010-960w.jpg 960w, assets/img/day-5/day-5-010-1600w.jpg 1600w" sizes="(min-width: 64em) 47vw, 94vw" alt="An ornate temple with dragon-topped eaves" loading="lazy" decoding="async" width="1600" height="1066">
+        <figcaption>An ornate temple with dragon-topped eaves</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/img/day-5/day-5-011-1600w.jpg" srcset="assets/img/day-5/day-5-011-480w.jpg 480w, assets/img/day-5/day-5-011-960w.jpg 960w, assets/img/day-5/day-5-011-1600w.jpg 1600w" sizes="(min-width: 64em) 47vw, 94vw" alt="A carved temple relief of an immortal riding a phoenix" loading="lazy" decoding="async" width="1600" height="1066">
+        <figcaption>A carved temple relief of an immortal riding a phoenix</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/img/day-5/day-5-012-1600w.jpg" srcset="assets/img/day-5/day-5-012-480w.jpg 480w, assets/img/day-5/day-5-012-960w.jpg 960w, assets/img/day-5/day-5-012-1600w.jpg 1600w" sizes="(min-width: 64em) 47vw, 94vw" alt="A carved temple relief of a warrior astride a qilin" loading="lazy" decoding="async" width="1600" height="1066">
+        <figcaption>A carved temple relief of a warrior astride a qilin</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/img/day-5/day-5-013-1600w.jpg" srcset="assets/img/day-5/day-5-013-480w.jpg 480w, assets/img/day-5/day-5-013-960w.jpg 960w, assets/img/day-5/day-5-013-1600w.jpg 1600w" sizes="(min-width: 64em) 47vw, 94vw" alt="A vividly painted three-eyed guardian deity" loading="lazy" decoding="async" width="1600" height="2133">
+        <figcaption>A vividly painted three-eyed guardian deity</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/img/day-5/day-5-014-1600w.jpg" srcset="assets/img/day-5/day-5-014-480w.jpg 480w, assets/img/day-5/day-5-014-960w.jpg 960w, assets/img/day-5/day-5-014-1600w.jpg 1600w" sizes="(min-width: 64em) 47vw, 94vw" alt="Riders taking a break with shaved ice" loading="lazy" decoding="async" width="1600" height="1067">
+        <figcaption>Riders taking a break with shaved ice</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/img/day-5/day-5-015-1600w.jpg" srcset="assets/img/day-5/day-5-015-480w.jpg 480w, assets/img/day-5/day-5-015-960w.jpg 960w, assets/img/day-5/day-5-015-1600w.jpg 1600w" sizes="(min-width: 64em) 47vw, 94vw" alt="A warped mirror selfie with the shaved ice shop owner" loading="lazy" decoding="async" width="1600" height="1066">
+        <figcaption>A warped mirror selfie with the shaved ice shop owner</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/img/day-5/day-5-016-1600w.jpg" srcset="assets/img/day-5/day-5-016-480w.jpg 480w, assets/img/day-5/day-5-016-960w.jpg 960w, assets/img/day-5/day-5-016-1600w.jpg 1600w" sizes="(min-width: 64em) 47vw, 94vw" alt="A peace sign on a busy shopping street" loading="lazy" decoding="async" width="1600" height="2133">
+        <figcaption>A peace sign on a busy shopping street</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/img/day-5/day-5-017-1600w.jpg" srcset="assets/img/day-5/day-5-017-480w.jpg 480w, assets/img/day-5/day-5-017-960w.jpg 960w, assets/img/day-5/day-5-017-1600w.jpg 1600w" sizes="(min-width: 64em) 47vw, 94vw" alt="A cat mascot figure with a kitten on its shoulder" loading="lazy" decoding="async" width="1600" height="1067">
+        <figcaption>A cat mascot figure with a kitten on its shoulder</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/img/day-5/day-5-018-1600w.jpg" srcset="assets/img/day-5/day-5-018-480w.jpg 480w, assets/img/day-5/day-5-018-960w.jpg 960w, assets/img/day-5/day-5-018-1600w.jpg 1600w" sizes="(min-width: 64em) 47vw, 94vw" alt="Koi windsocks and a boy mascot statue in town" loading="lazy" decoding="async" width="1600" height="1067">
+        <figcaption>Koi windsocks and a boy mascot statue in town</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/img/day-5/day-5-019-1600w.jpg" srcset="assets/img/day-5/day-5-019-480w.jpg 480w, assets/img/day-5/day-5-019-960w.jpg 960w, assets/img/day-5/day-5-019-1600w.jpg 1600w" sizes="(min-width: 64em) 47vw, 94vw" alt="A peace sign beside a cat-headed mascot statue" loading="lazy" decoding="async" width="1600" height="1067">
+        <figcaption>A peace sign beside a cat-headed mascot statue</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/img/day-5/day-5-020-1600w.jpg" srcset="assets/img/day-5/day-5-020-480w.jpg 480w, assets/img/day-5/day-5-020-960w.jpg 960w, assets/img/day-5/day-5-020-1600w.jpg 1600w" sizes="(min-width: 64em) 47vw, 94vw" alt="Borrowing a cat mascot head next to the town's daruma statue" loading="lazy" decoding="async" width="1600" height="2133">
+        <figcaption>Borrowing a cat mascot head next to the town's daruma statue</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/img/day-5/day-5-021-1600w.jpg" srcset="assets/img/day-5/day-5-021-480w.jpg 480w, assets/img/day-5/day-5-021-960w.jpg 960w, assets/img/day-5/day-5-021-1600w.jpg 1600w" sizes="(min-width: 64em) 47vw, 94vw" alt="Flexing alongside the daruma statue" loading="lazy" decoding="async" width="1600" height="2133">
+        <figcaption>Flexing alongside the daruma statue</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/img/day-5/day-5-022-1600w.jpg" srcset="assets/img/day-5/day-5-022-480w.jpg 480w, assets/img/day-5/day-5-022-960w.jpg 960w, assets/img/day-5/day-5-022-1600w.jpg 1600w" sizes="(min-width: 64em) 47vw, 94vw" alt="Matching the daruma's pose, cat head and all" loading="lazy" decoding="async" width="1600" height="2133">
+        <figcaption>Matching the daruma's pose, cat head and all</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/img/day-5/day-5-023-1600w.jpg" srcset="assets/img/day-5/day-5-023-480w.jpg 480w, assets/img/day-5/day-5-023-960w.jpg 960w, assets/img/day-5/day-5-023-1600w.jpg 1600w" sizes="(min-width: 64em) 47vw, 94vw" alt="A whimsical sculpture playing a stringed instrument" loading="lazy" decoding="async" width="1600" height="1067">
+        <figcaption>A whimsical sculpture playing a stringed instrument</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/img/day-5/day-5-024-1600w.jpg" srcset="assets/img/day-5/day-5-024-480w.jpg 480w, assets/img/day-5/day-5-024-960w.jpg 960w, assets/img/day-5/day-5-024-1600w.jpg 1600w" sizes="(min-width: 64em) 47vw, 94vw" alt="The whole group forming hearts on a beach boardwalk" loading="lazy" decoding="async" width="1600" height="1067">
+        <figcaption>The whole group forming hearts on a beach boardwalk</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/img/day-5/day-5-025-1600w.jpg" srcset="assets/img/day-5/day-5-025-480w.jpg 480w, assets/img/day-5/day-5-025-960w.jpg 960w, assets/img/day-5/day-5-025-1600w.jpg 1600w" sizes="(min-width: 64em) 47vw, 94vw" alt="Four friends posed together by the sea" loading="lazy" decoding="async" width="1600" height="2133">
+        <figcaption>Four friends posed together by the sea</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/img/day-5/day-5-026-1600w.jpg" srcset="assets/img/day-5/day-5-026-480w.jpg 480w, assets/img/day-5/day-5-026-960w.jpg 960w, assets/img/day-5/day-5-026-1600w.jpg 1600w" sizes="(min-width: 64em) 47vw, 94vw" alt="All smiles in a Gran Fondo jersey on the boardwalk" loading="lazy" decoding="async" width="1600" height="2133">
+        <figcaption>All smiles in a Gran Fondo jersey on the boardwalk</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/img/day-5/day-5-027-1600w.jpg" srcset="assets/img/day-5/day-5-027-480w.jpg 480w, assets/img/day-5/day-5-027-960w.jpg 960w, assets/img/day-5/day-5-027-1600w.jpg 1600w" sizes="(min-width: 64em) 47vw, 94vw" alt="A quiet break beside a docked fishing boat" loading="lazy" decoding="async" width="1600" height="1066">
+        <figcaption>A quiet break beside a docked fishing boat</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/img/day-5/day-5-028-1600w.jpg" srcset="assets/img/day-5/day-5-028-480w.jpg 480w, assets/img/day-5/day-5-028-960w.jpg 960w, assets/img/day-5/day-5-028-1600w.jpg 1600w" sizes="(min-width: 64em) 47vw, 94vw" alt="Windblown after a stretch along the coast" loading="lazy" decoding="async" width="1600" height="2133">
+        <figcaption>Windblown after a stretch along the coast</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/img/day-5/day-5-029-1600w.jpg" srcset="assets/img/day-5/day-5-029-480w.jpg 480w, assets/img/day-5/day-5-029-960w.jpg 960w, assets/img/day-5/day-5-029-1600w.jpg 1600w" sizes="(min-width: 64em) 47vw, 94vw" alt="A finger-heart with a new friend along the way" loading="lazy" decoding="async" width="1600" height="2133">
+        <figcaption>A finger-heart with a new friend along the way</figcaption>
+      </figure>
+    </div>
+
+    <nav class="day-pager" aria-label="Previous and next day">
+      <a class="prev" href="day-4.html">
+        <span class="day-pager__label">&larr; Previous</span>
+        <span class="day-pager__title">Day 4</span>
+      </a>
+      <a class="next" href="day-6.html">
+        <span class="day-pager__label">Next &rarr;</span>
+        <span class="day-pager__title">Day 6</span>
+      </a>
+    </nav>
+
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script>
+    window.__route = [[22.62524, 120.28552], [22.62504, 120.28579], [22.62486, 120.28637], [22.62467, 120.28656], [22.62454, 120.28686], [22.62443, 120.28694], [22.6233, 120.28663], [22.62307, 120.28639], [22.62266, 120.28619], [22.62248, 120.28598], [22.62249, 120.28591], [22.62245, 120.28595], [22.62203, 120.28687], [22.62064, 120.28934], [22.62059, 120.28959], [22.62059, 120.29074], [22.62008, 120.29108], [22.61928, 120.29277], [22.61867, 120.29322], [22.61729, 120.29373], [22.61703, 120.2935], [22.6155, 120.29263], [22.61384, 120.29183], [22.61347, 120.29177], [22.61297, 120.29188], [22.61258, 120.29204], [22.61222, 120.29234], [22.61083, 120.29525], [22.61085, 120.2955], [22.61184, 120.29827], [22.61183, 120.29851], [22.61026, 120.29918], [22.60907, 120.29961], [22.60859, 120.29977], [22.60844, 120.29968], [22.60815, 120.29977], [22.6019, 120.30224], [22.59498, 120.30486], [22.59351, 120.30551], [22.59265, 120.30574], [22.59221, 120.30566], [22.59195, 120.30567], [22.59185, 120.30583], [22.5925, 120.30711], [22.59358, 120.31055], [22.59435, 120.31267], [22.59493, 120.31455], [22.59516, 120.31499], [22.59519, 120.31523], [22.5951, 120.31556], [22.59514, 120.31602], [22.59508, 120.31622], [22.59474, 120.31665], [22.59389, 120.31728], [22.59282, 120.31824], [22.59253, 120.31837], [22.59219, 120.31876], [22.58861, 120.32178], [22.58804, 120.32214], [22.58758, 120.32264], [22.58614, 120.32378], [22.58414, 120.32547], [22.58388, 120.32563], [22.58327, 120.32627], [22.58081, 120.32835], [22.58016, 120.32876], [22.58027, 120.32882], [22.58039, 120.32903], [22.58041, 120.32941], [22.58063, 120.32978], [22.58256, 120.3327], [22.58283, 120.33338], [22.58294, 120.33485], [22.58305, 120.34354], [22.58325, 120.34454], [22.58389, 120.34672], [22.58422, 120.34667], [22.58688, 120.34674], [22.58749, 120.34681], [22.58761, 120.34683], [22.5877, 120.34699], [22.58776, 120.34732], [22.58745, 120.34726], [22.58752, 120.34728], [22.58747, 120.3473], [22.58822, 120.3473], [22.58795, 120.34728], [22.58779, 120.34686], [22.58788, 120.34683], [22.59155, 120.34692], [22.59184, 120.347], [22.59157, 120.3478], [22.59129, 120.34891], [22.59062, 120.35447], [22.59022, 120.35615], [22.59019, 120.35724], [22.59008, 120.35774], [22.59015, 120.35813], [22.59007, 120.35848], [22.58992, 120.36124], [22.58969, 120.36287], [22.58986, 120.365], [22.58983, 120.36538], [22.58978, 120.36543], [22.58994, 120.36559], [22.58993, 120.36634], [22.58985, 120.36664], [22.58973, 120.36787], [22.58912, 120.37084], [22.58901, 120.37614], [22.58901, 120.37881], [22.5891, 120.37952], [22.58912, 120.38054], [22.58904, 120.38176], [22.5891, 120.38333], [22.58913, 120.38889], [22.58906, 120.39064], [22.58887, 120.39202], [22.58837, 120.39437], [22.58723, 120.39937], [22.58663, 120.40161], [22.58647, 120.40256], [22.58629, 120.40492], [22.58632, 120.40734], [22.58624, 120.41048], [22.58626, 120.41189], [22.58634, 120.41297], [22.58631, 120.41402], [22.58642, 120.41646], [22.58663, 120.4171], [22.58698, 120.41776], [22.58752, 120.41849], [22.58827, 120.4193], [22.58977, 120.42058], [22.58994, 120.42084], [22.59099, 120.42195], [22.59131, 120.42246], [22.59171, 120.42355], [22.59179, 120.4242], [22.59177, 120.4257], [22.59188, 120.42638], [22.59192, 120.4296], [22.59205, 120.43148], [22.59271, 120.43679], [22.59289, 120.43901], [22.5929, 120.44134], [22.5927, 120.44348], [22.59243, 120.44515], [22.59193, 120.44719], [22.5882, 120.4595], [22.58701, 120.46326], [22.58611, 120.46493], [22.58573, 120.46546], [22.5849, 120.46634], [22.58386, 120.46712], [22.58242, 120.46778], [22.5786, 120.46898], [22.57737, 120.4695], [22.57628, 120.47027], [22.57475, 120.47179], [22.57376, 120.47323], [22.57316, 120.47391], [22.57281, 120.47458], [22.57206, 120.47553], [22.57115, 120.47733], [22.56927, 120.48027], [22.56798, 120.48274], [22.56716, 120.48489], [22.56658, 120.48659], [22.56619, 120.48794], [22.56584, 120.48952], [22.56529, 120.49276], [22.56497, 120.49626], [22.56495, 120.49705], [22.56446, 120.50307], [22.56441, 120.50461], [22.5642, 120.50613], [22.56424, 120.50795], [22.56445, 120.50922], [22.56476, 120.51029], [22.5652, 120.51151], [22.56966, 120.52159], [22.56964, 120.522], [22.56705, 120.52506], [22.56291, 120.53053], [22.56228, 120.53128], [22.55983, 120.53339], [22.55413, 120.53804], [22.55295, 120.53909], [22.55169, 120.54006], [22.55136, 120.54015], [22.55131, 120.54023], [22.55137, 120.54036], [22.55209, 120.54022], [22.55223, 120.54024], [22.55236, 120.54034], [22.55123, 120.54009], [22.55132, 120.54024], [22.55137, 120.54013], [22.55133, 120.5401], [22.55151, 120.54023], [22.55137, 120.54006], [22.55131, 120.54009], [22.55228, 120.54032], [22.55244, 120.5404], [22.5525, 120.54058], [22.55281, 120.54084], [22.55273, 120.54086], [22.55272, 120.54067], [22.55271, 120.54074], [22.55229, 120.54024], [22.55194, 120.5402], [22.55173, 120.54025], [22.55098, 120.53995], [22.54886, 120.54021], [22.54844, 120.54019], [22.54811, 120.54014], [22.54675, 120.53955], [22.54554, 120.53934], [22.54193, 120.54071], [22.54076, 120.54108], [22.5407, 120.54103], [22.54068, 120.54065], [22.54074, 120.53852], [22.54081, 120.53831], [22.53995, 120.53869], [22.53137, 120.54186], [22.52931, 120.5427], [22.51506, 120.5481], [22.5141, 120.54816], [22.50714, 120.54782], [22.4961, 120.54637], [22.49442, 120.54601], [22.49084, 120.54747], [22.48805, 120.54924], [22.48585, 120.5503], [22.48412, 120.55126], [22.48297, 120.55169], [22.48242, 120.55179], [22.4782, 120.55191], [22.47575, 120.55159], [22.47116, 120.55199], [22.47012, 120.55148], [22.46728, 120.54982], [22.46712, 120.5497], [22.4671, 120.54957], [22.46696, 120.54949], [22.46617, 120.54928], [22.45968, 120.55029], [22.45763, 120.55072], [22.45697, 120.551], [22.45626, 120.55146], [22.44591, 120.55933], [22.44518, 120.56002], [22.43958, 120.56584], [22.4381, 120.56705], [22.43368, 120.5709], [22.42175, 120.58145], [22.4209, 120.58228], [22.42039, 120.58272], [22.41955, 120.58326], [22.41897, 120.58351], [22.41674, 120.58426], [22.41445, 120.58495], [22.4038, 120.58854], [22.3873, 120.59395], [22.3835, 120.59559], [22.37876, 120.59752], [22.378, 120.59809], [22.36881, 120.60686], [22.36819, 120.60738], [22.36782, 120.60759], [22.36735, 120.60774], [22.36626, 120.60786], [22.34972, 120.60812], [22.34871, 120.60823], [22.34817, 120.60842], [22.341, 120.61292], [22.34055, 120.61314], [22.33877, 120.61363], [22.33636, 120.61446], [22.33516, 120.61495], [22.33444, 120.61555], [22.33231, 120.61777], [22.33226, 120.61767], [22.33305, 120.61713], [22.33237, 120.61783], [22.33207, 120.61803], [22.33214, 120.61779], [22.33253, 120.61735], [22.33243, 120.61738], [22.33147, 120.61709], [22.33227, 120.61741], [22.33255, 120.61736], [22.33246, 120.61757], [22.33229, 120.61761], [22.33222, 120.61771], [22.33228, 120.6176], [22.33224, 120.61755], [22.33218, 120.61764], [22.33198, 120.61773], [22.33237, 120.61738], [22.33224, 120.61747], [22.33241, 120.61746], [22.33236, 120.61735], [22.33249, 120.6176], [22.33251, 120.61747], [22.33226, 120.61745], [22.33228, 120.61748], [22.33238, 120.61731], [22.33229, 120.61731], [22.33235, 120.61718], [22.33228, 120.61728], [22.33235, 120.61742], [22.33234, 120.61735], [22.33241, 120.61743], [22.33229, 120.61758], [22.33242, 120.61756], [22.33233, 120.61746], [22.33227, 120.61748], [22.33234, 120.61754], [22.33236, 120.61746], [22.33239, 120.61752], [22.33252, 120.61745], [22.33243, 120.61761], [22.32817, 120.62243], [22.32727, 120.62337], [22.32664, 120.62413], [22.32386, 120.62841], [22.32333, 120.62916], [22.32283, 120.6297], [22.31905, 120.63267], [22.31698, 120.6342], [22.31198, 120.63855], [22.31073, 120.63982], [22.30765, 120.64187], [22.3072, 120.64204], [22.30665, 120.64213], [22.30538, 120.64219], [22.3049, 120.64228], [22.30224, 120.64327], [22.29918, 120.64381], [22.29556, 120.64412], [22.29493, 120.64411], [22.29195, 120.6438], [22.29131, 120.64383], [22.29053, 120.64401], [22.28772, 120.64485], [22.28576, 120.64556], [22.28503, 120.64596], [22.28372, 120.64691], [22.27944, 120.64879], [22.2782, 120.6491], [22.27532, 120.64958], [22.2726, 120.65045], [22.27154, 120.65102], [22.2692, 120.65244], [22.26838, 120.65274], [22.26745, 120.65291], [22.26443, 120.65317], [22.25961, 120.65269], [22.25894, 120.65277], [22.25839, 120.65297], [22.25195, 120.65629], [22.25019, 120.65693], [22.24963, 120.65722], [22.24925, 120.65751], [22.24895, 120.65781], [22.24764, 120.6595], [22.24552, 120.66187], [22.24381, 120.66373], [22.24362, 120.66388], [22.24349, 120.66383], [22.24321, 120.66441], [22.2413, 120.66653], [22.23911, 120.66863], [22.23435, 120.67245], [22.23265, 120.6734], [22.23046, 120.67433], [22.22904, 120.67547], [22.22865, 120.67565], [22.22786, 120.67576], [22.22679, 120.67562], [22.22655, 120.67565], [22.22604, 120.67585], [22.22553, 120.67627], [22.22491, 120.67739], [22.22446, 120.67772], [22.22415, 120.6778], [22.22386, 120.67778], [22.22294, 120.67746], [22.22235, 120.67745], [22.22206, 120.67757], [22.2209, 120.67827], [22.21956, 120.67858], [22.21916, 120.67876], [22.21895, 120.67889], [22.21843, 120.67939], [22.21685, 120.68108], [22.21428, 120.68303], [22.21086, 120.68523], [22.20694, 120.68694], [22.20471, 120.68781], [22.19873, 120.68916], [22.1978, 120.6894], [22.19734, 120.68958], [22.1968, 120.68993], [22.19486, 120.69191], [22.19445, 120.69208], [22.19137, 120.69166], [22.18927, 120.69172], [22.18726, 120.69129], [22.18661, 120.69127], [22.18576, 120.69138], [22.18407, 120.69172], [22.1822, 120.69229], [22.17916, 120.69397], [22.17868, 120.6942], [22.17807, 120.69437], [22.17636, 120.69471], [22.17341, 120.69516], [22.17294, 120.6951], [22.17175, 120.69469], [22.17135, 120.69462], [22.17092, 120.69466], [22.17047, 120.69479], [22.16847, 120.69572], [22.16304, 120.69749], [22.15882, 120.69862], [22.15474, 120.69957], [22.15225, 120.70029], [22.14913, 120.70095], [22.14637, 120.70124], [22.14568, 120.70104], [22.14387, 120.70028], [22.14346, 120.70019], [22.14283, 120.70025], [22.14214, 120.70058], [22.13885, 120.70312], [22.13728, 120.70382], [22.13539, 120.70492], [22.13471, 120.70515], [22.13319, 120.70526], [22.13256, 120.70549], [22.12972, 120.70741], [22.12831, 120.70878], [22.12782, 120.70907], [22.12596, 120.70981], [22.12356, 120.71135], [22.12294, 120.71154], [22.12011, 120.71186], [22.11941, 120.71203], [22.11899, 120.71226], [22.11617, 120.71421], [22.11578, 120.71444], [22.1154, 120.71456], [22.11465, 120.71452], [22.11077, 120.71389], [22.11009, 120.7139], [22.10973, 120.71399], [22.10915, 120.71435], [22.10841, 120.71539], [22.10793, 120.71591], [22.10703, 120.71641], [22.1064, 120.71667], [22.10591, 120.7167], [22.10555, 120.71664], [22.10391, 120.71625], [22.10205, 120.71641], [22.09991, 120.71676], [22.09799, 120.71668], [22.09608, 120.71731], [22.09355, 120.71827], [22.09326, 120.71833], [22.09275, 120.71834], [22.09226, 120.71821], [22.09056, 120.71743], [22.09043, 120.71725], [22.09038, 120.71701], [22.09048, 120.71658], [22.09042, 120.71652], [22.09047, 120.7165], [22.09053, 120.71661], [22.09047, 120.71676], [22.09035, 120.71684], [22.09034, 120.71716], [22.0903, 120.71722], [22.09019, 120.71724], [22.08767, 120.71621], [22.08724, 120.71608], [22.08043, 120.71438], [22.07764, 120.7136], [22.07333, 120.71405], [22.07033, 120.7138], [22.06843, 120.71375], [22.06648, 120.71415], [22.06261, 120.71557], [22.05841, 120.71788], [22.05801, 120.71815], [22.056, 120.71995], [22.05244, 120.72255], [22.04791, 120.72711], [22.04613, 120.72938], [22.04357, 120.73209], [22.04289, 120.73273], [22.03895, 120.73575], [22.03848, 120.73629], [22.03806, 120.73697], [22.03761, 120.73755], [22.03731, 120.73778], [22.03694, 120.73796], [22.0311, 120.74021], [22.02436, 120.74302], [22.02333, 120.7433], [22.02138, 120.74371], [22.01645, 120.74411], [22.01553, 120.74404], [22.01509, 120.7439], [22.01456, 120.74363], [22.00812, 120.74022], [22.00802, 120.7402], [22.008, 120.7403], [22.00933, 120.741]];
+    window.__towns = {"start": {"full": {"zh": "高雄市鹽埕區", "en": "Kaohsiung City (Yancheng District)"}, "city": {"zh": "高雄", "en": "Kaohsiung", "pinyin": "gāoxióng"}}, "end": {"full": {"zh": "屏東縣恆春鎮", "en": "Hengchun Township, Pingtung County"}, "city": {"zh": "恆春", "en": "Hengchun", "pinyin": "héngchūn"}}};
+  </script>
+  <script src="js/basemap.js"></script>
+  <script src="js/map.js"></script>
+  <script src="js/units.js"></script>
+</body>
+
+</html>

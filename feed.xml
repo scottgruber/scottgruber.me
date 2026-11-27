@@ -1,0 +1,18 @@
+
+
+
+
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Scott Gruber: Writing</title>
+	<subtitle>Notes on accessibility, web craft, design, and AI coding for designers.</subtitle>
+	<link href="https://scottgruber.me/feed.xml" rel="self"/>
+	<link href="https://scottgruber.me/"/>
+	<updated>2026-11-27T20:19:51Z</updated>
+	<id>https://scottgruber.me</id>
+	<author>
+    <name>Scott Gruber</name>
+    
+	</author>
+	
+</feed>
