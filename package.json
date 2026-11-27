@@ -32,7 +32,8 @@
     "check:contrast": "node scripts/check-contrast.js",
     "library:refresh": "READWISE_REFRESH=1 npx @11ty/eleventy",
     "routes": "node scripts/route-shapes.js",
-    "rides:refresh": "STRAVA_REFRESH=1 npx @11ty/eleventy"
+    "rides:refresh": "STRAVA_REFRESH=1 npx @11ty/eleventy",
+    "deploy:build": "bash scripts/build-deploy.sh"
   },
   "keywords": [
     "eleventy",

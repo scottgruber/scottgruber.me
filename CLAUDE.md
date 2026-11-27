@@ -59,3 +59,10 @@ Personal site on Eleventy 3, built from Andy Clarke's "Eleventy in a Box" boiler
 - Responses are cached for a day; `npm run rides:refresh` skips the cache.
 - Each successful fetch saves `snapshots/local-rides.json` (committed; page data only, no coordinates or dates). Without credentials, or if Strava fails, the build uses that snapshot.
 - `STRAVA_FIXTURE=/path/to/activities.json` builds from a saved activity list instead of the API, for testing.
+
+## Deploy (Tahiti, git pull)
+
+- Tahiti has no Node, so the `deploy` branch holds the built site at its root. `/var/www/scottgruber.me/html` on Tahiti is a checkout of `deploy`; nginx's root stays `html/`.
+- `npm run deploy:build` (clean tree required) builds, then commits `dist/` to `deploy` through a worktree at `.deploy/`. Then `git push origin deploy`, and on Tahiti `git pull --ff-only` in `html/`.
+- Deploy commits are all mode 644 so Tahiti's 750/640 sweep never dirties the checkout. The Taiwan tour videos (406 MB, gitignored) are left out; on the server they're untracked files that git leaves alone.
+- `airnow.php` reads `/var/www/scottgruber.me/airnow.env` (the parent of the web root), which is outside the checkout.
