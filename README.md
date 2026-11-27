@@ -1,1 +1,82 @@
 # scottgruber.me
+
+Scott Gruber’s personal site: a working notebook of rides, reading, practice and work. Built with [Eleventy](https://www.11ty.dev/) 3 on Andy Clarke’s Eleventy in a Box, and served as static files from Tahiti (nginx).
+
+More detail on structure and conventions is in [CLAUDE.md](CLAUDE.md).
+
+## Develop
+
+```bash
+npm ci
+```
+
+```bash
+npm start
+```
+
+The dev server runs at http://localhost:8080. Stop it before a production build: both write to `dist/`.
+
+## Secrets
+
+Copy `.env.example` to `.env` (gitignored) and fill in:
+
+- `READWISE_TOKEN`: the Library, from https://readwise.io/access_token
+- `STRAVA_CLIENT_ID`, `STRAVA_CLIENT_SECRET`, `STRAVA_REFRESH_TOKEN`: Around Los Angeles on the Rides page. The refresh token needs the `activity:read` scope; see CLAUDE.md, Rides (Strava).
+
+Without them the build still works: Rides falls back to `snapshots/local-rides.json`, and the Library is empty in production.
+
+## Build
+
+```bash
+npm run build
+```
+
+Output goes to `dist/`. Checks:
+
+```bash
+npm run check:css
+```
+
+```bash
+npm run check:contrast
+```
+
+## Deploy
+
+Tahiti has no Node, so the built site lives on the `deploy` branch, and `/var/www/scottgruber.me/html` on Tahiti is a checkout of that branch.
+
+On your Mac, with a clean working tree:
+
+```bash
+npm run deploy:build && git push origin deploy
+```
+
+Then on Tahiti:
+
+```bash
+cd /var/www/scottgruber.me/html && git pull --ff-only
+```
+
+Roll back on Tahiti to the previous deploy with `git reset --hard HEAD~1` in `html/`, or to the old hand-built site with `git switch main`.
+
+Notes:
+
+- The Taiwan tour videos (406 MB) aren’t in git. On the server they’re untracked files in `html/bike-tours/2023/taiwan-huandao/assets/videos/`, which pulls and switches leave alone.
+- `airnow.php` reads its key from `/var/www/scottgruber.me/airnow.env`, outside the checkout.
+- Server changes are recorded in the devops repo, `servers/tahiti/CHANGELOG.md`.
+
+## Refreshing data
+
+```bash
+npm run library:refresh
+```
+
+```bash
+npm run rides:refresh
+```
+
+```bash
+npm run routes
+```
+
+The first two skip the one-day API cache. `routes` redraws the tour maps from their GPX files.
