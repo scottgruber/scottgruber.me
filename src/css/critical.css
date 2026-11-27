@@ -22,7 +22,7 @@ src: url("/fonts/TofinoVariable.woff2") format("woff2-variations"), url("/fonts/
 
 --font-family-default: "Tofino Text", ui-sans-serif, system-ui, sans-serif;
 --font-family-alt: "Tofino", "Tofino Text", ui-sans-serif, system-ui, sans-serif;
---font-family-zh: "LXGW WenKai TC", "Kaiti TC", "BiauKai", "STKaiti", serif;
+--font-family-zh: "LXGW WenKai TC", "Kaiti TC", "BiauKai", "STKaiti", "DFKai-SB", "KaiTi", serif;
 
 /* Tofino's width axis is the art-direction lever */
 --font-stretch-condensed: 68%;

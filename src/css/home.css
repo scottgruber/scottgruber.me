@@ -2,9 +2,20 @@
 HOME
 ========================================================================== */
 
-.home-opener .opener-title {
-font-size: clamp(3rem, 1rem + 8vw, 9rem);
-max-inline-size: 8ch; }
+/* 歡迎 Welcome: the greeting in Kai and seal red, then in Tofino */
+.home-opener .home-title {
+font-size: clamp(3.25rem, 1.25rem + 7vw, 8rem);
+line-height: 1;
+margin-block-end: var(--spacing-s);
+max-inline-size: none; }
+
+/* critical.css shrinks spans in headings; the greeting keeps full size */
+.home-title span:lang(zh-Hant) {
+color: var(--seal);
+font-size: inherit;
+font-weight: 400;
+letter-spacing: .02em;
+margin-inline-end: .1em; }
 
 .home-opener .opener-lede { max-inline-size: 46ch; }
 

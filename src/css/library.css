@@ -3,7 +3,7 @@ LIBRARY
 Shelves of spines, and books as pages of marked passages.
 ========================================================================== */
 
-.library-opener .opener-title { font-stretch: 68%; }
+.library-opener .opener-title { font-stretch: 85%; }
 
 .library-sample {
 background-color: color-mix(in srgb, var(--ochre) 22%, transparent);

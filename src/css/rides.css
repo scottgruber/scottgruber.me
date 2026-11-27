@@ -4,7 +4,7 @@ Each tour is a spread: dates in the margin, the ride in the middle,
 and its real route, drawn from GPS data, in the outer column.
 ========================================================================== */
 
-.rides-opener .opener-title { font-stretch: 50%; }
+.rides-opener .opener-title { font-stretch: 85%; }
 
 .items-tours {
 list-style: none;
