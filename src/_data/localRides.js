@@ -99,6 +99,15 @@ function normalize(activity) {
 
 // Distance from a landmark to the route line, not just its points: summary
 // polylines are sparse, and a straight path can pass a landmark between points
+// Big days are hand-picked in ride-loops.json (they can predate `since`), so
+// they always come from there, never from Strava or the snapshot
+function bigDayGroups() {
+  const bigDays = config.bigDays || { groups: [], rides: [] };
+  return bigDays.groups
+    .map((group) => ({ ...group, rides: bigDays.rides.filter((r) => r.kind === group.kind) }))
+    .filter((group) => group.rides.length);
+}
+
 function passes(points, at, radiusKm) {
   const k = Math.cos((at[0] * Math.PI) / 180);
   const xy = ([lat, lng]) => [(lng - at[1]) * 111320 * k, (lat - at[0]) * 110540];
@@ -152,11 +161,7 @@ function summarize(activities) {
       };
     });
 
-  // Big days are hand-picked in ride-loops.json (they can predate `since`)
-  const bigDays = config.bigDays || { groups: [], rides: [] };
-  const highlights = bigDays.groups
-    .map((group) => ({ ...group, rides: bigDays.rides.filter((r) => r.kind === group.kind) }))
-    .filter((group) => group.rides.length);
+  const highlights = bigDayGroups();
 
   return {
     since: config.since,
@@ -182,7 +187,7 @@ function fromSnapshot(reason) {
   try {
     const summary = JSON.parse(fs.readFileSync(SNAPSHOT, "utf8"));
     console.warn(`[rides] ${reason}. Using the saved snapshot.`);
-    return { source: "snapshot", ...summary };
+    return { source: "snapshot", ...summary, highlights: bigDayGroups() };
   } catch (error) {
     console.warn(`[rides] ${reason}, and there's no snapshot. The Around Los Angeles section is hidden.`);
     return { source: "none", loops: [], highlights: [], rides: 0 };

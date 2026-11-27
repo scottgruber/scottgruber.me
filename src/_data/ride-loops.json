@@ -184,8 +184,8 @@
       },
       {
         "kind": "event",
-        "title": "Rapha Escape",
-        "place": "San Gabriel Mountains, up Big Tujunga",
+        "title": "Rapha FAR — Big Tujunga",
+        "place": "San Gabriel Mountains",
         "month": "2025-04",
         "miles": 73,
         "feet": 7680,
@@ -208,6 +208,15 @@
         "miles": 63,
         "feet": 4120,
         "strava": "Bundy, Kenter, Tigertail and Mandy"
+      },
+      {
+        "kind": "own",
+        "title": "Catalina Ride",
+        "place": "Santa Catalina Island",
+        "month": "2024-08",
+        "miles": 32,
+        "feet": 4500,
+        "strava": "Catalina Short Loop"
       },
       {
         "kind": "own",
