@@ -66,7 +66,7 @@ display: flex;
 flex-wrap: wrap;
 gap: 4px;
 list-style: none;
-margin: 0 0 var(--spacing-xl);
+margin: 0 0 var(--spacing-m);
 padding: 0 0 0 4px; }
 
 .items-spines > li::before { content: none; }
@@ -136,23 +136,62 @@ position: absolute; }
 
 .item-spine-stamp .seal { inline-size: 1.5rem; }
 
+/* Covers: a second row under each shelf, for looking rather than finding.
+The spines above are the list; these links repeat them, so they're hidden
+from assistive tech and the tab order. */
+
+.items-shelf-covers {
+align-items: end;
+display: flex;
+flex-wrap: wrap;
+gap: var(--spacing-s);
+margin: 0 0 var(--spacing-xl); }
+
+.items-shelf-covers:empty { display: none; }
+
+.item-shelf-cover {
+display: block;
+inline-size: 5.5rem;
+transition: translate var(--animate-duration-faster) ease; }
+
+.item-shelf-cover:hover { translate: 0 -.375rem; }
+
+.item-shelf-cover img {
+block-size: auto;
+box-shadow: 4px 4px 0 color-mix(in srgb, var(--indigo) 18%, transparent);
+display: block;
+inline-size: 100%; }
+
 /* Book page */
 
 .book-opener .opener-title {
 font-size: clamp(2.5rem, 1rem + 5vw, 6rem);
 font-stretch: 100%; }
 
+.book-opener {
+align-items: end;
+display: flex;
+flex-wrap: wrap;
+gap: var(--spacing-r) var(--grid-column-gap); }
+
+.book-opener-cover { flex: 0 0 9rem; }
+
+.book-opener-text {
+flex: 1 1 20rem;
+min-inline-size: 0; }
+
 .book-cover {
 block-size: auto;
-box-shadow: 6px 6px 0 color-mix(in srgb, var(--indigo) 18%, transparent);
+box-shadow: 8px 8px 0 color-mix(in srgb, var(--indigo) 18%, transparent);
 display: block;
-inline-size: 7rem;
-margin-block-end: var(--spacing-r); }
+inline-size: 100%; }
+
+@media screen and (min-width: 48em) {
+.book-opener-cover { flex-basis: 13rem; }
+}
 
 @media screen and (min-width: 64em) {
 .book-margin { margin-block-start: var(--spacing-xl); }
-
-.book-cover { margin-inline-start: auto; }
 
 .book-margin .stamp { margin-inline-start: auto; }
 }

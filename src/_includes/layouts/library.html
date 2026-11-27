@@ -31,7 +31,7 @@
 {% for book in library.reading %}
 {% set passage = book.highlights | last %}
 <article class="item-reading">
-{% if book.cover %}<a class="item-reading-cover" href="/library/{{ book.slug }}/" tabindex="-1" aria-hidden="true"><img src="{{ book.cover }}" alt="" loading="lazy"></a>{% endif %}
+{% if book.cover %}<a class="item-reading-cover" href="/library/{{ book.slug }}/" tabindex="-1" aria-hidden="true">{% cover book.cover, "9rem" %}</a>{% endif %}
 <div>
 <h3><a href="/library/{{ book.slug }}/">{{ book.title }}</a></h3>
 {% if book.author %}<p class="item-reading-author">{{ book.author }}</p>{% endif %}
@@ -65,6 +65,10 @@
 </li>
 {% endfor %}
 </ul>
+<div class="items-shelf-covers" aria-hidden="true">
+{% for book in shelf.books %}{% if book.cover %}<a class="item-shelf-cover" href="/library/{{ book.slug }}/" tabindex="-1">{% cover book.cover, "5.5rem" %}</a>{% endif %}
+{% endfor %}
+</div>
 </div>
 </section>
 {% endfor %}

@@ -54,7 +54,39 @@ function minifyHtmlOutput(content, outputPath) {
     .trim();
 }
 
+// Book covers: Readwise links to covers on Amazon and other CDNs. Download
+// each one at build time, resize it and serve it from this site, so visitors
+// never load images from a third party. Downloads are cached in .cache/ for
+// 30 days. Local covers (library-books.csv) are paths under src/, such as
+// /images/covers/book.jpg. If a cover can't be fetched, nothing is shown.
+async function coverImage(src, sizes = "7rem", className = "") {
+  if (!src) return "";
+  const Image = require("@11ty/eleventy-img");
+  const input = /^https?:\/\//.test(src) ? src : `./src${src.startsWith("/") ? "" : "/"}${src}`;
+  try {
+    const metadata = await Image(input, {
+      widths: [120, 240, 480],
+      formats: ["webp"],
+      outputDir: "./dist/img/covers/",
+      urlPath: "/img/covers/",
+      cacheOptions: { duration: "30d", directory: ".cache" }
+    });
+    return Image.generateHTML(metadata, {
+      alt: "",
+      class: className || undefined,
+      decoding: "async",
+      loading: "lazy",
+      sizes
+    });
+  } catch (error) {
+    console.warn(`[cover] Skipped ${src}: ${error.message}`);
+    return "";
+  }
+}
+
 module.exports = function(eleventyConfig) {
+  eleventyConfig.addAsyncShortcode("cover", coverImage);
+
   // Filters
   eleventyConfig.addFilter("dateFilter", dateFilter);
   eleventyConfig.addFilter("json", (value) => JSON.stringify(value));
