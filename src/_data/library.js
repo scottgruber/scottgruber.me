@@ -10,7 +10,7 @@
 //
 // Books from the physical shelf, with no Readwise highlights, come from
 // src/_data/library-books.csv (columns: title, author, shelf, status, note,
-// cover). They're always published, alongside the Readwise books.
+// cover, url). They're always published, alongside the Readwise books.
 //
 // Without a token, dev builds fall back to the sample exports in src/notes/
 // so the pages can be designed; production builds show an empty library.
@@ -79,7 +79,7 @@ function readShelfBooks() {
         author: row.author,
         category: "books",
         cover: row.cover,
-        sourceUrl: "",
+        sourceUrl: row.url || "",
         tags: [row.shelf ? `shelf-${row.shelf}` : "", (row.status || "").toLowerCase()].filter(Boolean),
         highlights: [],
       });

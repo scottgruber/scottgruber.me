@@ -17,3 +17,6 @@ design-ref
 
 # Worktree for the deploy branch (scripts/build-deploy.sh)
 .deploy
+
+# Source files saved by hand (covers and the like), before they are prepared for src/
+downloaded-assets
