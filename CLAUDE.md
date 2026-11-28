@@ -30,7 +30,7 @@ Personal site on Eleventy 3, built from Andy Clarke's "Eleventy in a Box" boiler
 ## Library (Readwise)
 
 - `src/_data/library.js` reads the Readwise export API when `READWISE_TOKEN` is set in `.env` (see `.env.example`). Responses are cached for a day in `.cache/`.
-- Only books tagged `publish` in Readwise appear. `reading` puts a book under "Reading now", `finished` stamps it with the seal, and `shelf-<name>` picks its shelf: history, china, ideas, nature, design, music, cycling, fiction (aliases such as prehistory, thrillers and sport also work). The `shelf` column in `src/_data/library-shelves.csv` overrides tags.
+- Only books tagged `publish` in Readwise appear. `reading` puts a book under "Reading now", `finished` stamps it with the seal, and `shelf-<name>` picks its shelf: history, china, ideas, nature, design, music, cycling, fiction (aliases such as prehistory, thrillers and sport also work). The `shelf` column in `src/_data/library-shelves.csv` overrides tags, and its `cover` column replaces a missing or wrong Readwise cover.
 - Paper books with no Readwise highlights go in `src/_data/library-books.csv` (title, author, shelf, status, note, cover, url). They're always published, with the note in place of highlights.
 - With no token, dev builds use the sample exports in `src/notes/` and show a "Sample data" notice; production builds show an empty library. Build production locally, where the token is, and deploy only `dist/`.
 

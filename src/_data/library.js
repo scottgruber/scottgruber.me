@@ -63,7 +63,7 @@ function shelfKey(value) {
   return SHELF_ALIASES[key] || key;
 }
 
-// Shelf and status per book, edited by hand in src/_data/library-shelves.csv
+// Shelf, status and cover per book, edited by hand in src/_data/library-shelves.csv
 // (columns: slug, title, shelf, status, author). A value there beats a Readwise tag.
 const SHELF_CSV = path.join(__dirname, "library-shelves.csv");
 
@@ -174,7 +174,8 @@ async function fetchReadwise() {
       title: item.readable_title || item.title,
       author: item.author,
       category: item.category,
-      cover: item.cover_image_url,
+      // Readwise fills missing covers with its own placeholder icon
+      cover: /default-book-icon/.test(item.cover_image_url || "") ? "" : item.cover_image_url,
       sourceUrl: item.source_url,
       tags: tagNames(item.book_tags),
       highlights: (item.highlights || [])
@@ -298,6 +299,7 @@ module.exports = async function () {
     if (!row) { if (!book.sample && !book.fromShelf) unshelved.push(book.slug); continue; }
     if (row.shelf) book.shelf = shelfKey(row.shelf);
     if (row.author) book.author = row.author;
+    if (row.cover) book.cover = row.cover;
     const status = (row.status || "").toLowerCase();
     if (status === "reading") book.reading = true;
     if (status === "finished") book.finished = true;
