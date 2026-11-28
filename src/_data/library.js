@@ -10,7 +10,7 @@
 //
 // Books from the physical shelf, with no Readwise highlights, come from
 // src/_data/library-books.csv (columns: title, author, shelf, status, note,
-// cover, url). They're always published, alongside the Readwise books.
+// cover, url, order). They're always published, alongside the Readwise books.
 //
 // Without a token, dev builds fall back to the sample exports in src/notes/
 // so the pages can be designed; production builds show an empty library.
@@ -84,6 +84,7 @@ function readShelfBooks() {
         highlights: [],
       });
       book.note = row.note || "";
+      if (row.order) book.order = Number(row.order);
       book.fromShelf = true;
       return book;
     });
@@ -300,6 +301,7 @@ module.exports = async function () {
     if (row.shelf) book.shelf = shelfKey(row.shelf);
     if (row.author) book.author = row.author;
     if (row.cover) book.cover = row.cover;
+    if (row.order) book.order = Number(row.order);
     const status = (row.status || "").toLowerCase();
     if (status === "reading") book.reading = true;
     if (status === "finished") book.finished = true;
@@ -310,7 +312,10 @@ module.exports = async function () {
 
   for (const book of books) book.spine = spineFor(book);
 
-  books.sort((a, b) => a.title.localeCompare(b.title));
+  // Books with an `order` (either CSV) come first on their shelf, lowest
+  // number first; the rest follow alphabetically
+  const rank = (book) => (Number.isFinite(book.order) ? book.order : Infinity);
+  books.sort((a, b) => rank(a) - rank(b) || a.title.localeCompare(b.title));
 
   const shelves = [...SHELVES, { key: "articles", label: "Articles", zh: "文章" }, { key: "other", label: "Other reading", zh: "雜" }]
     .map((shelf) => ({ ...shelf, books: books.filter((book) => book.shelf === shelf.key) }))
