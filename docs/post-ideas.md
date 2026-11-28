@@ -4,7 +4,7 @@ Write-ups waiting to be written, drawn from projects on this Mac. When one becom
 
 ## Drafted
 
-- **Building drjenniferfan.com:** `src/posts/2026-03-22-building-drjenniferfan.md` (from `~/Sites/drjenniferfan.com/docs/blog-post.md`). Check the Lighthouse numbers and the stack list against the live site before publishing.
+- **Building drjenniferfan.com:** a Craft feature now (Entries → Features), ported from `~/Sites/drjenniferfan.com/docs/blog-post.md`. Check the Lighthouse numbers and the stack list against the live site before publishing.
 - **Orbits and pixels:** `src/posts/2026-03-27-orbits-and-pixels.md` (from `~/Sites/scholiumwines.com/docs/`). A screenshot of the sticky label layout would help.
 
 ## Material to work from

@@ -1,0 +1,57 @@
+columnSuffix: null
+handle: alignment
+instructions: 'Where it sits on the 4+5 grid.'
+name: Placement
+searchable: false
+settings:
+  customOptions: false
+  options:
+    -
+      __assoc__:
+        -
+          - label
+          - 'With the text'
+        -
+          - value
+          - body
+        -
+          - default
+          - true
+    -
+      __assoc__:
+        -
+          - label
+          - 'In the margin'
+        -
+          - value
+          - margin
+        -
+          - default
+          - false
+    -
+      __assoc__:
+        -
+          - label
+          - 'Wide (text and aside columns)'
+        -
+          - value
+          - wide
+        -
+          - default
+          - false
+    -
+      __assoc__:
+        -
+          - label
+          - 'Full bleed'
+        -
+          - value
+          - bleed
+        -
+          - default
+          - false
+tip: null
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\Dropdown
+warning: null

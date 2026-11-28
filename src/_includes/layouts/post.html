@@ -6,7 +6,7 @@
 
 {% block content %}
 
-<article>
+<article{% if feature %} class="feature" data-variant="{{ layoutVariant }}" style="--accent: var(--{{ accent }});"{% endif %}>
 
 <div class="layout" data-layout="notebook">
 <div class="margin-note post-margin">
@@ -14,6 +14,7 @@
 <p><time datetime="{{ postDate | isoDate }}">{{ postDate | dateFilter("d LLLL yyyy") }}</time></p>
 <p><span class="data">{{ content | readingTime }}</span> min read</p>
 {% if postTags %}<ul class="post-margin-tags" role="list">{% for tag in postTags %}<li><a href="/writing/tag/{{ tag | slug }}/">{{ tag }}</a></li>{% endfor %}</ul>{% endif %}
+{% if marginNote %}<p>{{ marginNote }}</p>{% endif %}
 {% if draft %}<p class="draft-mark">Draft · not published</p>{% endif %}
 </div>
 <header class="opener post-opener">
@@ -22,12 +23,19 @@
 </header>
 </div>
 
+{% if feature %}
+<div class="layout feature-body" data-layout="notebook">
+{{ content | safe }}
+<p class="post-end" aria-hidden="true"><span class="stamp">{% include "partials/logo.svg" %}</span></p>
+</div>
+{% else %}
 <div class="layout" data-layout="notebook">
 <div class="prose">
 {{ content | safe }}
 <p class="post-end" aria-hidden="true"><span class="stamp">{% include "partials/logo.svg" %}</span></p>
 </div>
 </div>
+{% endif %}
 
 </article>
 

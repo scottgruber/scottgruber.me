@@ -54,6 +54,8 @@ Personal site on Eleventy 3, built from Andy Clarke's "Eleventy in a Box" boiler
 
 - Posts are Markdown in `src/posts/`, named `YYYY-MM-DD-slug.md`, and published at `/writing/<slug>/`. Start from the draft `src/posts/2026-11-27-how-to-write-a-post.md`.
 - `draft: true` shows a post in dev builds only. Topics come from `src/_data/topics.json`, and each topic has a page at `/writing/tag/<topic>/`.
+- **Features** are art-directed posts written in Craft (Entries → Features) from blocks: text (Markdown), image, pull quote, numeral, spacer, gallery. `lib/craft-features.js` loads them when `.eleventy.js` starts (restart `npm start` to see Craft edits) and adds each as a virtual post at `src/posts/<date>-<slug>.njk`, so it shares `/writing/<slug>/`, topics, the feed and the pager with Markdown posts. Blocks render through `src/_includes/blocks/<type>.html` onto the notebook grid by placement: with the text, margin (`.margin-note`), wide (`.wide`) or full bleed (`.full-bleed`). Per-feature accent (seal, indigo, ink), layout variant and optional stylesheet come from Craft. The Draft switch works like `draft: true`. Snapshot: `snapshots/craft-features.json`.
+- Feature images live in `cms/web/uploads/features/` (gitignored) and go through the `featureImage` shortcode, which strips metadata.
 - `src/filters/date-filter.js` formats dates in UTC, because Eleventy reads front-matter dates as UTC midnight.
 
 ## Now

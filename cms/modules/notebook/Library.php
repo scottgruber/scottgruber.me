@@ -105,10 +105,11 @@ class Library
     }
 
     /**
-     * Copy a cover (a URL, or a file path) into the Covers volume, named after
-     * the book. Returns the asset ID, or null if it couldn't be fetched.
+     * Copy an image (a URL, or a file path) into a volume (Covers by default),
+     * named after its book or feature. Returns the asset ID, or null if it
+     * couldn't be fetched.
      */
-    public static function importCover(string $source, string $slug): ?int
+    public static function importCover(string $source, string $slug, string $volumeHandle = 'covers'): ?int
     {
         $ext = strtolower(pathinfo(parse_url($source, PHP_URL_PATH) ?: $source, PATHINFO_EXTENSION)) ?: 'jpg';
         $temp = Craft::$app->getPath()->getTempPath() . "/$slug.$ext";
@@ -126,7 +127,7 @@ class Library
             return null;
         }
 
-        $volume = Craft::$app->getVolumes()->getVolumeByHandle('covers');
+        $volume = Craft::$app->getVolumes()->getVolumeByHandle($volumeHandle);
         $folder = Craft::$app->getAssets()->getRootFolderByVolumeId($volume->id);
         $asset = new Asset();
         $asset->tempFilePath = $temp;

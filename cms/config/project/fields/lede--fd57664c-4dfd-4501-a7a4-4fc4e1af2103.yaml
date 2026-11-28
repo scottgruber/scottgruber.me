@@ -1,0 +1,18 @@
+columnSuffix: null
+handle: lede
+instructions: 'One or two sentences. Shows under the title, on /writing/ and in the feed.'
+name: Lede
+searchable: false
+settings:
+  byteLimit: null
+  charLimit: null
+  code: false
+  initialRows: 2
+  multiline: true
+  placeholder: null
+  uiMode: normal
+tip: null
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\PlainText
+warning: null

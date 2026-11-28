@@ -103,6 +103,102 @@ class ImportController extends Controller
     }
 
     /**
+     * Creates or replaces a feature from a JSON file in import/features/:
+     *
+     *   {"title": "…", "slug": "…", "date": "2026-03-22", "lede": "…",
+     *    "topics": ["Design"], "marginNote": "…", "draft": true,
+     *    "accent": "seal", "layout": "notebook",
+     *    "blocks": [{"type": "textBlock", "body": "…"},
+     *               {"type": "imageBlock", "image": "file.jpg", "alt": "…", "caption": "…", "alignment": "wide"}, …]}
+     *
+     * Image files are read from import/features/. Handy for porting a
+     * Markdown post into blocks; after that, edit the feature in Craft.
+     *
+     *   php craft notebook/import/feature building-drjenniferfan.json
+     */
+    public function actionFeature(string $file): int
+    {
+        $dir = Craft::getAlias('@root/import/features/');
+        $spec = json_decode(file_get_contents($dir . $file), true, 512, JSON_THROW_ON_ERROR);
+        $entries = Craft::$app->getEntries();
+
+        $feature = Entry::find()->section('features')->status(null)->slug($spec['slug'])->one();
+        if (!$feature) {
+            $feature = new Entry(['sectionId' => $entries->getSectionByHandle('features')->id, 'typeId' => $entries->getEntryTypeByHandle('feature')->id]);
+            $feature->slug = $spec['slug'];
+        }
+        $feature->title = $spec['title'];
+        $feature->postDate = new \DateTime($spec['date'] . ' 12:00:00', new \DateTimeZone('UTC'));
+        $feature->setFieldValues([
+            'lede' => $spec['lede'] ?? '',
+            'postTopics' => $spec['topics'] ?? [],
+            'marginNote' => $spec['marginNote'] ?? '',
+            'isDraft' => (bool)($spec['draft'] ?? true),
+            'accentColor' => $spec['accent'] ?? 'seal',
+            'layoutVariant' => $spec['layout'] ?? 'notebook',
+            'stylesheet' => $spec['stylesheet'] ?? '',
+        ]);
+
+        $blocks = ['sortOrder' => [], 'entries' => []];
+        foreach ($spec['blocks'] as $i => $block) {
+            $key = 'new' . ($i + 1);
+            $fields = array_diff_key($block, array_flip(['type', 'image', 'images', 'alt']));
+            foreach (['image' => 'image', 'images' => 'images'] as $from => $to) {
+                if (!empty($block[$from])) {
+                    $ids = [];
+                    foreach ((array)$block[$from] as $n => $name) {
+                        $id = Library::importCover($dir . $name, $spec['slug'] . '-' . ($i + 1) . '-' . ($n + 1), 'featureImages');
+                        if ($id && !empty($block['alt'])) {
+                            $asset = Craft::$app->getAssets()->getAssetById($id);
+                            $asset->alt = is_array($block['alt']) ? ($block['alt'][$n] ?? '') : $block['alt'];
+                            Craft::$app->getElements()->saveElement($asset);
+                        }
+                        $id && $ids[] = $id;
+                    }
+                    $fields[$to] = $ids;
+                }
+            }
+            $blocks['sortOrder'][] = $key;
+            $blocks['entries'][$key] = ['type' => $block['type'], 'fields' => $fields];
+        }
+        $feature->setFieldValue('layoutBlocks', $blocks);
+
+        if (!Craft::$app->getElements()->saveElement($feature)) {
+            $this->stderr('Not saved: ' . json_encode($feature->getErrors()) . "\n", Console::FG_RED);
+            return ExitCode::UNSPECIFIED_ERROR;
+        }
+        $this->stdout("Feature saved: {$feature->title} (" . count($spec['blocks']) . " blocks)\n", Console::FG_GREEN);
+        return ExitCode::OK;
+    }
+
+    /**
+     * Deletes a feature and the images in its blocks.
+     *
+     *   php craft notebook/import/delete-feature block-test
+     */
+    public function actionDeleteFeature(string $slug): int
+    {
+        $feature = Entry::find()->section('features')->status(null)->slug($slug)->one();
+        if (!$feature) {
+            $this->stderr("No feature with the slug $slug.\n", Console::FG_YELLOW);
+            return ExitCode::OK;
+        }
+        $elements = Craft::$app->getElements();
+        foreach ($feature->getFieldValue('layoutBlocks')->status(null)->all() as $block) {
+            foreach (['image', 'images'] as $handle) {
+                if ($block->getFieldLayout()->getFieldByHandle($handle)) {
+                    foreach ($block->getFieldValue($handle)->all() as $asset) {
+                        $elements->deleteElement($asset, true);
+                    }
+                }
+            }
+        }
+        $elements->deleteElement($feature, true);
+        $this->stdout("Deleted: {$feature->title}\n", Console::FG_GREEN);
+        return ExitCode::OK;
+    }
+
+    /**
      * Drops translators from books’ authors, then deletes authors that no
      * book links to any more.
      */

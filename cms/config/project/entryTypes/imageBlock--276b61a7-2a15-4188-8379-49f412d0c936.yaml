@@ -1,0 +1,77 @@
+allowLineBreaksInTitles: false
+color: null
+description: null
+fieldLayouts:
+  b175f25a-fb17-403e-86bc-f1c871ce59b9:
+    cardThumbAlignment: end
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 931062fd-da08-4aa1-9eb2-db5a5dba56fc # Image
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 632c6091-c036-4977-96e8-9ed422ccf05f
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 450704c8-0c4a-4407-9b8c-bdc766aab747 # Caption
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: dffcea10-9858-4bba-adc1-5d307b5918b2
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 6867cdfc-4a56-4a72-8f5f-cd05316ac7c0 # Placement
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 5c7f9f83-bdf8-40b4-90a6-0a92ef22ba0b
+            userCondition: null
+            warning: null
+            width: 100
+        name: Content
+        uid: 18c9062d-41e3-48c3-90fe-fba1d565c063
+        userCondition: null
+    thumbFieldKey: null
+handle: imageBlock
+hasTitleField: false
+icon: null
+name: Image
+showSlugField: true
+showStatusField: true
+slugTranslationKeyFormat: null
+slugTranslationMethod: site
+titleFormat: Image
+titleTranslationKeyFormat: null
+titleTranslationMethod: site
+uiLabelFormat: '{title}'

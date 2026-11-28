@@ -30,6 +30,7 @@ root.setAttribute("data-user-color-scheme", stored);
 <link rel="stylesheet" href="{{ site.assetPath }}/css/critical.css">
 <link rel="stylesheet" href="{{ site.assetPath }}/css/notebook.css">
 {% if pageStylesheet %}<link rel="stylesheet" href="{{ site.assetPath }}/css/{{ pageStylesheet }}.css">{% endif %}
+{% if featureStylesheet %}<link rel="stylesheet" href="{{ site.assetPath }}/css/{{ featureStylesheet }}.css">{% endif %}
 {% if site.fonts.mode == "google" and site.fonts.googleFontsUrl %}
 {% if site.fonts.preconnectGoogleFonts %}
 <link rel="preconnect" href="https://fonts.googleapis.com">

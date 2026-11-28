@@ -93,29 +93,48 @@ async function coverImage(src, sizes = "7rem", className = "", name = "") {
   }
 }
 
-// Ride photos from Craft. Re-encoding to WebP drops all metadata, so no
-// location or camera data reaches the site.
-async function ridePhoto(src, alt = "", sizes = "(min-width: 48em) 20rem, 100vw", name = "") {
-  if (!src) return "";
-  const Image = require("@11ty/eleventy-img");
-  try {
-    const metadata = await Image(imageInput(src), {
-      widths: [320, 640, 1280],
-      formats: ["webp"],
-      outputDir: "./dist/img/rides/",
-      urlPath: "/img/rides/",
-      filenameFormat: (id, source, width, format) => `${name || id}-${width}.${format}`
-    });
-    return Image.generateHTML(metadata, { alt, decoding: "async", loading: "lazy", sizes });
-  } catch (error) {
-    console.warn(`[photo] Skipped ${src}: ${error.message}`);
-    return "";
-  }
+// Photos from Craft (rides and features). Re-encoding to WebP drops all
+// metadata, so no location or camera data reaches the site.
+function photoShortcode(folder, widths) {
+  return async function (src, alt = "", sizes = "100vw", name = "") {
+    if (!src) return "";
+    const Image = require("@11ty/eleventy-img");
+    try {
+      const metadata = await Image(imageInput(src), {
+        widths,
+        formats: ["webp"],
+        outputDir: `./dist/img/${folder}/`,
+        urlPath: `/img/${folder}/`,
+        filenameFormat: (id, source, width, format) => `${name || id}-${width}.${format}`
+      });
+      return Image.generateHTML(metadata, { alt, decoding: "async", loading: "lazy", sizes });
+    } catch (error) {
+      console.warn(`[photo] Skipped ${src}: ${error.message}`);
+      return "";
+    }
+  };
 }
 
-module.exports = function(eleventyConfig) {
+module.exports = async function(eleventyConfig) {
+  try { process.loadEnvFile(".env"); } catch (error) { /* no .env */ }
+
   eleventyConfig.addAsyncShortcode("cover", coverImage);
-  eleventyConfig.addAsyncShortcode("ridePhoto", ridePhoto);
+  eleventyConfig.addAsyncShortcode("ridePhoto", photoShortcode("rides", [320, 640, 1280]));
+  eleventyConfig.addAsyncShortcode("featureImage", photoShortcode("writing", [480, 960, 1600, 2400]));
+
+  // Art-directed features from Craft become virtual posts in src/posts/, so
+  // they share /writing/, topics, the feed and the pager with Markdown posts
+  const loadFeatures = require("./lib/craft-features.js");
+  for (const feature of await loadFeatures()) {
+    const hidden = feature.data.draft && isProduction;
+    eleventyConfig.addTemplate(`posts/${feature.date}-${feature.slug}.njk`, `{% include "partials/feature-blocks.html" %}`, {
+      ...feature.data,
+      layout: "layouts/post.html",
+      pageStylesheet: "writing",
+      permalink: hidden ? false : `/writing/${feature.slug}/`,
+      eleventyExcludeFromCollections: hidden,
+    });
+  }
 
   // Filters
   eleventyConfig.addFilter("dateFilter", dateFilter);

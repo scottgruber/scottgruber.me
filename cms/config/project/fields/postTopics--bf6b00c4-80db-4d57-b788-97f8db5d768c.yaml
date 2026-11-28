@@ -1,0 +1,68 @@
+columnSuffix: null
+handle: postTopics
+instructions: 'Keep in step with src/_data/topics.json.'
+name: Topics
+searchable: false
+settings:
+  customOptions: false
+  options:
+    -
+      __assoc__:
+        -
+          - label
+          - Accessibility
+        -
+          - value
+          - Accessibility
+        -
+          - default
+          - false
+    -
+      __assoc__:
+        -
+          - label
+          - 'AI and design'
+        -
+          - value
+          - 'AI and design'
+        -
+          - default
+          - false
+    -
+      __assoc__:
+        -
+          - label
+          - 'Web craft'
+        -
+          - value
+          - 'Web craft'
+        -
+          - default
+          - false
+    -
+      __assoc__:
+        -
+          - label
+          - Design
+        -
+          - value
+          - Design
+        -
+          - default
+          - false
+    -
+      __assoc__:
+        -
+          - label
+          - 'Field notes'
+        -
+          - value
+          - 'Field notes'
+        -
+          - default
+          - false
+tip: null
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\Checkboxes
+warning: null

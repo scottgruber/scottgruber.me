@@ -1,0 +1,10 @@
+{#- A feature's blocks, each one a child of the notebook grid. Placement:
+    body → a2/a4 (with the text), margin → .margin-note, wide → .wide,
+    bleed → .full-bleed. -#}
+{% set places = { "margin": "margin-note", "body": "", "wide": "wide", "bleed": "full-bleed" } %}
+{% set sizes = { "margin": "12rem", "body": "(min-width: 48em) 40rem, 100vw", "wide": "(min-width: 48em) 62rem, 100vw", "bleed": "100vw" } %}
+{% asyncEach block in blocks %}
+{% set place = places[block.alignment] %}
+{% set imageName = page.fileSlug ~ "-" ~ loop.index %}
+{% include "blocks/" + block.type + ".html" %}
+{% endeach %}

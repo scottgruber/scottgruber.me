@@ -18,6 +18,16 @@ Sign in at https://sg-notebook-cms.ddev.site/admin (start Craft first with `ddev
 - **Feature a ride:** open it under Entries → Rides, switch on *Featured*, and add a *Title on the site*, a *Caption* and up to three photos. Its sketch is trimmed at both ends like the loops.
 - **Photos:** only public places, nothing near home. Fill in each photo’s alt text in the asset editor. Location data is stripped when the site is built.
 
+## Features
+
+Art-directed writing, built from blocks. Plain posts stay Markdown files in `src/posts/`.
+
+- **New feature:** Entries → Features → New entry. Write a title and lede, then add blocks: Text (Markdown, headings start at `##`), Image, Pull quote, Numeral, Spacer, Gallery.
+- **Placement** (images, pull quotes, galleries): with the text, in the margin, wide, or full bleed.
+- **Settings tab:** topics (the same five as posts), a margin note, and *Draft* (on: shows in dev builds only).
+- **Art direction tab:** accent color, layout (Notebook or Big opener) and an optional stylesheet of its own.
+- Restart `npm start` to see feature edits in the dev server.
+
 ## Then
 
 From the repo root, `npm run build:fresh` builds the site with your changes. Check it, commit, and deploy as usual.

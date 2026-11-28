@@ -1,0 +1,35 @@
+columnSuffix: null
+handle: layoutVariant
+instructions: null
+name: Layout
+searchable: false
+settings:
+  customOptions: false
+  options:
+    -
+      __assoc__:
+        -
+          - label
+          - Notebook
+        -
+          - value
+          - notebook
+        -
+          - default
+          - true
+    -
+      __assoc__:
+        -
+          - label
+          - 'Big opener'
+        -
+          - value
+          - big-opener
+        -
+          - default
+          - false
+tip: null
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\Dropdown
+warning: null

@@ -9,3 +9,4 @@
 /config/license.key
 /.ddev/.env.web
 /web/uploads/rides
+/web/uploads/features

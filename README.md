@@ -22,7 +22,7 @@ Everything you edit is under `src/`. The page each file makes is on the right.
 
 ```text
 src/
-├── posts/                          Writing
+├── posts/                          Writing (Markdown); art-directed features come from Craft
 │   ├── 2026-11-27-how-to-write-a-post.md   → /writing/how-to-write-a-post/ (draft: copy it to start a post)
 │   └── posts.11tydata.js           settings shared by every post (layout, URL, drafts)
 ├── case-studies/                   Work: one .md per project, listed on /work/ (no page of their own)
@@ -58,6 +58,7 @@ src/
 ├── notes/                          sample Readwise exports, used only when there's no Craft data
 ├── images/                         images
 ├── _includes/                      layouts and partials (templates, not content)
+│   └── blocks/                     one partial per Craft feature block
 └── css/, js/, fonts/               styles, scripts and type
 ```
 
@@ -69,7 +70,8 @@ cms/                                Craft CMS, headless, run with DDEV on this M
 ├── config/project/                 the content model (sections, fields), tracked in git
 ├── web/uploads/covers/             book covers uploaded in Craft, tracked in git
 └── docs/                           developers_guide.md and editors-guide.md
-snapshots/                          last good data from Craft and Strava, committed
+lib/craft-features.js               loads Craft features as virtual posts in src/posts/
+snapshots/                          last good data from Craft, committed
 bike-tours/                         standalone tour microsites, copied to the site unchanged
 docs/post-ideas.md                  write-ups waiting to be written
 ```
