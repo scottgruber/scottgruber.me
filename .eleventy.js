@@ -59,7 +59,8 @@ function minifyHtmlOutput(content, outputPath) {
 // never load images from a third party. Downloads are cached in .cache/ for
 // 30 days. Local covers (library-books.csv) are paths under src/, such as
 // /images/covers/book.jpg. If a cover can't be fetched, nothing is shown.
-async function coverImage(src, sizes = "7rem", className = "") {
+// Files are named after the book, e.g. /img/covers/bloodlands-240.webp.
+async function coverImage(src, sizes = "7rem", className = "", name = "") {
   if (!src) return "";
   const Image = require("@11ty/eleventy-img");
   const input = /^https?:\/\//.test(src) ? src : `./src${src.startsWith("/") ? "" : "/"}${src}`;
@@ -69,6 +70,7 @@ async function coverImage(src, sizes = "7rem", className = "") {
       formats: ["webp"],
       outputDir: "./dist/img/covers/",
       urlPath: "/img/covers/",
+      filenameFormat: (id, source, width, format) => `${name || id}-${width}.${format}`,
       cacheOptions: { duration: "30d", directory: ".cache" }
     });
     return Image.generateHTML(metadata, {
