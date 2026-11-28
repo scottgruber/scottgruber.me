@@ -33,6 +33,8 @@
     "library:refresh": "READWISE_REFRESH=1 npx @11ty/eleventy",
     "routes": "node scripts/route-shapes.js",
     "rides:refresh": "STRAVA_REFRESH=1 npx @11ty/eleventy",
+    "cms:sync": "cd cms && ddev craft notebook/sync",
+    "build:fresh": "npm run cms:sync && npm run build",
     "deploy:build": "bash scripts/build-deploy.sh"
   },
   "keywords": [

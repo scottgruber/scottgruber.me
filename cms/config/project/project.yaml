@@ -1,0 +1,22 @@
+dateModified: 1795899969
+email:
+  fromEmail: scott@sg-notebook-cms.ddev.site
+  fromName: 'Scott Gruber notebook'
+  transportType: craft\mail\transportadapters\Sendmail
+meta:
+  __names__:
+    9d008f78-90ee-41b0-85bb-f1e37bfb5bbb: 'Scott Gruber notebook' # Scott Gruber notebook
+    140eed2d-edff-435a-8ab3-a4b34d4936f1: 'Scott Gruber notebook' # Scott Gruber notebook
+system:
+  edition: solo
+  live: true
+  name: 'Scott Gruber notebook'
+  schemaVersion: 5.12.0.2
+  timeZone: America/Los_Angeles
+users:
+  allowPublicRegistration: false
+  defaultGroup: null
+  photoSubpath: null
+  photoVolumeUid: null
+  require2fa: false
+  requireEmailVerification: true

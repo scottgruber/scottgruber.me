@@ -1,0 +1,8 @@
+baseUrl: $PRIMARY_SITE_URL
+handle: default
+hasUrls: true
+language: en-US
+name: 'Scott Gruber notebook'
+primary: true
+siteGroup: 140eed2d-edff-435a-8ab3-a4b34d4936f1 # Scott Gruber notebook
+sortOrder: 1

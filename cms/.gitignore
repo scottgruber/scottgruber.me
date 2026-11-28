@@ -1,0 +1,11 @@
+/.env
+/.idea
+/vendor
+/storage/*
+!/storage/.gitkeep
+/web/cpresources
+/web/uploads
+/config/license.key.1
+.DS_Store
+/config/license.key
+/.ddev/.env.web
