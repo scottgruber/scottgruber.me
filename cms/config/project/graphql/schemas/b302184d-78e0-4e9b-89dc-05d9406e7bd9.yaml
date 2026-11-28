@@ -1,0 +1,8 @@
+isPublic: true
+name: 'Public Schema'
+scope:
+  - 'sites.9d008f78-90ee-41b0-85bb-f1e37bfb5bbb:read' # Scott Gruber notebook
+  - 'volumes.2b36bfb7-49ef-467b-b894-0e727f8e2dd1:read' # Covers
+  - 'sections.6780bcad-7975-42df-9204-5987939b84fa:read' # Shelves
+  - 'sections.dd97603d-3f25-4a70-a837-84f6170846a4:read' # Authors
+  - 'sections.1ce2fef6-ea1f-4c31-aef0-748e3c66fc42:read' # Books

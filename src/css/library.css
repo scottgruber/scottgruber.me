@@ -5,6 +5,28 @@ Shelves of spines, and books as pages of marked passages.
 
 .library-opener .opener-title { font-stretch: 85%; }
 
+/* By topic, author or year read */
+
+.library-views {
+display: flex;
+flex-wrap: wrap;
+font-family: var(--font-family-alt);
+font-size: var(--font-size-s);
+font-stretch: var(--font-stretch-condensed);
+gap: var(--spacing-xs) var(--spacing-r);
+letter-spacing: .03em;
+margin-block: var(--spacing-r) 0; }
+
+.library-views a {
+text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+text-underline-offset: .2em; }
+
+.library-views [aria-current="page"] {
+color: var(--color-text-default);
+font-weight: 700;
+text-decoration-color: var(--seal);
+text-decoration-thickness: 2px; }
+
 .library-sample {
 background-color: color-mix(in srgb, var(--ochre) 22%, transparent);
 border-inline-start: 3px solid var(--ochre);

@@ -57,13 +57,17 @@ function minifyHtmlOutput(content, outputPath) {
 // Book covers: Readwise links to covers on Amazon and other CDNs. Download
 // each one at build time, resize it and serve it from this site, so visitors
 // never load images from a third party. Downloads are cached in .cache/ for
-// 30 days. Local covers (library-books.csv) are paths under src/, such as
-// /images/covers/book.jpg. If a cover can't be fetched, nothing is shown.
+// 30 days. Covers uploaded in Craft come as file:cms/web/uploads/covers/…,
+// and paths such as /images/book.jpg are under src/. If a cover can't be
+// fetched, nothing is shown.
 // Files are named after the book, e.g. /img/covers/bloodlands-240.webp.
 async function coverImage(src, sizes = "7rem", className = "", name = "") {
   if (!src) return "";
   const Image = require("@11ty/eleventy-img");
-  const input = /^https?:\/\//.test(src) ? src : `./src${src.startsWith("/") ? "" : "/"}${src}`;
+  // file:cms/… is a path from the repo root (covers uploaded in Craft)
+  const input = /^https?:\/\//.test(src) ? src
+    : src.startsWith("file:") ? `./${src.slice(5)}`
+    : `./src${src.startsWith("/") ? "" : "/"}${src}`;
   try {
     const metadata = await Image(input, {
       widths: [120, 240, 480],

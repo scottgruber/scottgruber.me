@@ -24,4 +24,9 @@ use craft\helpers\App;
 
 return [
     'id' => App::env('CRAFT_APP_ID') ?: 'CraftCMS',
+    // Notebook: the sync commands (php craft notebook/sync)
+    'modules' => [
+        'notebook' => \modules\notebook\Module::class,
+    ],
+    'bootstrap' => ['notebook'],
 ];

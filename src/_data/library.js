@@ -1,151 +1,107 @@
-// The library: books and highlights from Readwise.
+// The library: books, shelves and authors from the local Craft CMS (cms/).
 //
-// With READWISE_TOKEN set (in a gitignored .env file), this fetches the
-// Readwise export API and caches it for a day in .cache/. Only books tagged
-// `publish` in Readwise appear on the site. Other Readwise tags shape the page:
+// Craft holds every book. Readwise books tagged `publish` are copied in by
+// `npm run cms:sync` (php craft notebook/sync), highlights and all; paper
+// books are added in Craft by hand. Shelf, status, order, note, cover and
+// year are edited in Craft. See cms/docs/developers_guide.md.
 //
-//   reading            → "Reading now" at the top of /library/
-//   finished           → stamped with the seal
-//   shelf-<name>       → which shelf it sits on, e.g. shelf-prehistory
+// With CRAFT_GRAPHQL_URL set (in .env) and DDEV running, this reads Craft's
+// GraphQL API and saves the result to snapshots/craft-library.json. With
+// Craft stopped or unset, the build uses that committed snapshot, so it never
+// needs Craft or Readwise to run.
 //
-// Books from the physical shelf, with no Readwise highlights, come from
-// src/_data/library-books.csv (columns: title, author, shelf, status, note,
-// cover, url, order). They're always published, alongside the Readwise books.
-//
-// Without a token, dev builds fall back to the sample exports in src/notes/
-// so the pages can be designed; production builds show an empty library.
+// With neither, dev builds fall back to the sample exports in src/notes/ so
+// the pages can be designed; production builds show an empty library.
 
 const fs = require("fs");
 const path = require("path");
-const Fetch = require("@11ty/eleventy-fetch");
-const { parseCsv } = require("../../lib/csv.js");
 
 try { process.loadEnvFile(path.join(__dirname, "..", "..", ".env")); } catch (error) { /* no .env */ }
 
-const TOKEN = process.env.READWISE_TOKEN;
 const IS_PRODUCTION = process.env.ELEVENTY_ENV === "production";
-const PUBLISH_TAG = "publish";
-// READWISE_REFRESH=1 skips the one-day cache, e.g. right after tagging books
-const CACHE_DURATION = process.env.READWISE_REFRESH ? "0s" : "1d";
 const NOTES_DIR = path.join(__dirname, "..", "notes");
-
-// Shelf order on /library/. Books with no shelf go on "Other reading".
-const SHELVES = [
-  { key: "history", label: "History", zh: "歷史" },
-  { key: "china", label: "China and Taiwan", zh: "中國與台灣" },
-  { key: "ideas", label: "Ideas and politics", zh: "思想" },
-  { key: "nature", label: "Nature and climate", zh: "自然" },
-  { key: "design", label: "Design and the web", zh: "設計" },
-  { key: "music", label: "Music and guitar", zh: "音樂" },
-  { key: "cycling", label: "Cycling and sport", zh: "單車" },
-  { key: "fiction", label: "Fiction and thrillers", zh: "小說" },
-];
-
-// Other names that land on the same shelf, e.g. a Readwise tag shelf-thrillers
-const SHELF_ALIASES = {
-  prehistory: "history",
-  "world-history": "history",
-  taiwan: "china",
-  chinese: "china",
-  politics: "ideas",
-  climate: "nature",
-  fire: "nature",
-  web: "design",
-  guitar: "music",
-  sport: "cycling",
-  sports: "cycling",
-  thrillers: "fiction",
-  mystery: "fiction",
-};
-
-function shelfKey(value) {
-  const key = String(value || "").trim().toLowerCase();
-  return SHELF_ALIASES[key] || key;
-}
-
-// Shelf, status and cover per book, edited by hand in src/_data/library-shelves.csv
-// (columns: slug, title, shelf, status, author). A value there beats a Readwise tag.
-const SHELF_CSV = path.join(__dirname, "library-shelves.csv");
-
-const SHELF_BOOKS_CSV = path.join(__dirname, "library-books.csv");
-
-// Trial (headless Craft): with CRAFT_GRAPHQL_URL set, your own books come from
-// the Books structure in the local Craft install (cms/, run with DDEV), in
-// structure order, instead of library-books.csv. Each fetch is saved to
-// snapshots/craft-books.json, which is used if Craft isn't running.
 const CRAFT_URL = process.env.CRAFT_GRAPHQL_URL;
-const CRAFT_SNAPSHOT = path.join(__dirname, "..", "..", "snapshots", "craft-books.json");
-const CRAFT_QUERY = `{
-  entries(section: "books") {
-    title
-    ... on book_Entry { bookAuthor shelf readingStatus note bookUrl { url } cover { url } }
+const SNAPSHOT = path.join(__dirname, "..", "..", "snapshots", "craft-library.json");
+// Covers uploaded in Craft live in its Covers volume, tracked in git
+const COVERS_DIR = "cms/web/uploads/covers";
+
+const QUERY = `{
+  shelves: entries(section: "shelves", orderBy: "lft") {
+    slug title
+    ... on shelf_Entry { zh intro }
+  }
+  books: entries(section: "books", orderBy: "title") {
+    slug title
+    ... on book_Entry {
+      readwiseId isbn shelfOrder readingStatus finishedYear readwiseCover note publish
+      bookAuthors { slug title ... on author_Entry { sortName } }
+      shelf { slug }
+      cover { path }
+      bookUrl { url }
+      highlights { text note location locationNumber url }
+    }
   }
 }`;
 
-async function fetchCraftRows() {
-  try {
-    const response = await fetch(CRAFT_URL, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ query: CRAFT_QUERY }),
-    });
-    const json = await response.json();
-    if (!response.ok || json.errors) throw new Error(json.message || JSON.stringify(json.errors));
-    // Structure order is the shelf order
-    const rows = json.data.entries.map((entry, i) => ({
-      title: entry.title,
-      author: entry.bookAuthor || "",
-      shelf: entry.shelf || "",
-      status: entry.readingStatus || "",
-      note: entry.note || "",
-      url: entry.bookUrl?.url || "",
-      cover: entry.cover?.[0]?.url || "",
-      order: i + 1,
-    }));
-    const text = `${JSON.stringify(rows, null, 2)}\n`;
-    let current = "";
-    try { current = fs.readFileSync(CRAFT_SNAPSHOT, "utf8"); } catch (error) { /* none yet */ }
-    if (text !== current) {
-      fs.mkdirSync(path.dirname(CRAFT_SNAPSHOT), { recursive: true });
-      fs.writeFileSync(CRAFT_SNAPSHOT, text);
-    }
-    console.log(`[library] ${rows.length} book(s) from Craft.`);
-    return rows;
-  } catch (error) {
-    console.warn(`[library] Craft unavailable (${error.message}). Using snapshots/craft-books.json.`);
-    try { return JSON.parse(fs.readFileSync(CRAFT_SNAPSHOT, "utf8")); } catch { return []; }
+// Books with no shelf, and the label for them
+const OTHER_SHELF = { key: "other", label: "Other reading", zh: "雜" };
+
+async function fetchCraft() {
+  const response = await fetch(CRAFT_URL, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ query: QUERY }),
+  });
+  const json = await response.json();
+  if (!response.ok || json.errors) throw new Error(json.message || JSON.stringify(json.errors));
+  // Only what the site shows goes into the committed snapshot
+  json.data.books = json.data.books.filter((book) => book.publish);
+  const text = `${JSON.stringify(json.data, null, 2)}\n`;
+  let current = "";
+  try { current = fs.readFileSync(SNAPSHOT, "utf8"); } catch (error) { /* none yet */ }
+  if (text !== current) {
+    fs.mkdirSync(path.dirname(SNAPSHOT), { recursive: true });
+    fs.writeFileSync(SNAPSHOT, text);
   }
+  return json.data;
 }
 
-async function readShelfRows() {
-  if (CRAFT_URL) return fetchCraftRows();
-  if (!fs.existsSync(SHELF_BOOKS_CSV)) return [];
-  return parseCsv(fs.readFileSync(SHELF_BOOKS_CSV, "utf8"));
+function readSnapshot() {
+  try { return JSON.parse(fs.readFileSync(SNAPSHOT, "utf8")); } catch (error) { return null; }
 }
 
-async function readShelfBooks() {
-  return (await readShelfRows())
-    .filter((row) => row.title)
-    .map((row) => {
-      const book = shapeBook({
-        title: row.title,
-        author: row.author,
-        category: "books",
-        cover: row.cover,
-        sourceUrl: row.url || "",
-        tags: [row.shelf ? `shelf-${row.shelf}` : "", (row.status || "").toLowerCase()].filter(Boolean),
-        highlights: [],
-      });
-      book.note = row.note || "";
-      if (row.order) book.order = Number(row.order);
-      book.fromShelf = true;
-      return book;
-    });
+function joinNames(names) {
+  if (names.length < 3) return names.join(" and ");
+  return `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`;
 }
 
-function readShelfOverrides() {
-  if (!fs.existsSync(SHELF_CSV)) return new Map();
-  return new Map(parseCsv(fs.readFileSync(SHELF_CSV, "utf8")).map((row) => [row.slug, row]));
+function fromCraft(entry) {
+  const authors = (entry.bookAuthors || []).map((a) => ({ slug: a.slug, name: a.title, sortName: a.sortName || a.title }));
+  const highlights = (entry.highlights || [])
+    .filter((h) => h.text)
+    .map((h) => ({ text: h.text, note: h.note || "", location: h.location || "", locationNumber: Number(h.locationNumber) || 0, url: h.url || "" }))
+    .sort((a, b) => a.locationNumber - b.locationNumber);
+  const cover = entry.cover?.[0]?.path ? `file:${COVERS_DIR}/${entry.cover[0].path}` : (entry.readwiseCover || "");
+  const book = {
+    slug: entry.slug,
+    title: entry.title,
+    author: joinNames(authors.map((a) => a.name)),
+    authors,
+    category: entry.shelf?.[0]?.slug === "articles" ? "articles" : "books",
+    cover,
+    sourceUrl: entry.bookUrl?.url || "",
+    shelf: entry.shelf?.[0]?.slug || OTHER_SHELF.key,
+    reading: entry.readingStatus === "reading",
+    finished: entry.readingStatus === "finished",
+    finishedYear: Number(entry.finishedYear) || null,
+    note: entry.note || "",
+    highlights,
+    // Not linked to Readwise: a book from the shelf at home
+    fromShelf: !entry.readwiseId,
+    sample: false,
+  };
+  if (Number.isFinite(Number(entry.shelfOrder)) && entry.shelfOrder !== null) book.order = Number(entry.shelfOrder);
+  return book;
 }
 
 // Readwise sometimes fills author with junk, e.g. "Last accessed on"
@@ -157,33 +113,32 @@ function cleanAuthor(value) {
 function slugify(value) {
   return String(value || "")
     .normalize("NFKD")
-    .replace(/[̀-ͯ]/g, "")
+    .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-+|-+$/g, "")
     .slice(0, 80);
 }
 
-function tagNames(tags) {
-  return (tags || []).map((tag) => String(tag.name || tag).toLowerCase().replace(/^#/, ""));
-}
-
-function shapeBook({ title, author, category, cover, sourceUrl, tags, highlights, sample = false }) {
-  const shelfTag = tags.find((tag) => tag.startsWith("shelf-"));
-  const shelf = shelfTag ? shelfKey(shelfTag.replace("shelf-", "")) : (category === "articles" ? "articles" : "other");
-  const sorted = highlights.slice().sort((a, b) => (a.locationNumber ?? 0) - (b.locationNumber ?? 0));
+// Sample exports only
+function shapeSample({ title, author, category, cover, sourceUrl, highlights }) {
+  const name = cleanAuthor(author);
   return {
     slug: slugify(title),
     title: String(title || "").replace(/\s+/g, " ").trim(),
-    author: cleanAuthor(author),
+    author: name,
+    authors: name ? [{ slug: slugify(name), name, sortName: name }] : [],
     category,
     cover,
     sourceUrl,
-    shelf,
-    reading: tags.includes("reading"),
-    finished: tags.includes("finished"),
-    highlights: sorted,
-    sample,
+    shelf: category === "articles" ? "articles" : "nature",
+    reading: false,
+    finished: false,
+    finishedYear: null,
+    note: "",
+    highlights: highlights.slice().sort((a, b) => (a.locationNumber ?? 0) - (b.locationNumber ?? 0)),
+    fromShelf: false,
+    sample: true,
   };
 }
 
@@ -200,48 +155,6 @@ function spineFor(book) {
   const height = Math.max(title.length * 0.52 + author.length * 0.3 + 2.25, 10 + (book.title.length % 5) * 0.6);
   const width = 2.75 + Math.min(book.highlights.length, 60) * 0.03;
   return { title, author, height: height.toFixed(2), width: width.toFixed(2) };
-}
-
-// ——— Readwise API ———
-
-async function fetchReadwise() {
-  const results = [];
-  let cursor = null;
-
-  do {
-    const url = new URL("https://readwise.io/api/v2/export/");
-    if (cursor) url.searchParams.set("pageCursor", cursor);
-
-    const page = await Fetch(url.toString(), {
-      duration: CACHE_DURATION,
-      type: "json",
-      fetchOptions: { headers: { Authorization: `Token ${TOKEN}` } },
-    });
-
-    results.push(...(page.results || []));
-    cursor = page.nextPageCursor;
-  } while (cursor);
-
-  return results
-    .filter((item) => tagNames(item.book_tags).includes(PUBLISH_TAG))
-    .map((item) => shapeBook({
-      title: item.readable_title || item.title,
-      author: item.author,
-      category: item.category,
-      // Readwise fills missing covers with its own placeholder icon
-      cover: /default-book-icon/.test(item.cover_image_url || "") ? "" : item.cover_image_url,
-      sourceUrl: item.source_url,
-      tags: tagNames(item.book_tags),
-      highlights: (item.highlights || [])
-        .filter((h) => !h.is_deleted && !h.is_discard && h.text && !tagNames(h.tags).includes("discard"))
-        .map((h) => ({
-          text: h.text,
-          note: h.note || "",
-          location: h.location ? `${h.location_type === "page" ? "Page" : "Location"} ${h.location}` : "",
-          locationNumber: Number(h.location) || 0,
-          url: h.readwise_url || h.url || "",
-        })),
-    }));
 }
 
 // ——— Sample exports in src/notes (dev only) ———
@@ -279,15 +192,13 @@ function parseExport(file) {
   }
 
   const category = (meta("Category").replace("#", "") || "books").trim();
-  return shapeBook({
+  return shapeSample({
     title: meta("Full Title") || path.basename(file, ".md"),
     author: meta("Author"),
     category,
     cover: (raw.match(/^!\[\]\(([^)]+)\)/m) || [])[1] || "",
     sourceUrl: meta("URL"),
-    tags: category === "books" ? ["shelf-nature"] : [],
     highlights,
-    sample: true,
   });
 }
 
@@ -306,79 +217,79 @@ function readSamples() {
 // ——— Assemble ———
 
 module.exports = async function () {
-  let books = [];
+  let data = null;
   let source = "none";
 
-  if (TOKEN) {
+  if (CRAFT_URL) {
     try {
-      books = await fetchReadwise();
-      source = "readwise";
+      data = await fetchCraft();
+      source = "craft";
     } catch (error) {
-      console.warn(`[library] Readwise fetch failed (${error.message}). Building without it.`);
+      console.warn(`[library] Craft unavailable (${error.message}). Using snapshots/craft-library.json.`);
     }
-  } else {
-    console.warn("[library] READWISE_TOKEN is not set.");
   }
+  if (!data && (data = readSnapshot())) source = "snapshot";
 
-  if (source !== "readwise" && !IS_PRODUCTION) {
+  let books = [];
+  let shelfList = [];
+  if (data) {
+    books = data.books.filter((book) => book.publish !== false).map(fromCraft);
+    shelfList = data.shelves.map((shelf) => ({ key: shelf.slug, label: shelf.title, zh: shelf.zh || "", intro: shelf.intro || "" }));
+  } else if (!IS_PRODUCTION) {
     books = readSamples();
     source = "sample";
+    shelfList = [{ key: "nature", label: "Nature and climate", zh: "自然" }, { key: "articles", label: "Articles", zh: "文章" }];
     // Exercise the "Reading now" and stamp layouts with sample data
     const pyrocene = books.find((book) => book.slug === "the-pyrocene");
     if (pyrocene) pyrocene.reading = true;
     const fire = books.find((book) => book.slug === "fire");
-    if (fire) fire.finished = true;
+    if (fire) { fire.finished = true; fire.finishedYear = 2025; }
     console.warn(`[library] Using ${books.length} sample exports from src/notes (dev only).`);
-  }
-
-  // Paper books from the shelf, skipping any already in Readwise
-  const known = new Set(books.map((book) => book.slug));
-  for (const book of await readShelfBooks()) {
-    if (!known.has(book.slug)) books.push(book);
-  }
-
-  // Unique slugs
-  const seen = new Map();
-  for (const book of books) {
-    const n = (seen.get(book.slug) || 0) + 1;
-    seen.set(book.slug, n);
-    if (n > 1) book.slug = `${book.slug}-${n}`;
-  }
-
-  // Apply hand-edited shelves and status from the CSV
-  const overrides = readShelfOverrides();
-  const unshelved = [];
-  for (const book of books) {
-    const row = overrides.get(book.slug);
-    if (!row) { if (!book.sample && !book.fromShelf) unshelved.push(book.slug); continue; }
-    if (row.shelf) book.shelf = shelfKey(row.shelf);
-    if (row.author) book.author = row.author;
-    if (row.cover) book.cover = row.cover;
-    if (row.order) book.order = Number(row.order);
-    const status = (row.status || "").toLowerCase();
-    if (status === "reading") book.reading = true;
-    if (status === "finished") book.finished = true;
-  }
-  if (unshelved.length) {
-    console.warn(`[library] ${unshelved.length} published book(s) not in library-shelves.csv: ${unshelved.join(", ")}`);
+  } else {
+    console.warn("[library] No Craft and no snapshot: the library is empty.");
   }
 
   for (const book of books) book.spine = spineFor(book);
 
-  // Books with an `order` (either CSV) come first on their shelf, lowest
-  // number first; the rest follow alphabetically
+  // Books with a shelf order come first on their shelf, lowest number first;
+  // the rest follow alphabetically
   const rank = (book) => (Number.isFinite(book.order) ? book.order : Infinity);
-  books.sort((a, b) => rank(a) - rank(b) || a.title.localeCompare(b.title));
+  const byTitle = (a, b) => a.title.localeCompare(b.title);
+  books.sort((a, b) => rank(a) - rank(b) || byTitle(a, b));
 
-  const shelves = [...SHELVES, { key: "articles", label: "Articles", zh: "文章" }, { key: "other", label: "Other reading", zh: "雜" }]
+  // By topic (the default view)
+  const shelves = [...shelfList, OTHER_SHELF]
     .map((shelf) => ({ ...shelf, books: books.filter((book) => book.shelf === shelf.key) }))
     .filter((shelf) => shelf.books.length);
+
+  // By author, A–Z by sort name; a book with two authors is under both
+  const authorMap = new Map();
+  for (const book of books) {
+    for (const author of book.authors) {
+      if (!authorMap.has(author.slug)) authorMap.set(author.slug, { ...author, books: [] });
+      authorMap.get(author.slug).books.push(book);
+    }
+  }
+  const authors = [...authorMap.values()]
+    .map((author) => ({ ...author, books: author.books.slice().sort(byTitle) }))
+    .sort((a, b) => a.sortName.localeCompare(b.sortName));
+
+  // By year read, newest first; finished books with no year go last
+  const finished = books.filter((book) => book.finished);
+  const yearList = [...new Set(finished.map((book) => book.finishedYear).filter(Boolean))].sort((a, b) => b - a);
+  const years = yearList.map((year) => ({ key: String(year), label: String(year), books: finished.filter((book) => book.finishedYear === year).sort(byTitle) }));
+  const undated = finished.filter((book) => !book.finishedYear).sort(byTitle);
+  if (undated.length) years.push({ key: "undated", label: "Undated", books: undated });
+
+  if (source !== "craft") console.log(`[library] ${books.length} book(s) from ${source}.`);
 
   return {
     source,
     books,
     reading: books.filter((book) => book.reading),
     shelves,
+    authors,
+    years,
     highlightCount: books.reduce((sum, book) => sum + book.highlights.length, 0),
   };
 };

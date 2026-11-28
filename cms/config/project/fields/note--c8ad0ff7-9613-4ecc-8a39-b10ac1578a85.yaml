@@ -1,0 +1,18 @@
+columnSuffix: null
+handle: note
+instructions: 'Why it’s here. Never touched by the sync.'
+name: Note
+searchable: false
+settings:
+  byteLimit: null
+  charLimit: null
+  code: false
+  initialRows: 4
+  multiline: true
+  placeholder: null
+  uiMode: normal
+tip: null
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\PlainText
+warning: null

@@ -2,6 +2,12 @@
 
 {% block content %}
 
+{# Three views of the same books: by topic (shelves), author or year read #}
+{% set view = view or "topic" %}
+{% if view == "authors" %}{% set groups = library.authors %}{% set groupLabel = "Author" %}{% set idPrefix = "author" %}
+{% elif view == "years" %}{% set groups = library.years %}{% set groupLabel = "Year" %}{% set idPrefix = "year" %}
+{% else %}{% set groups = library.shelves %}{% set groupLabel = "Shelf" %}{% set idPrefix = "shelf" %}{% endif %}
+
 <div class="layout" data-layout="notebook">
 <div class="margin-note">
 <p class="margin-zh" lang="zh-Hant">書房</p>
@@ -12,6 +18,11 @@
 <header class="opener library-opener">
 <h1 class="opener-title">Library</h1>
 <p class="opener-lede">What I’m reading and what I’ve read, with the passages I marked. Mostly history, from prehistory and ancient Rome to modern Europe, and every era of China and Taiwan, with music, sports, design and thrillers mixed in.</p>
+<nav class="library-views" aria-label="Browse the library">
+<a href="/library/"{% if view == "topic" %} aria-current="page"{% endif %}>By topic</a>
+<a href="/library/authors/"{% if view == "authors" %} aria-current="page"{% endif %}>By author</a>
+<a href="/library/years/"{% if view == "years" %} aria-current="page"{% endif %}>By year read</a>
+</nav>
 {% include "partials/library-sample-note.html" %}
 </header>
 </div>
@@ -23,7 +34,7 @@
 </div>
 {% endif %}
 
-{% if library.reading.length %}
+{% if library.reading.length and view != "authors" %}
 <section class="layout" data-layout="notebook" aria-labelledby="library-reading">
 <div class="margin-note"><p>On the nightstand</p></div>
 <div class="wide">
@@ -48,11 +59,12 @@
 </section>
 {% endif %}
 
-{% for shelf in library.shelves %}
-<section class="layout" data-layout="notebook" aria-labelledby="shelf-{{ shelf.key }}">
-<div class="margin-note"><p>Shelf <span class="data">{{ loop.index | pad(2) }}</span></p></div>
+{% for shelf in groups %}
+{% set shelfKey = shelf.key or shelf.slug %}
+<section class="layout" data-layout="notebook" aria-labelledby="{{ idPrefix }}-{{ shelfKey }}">
+<div class="margin-note"><p>{{ groupLabel }} <span class="data">{{ loop.index | pad(2) }}</span></p>{% if shelf.intro %}<p>{{ shelf.intro }}</p>{% endif %}</div>
 <div class="wide">
-<h2 class="running-head" id="shelf-{{ shelf.key }}"><span>{{ shelf.label }}</span><span class="data">{{ shelf.books.length }}</span></h2>
+<h2 class="running-head" id="{{ idPrefix }}-{{ shelfKey }}"><span>{{ shelf.label or shelf.name }}</span><span class="data">{{ shelf.books.length }}</span></h2>
 <ul class="items-spines" role="list">
 {% for book in shelf.books %}
 {% set n = book.highlights.length %}

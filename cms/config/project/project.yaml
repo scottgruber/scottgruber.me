@@ -1,12 +1,45 @@
-dateModified: 1795899969
+dateModified: 1795900186
 email:
   fromEmail: scott@sg-notebook-cms.ddev.site
   fromName: 'Scott Gruber notebook'
   transportType: craft\mail\transportadapters\Sendmail
+fs:
+  covers:
+    hasUrls: true
+    name: Covers
+    settings:
+      path: '@webroot/uploads/covers'
+    type: craft\fs\Local
+    url: '@web/uploads/covers'
 meta:
   __names__:
+    1bbdb93b-3014-4770-94b5-094df5b85aaa: Book # Book
+    1ce2fef6-ea1f-4c31-aef0-748e3c66fc42: Books # Books
+    2b36bfb7-49ef-467b-b894-0e727f8e2dd1: Covers # Covers
+    2bd9a06a-7196-4f09-bad7-b58682d3ef3b: Cover # Cover
+    4dbf7be4-e449-4690-834a-cd7c35fd72d9: 'Shelf order' # Shelf order
+    6cccc9b3-d02d-4296-a455-3bf37134eb8a: 'Sort name' # Sort name
     9d008f78-90ee-41b0-85bb-f1e37bfb5bbb: 'Scott Gruber notebook' # Scott Gruber notebook
+    19e3d775-8fac-4aee-8300-3dc200798387: 'Year finished' # Year finished
+    40c02064-9ee1-4880-808f-0d287132e81d: Shelf # Shelf
+    40e2240e-c943-4a9a-8557-c0bc0dfab992: ISBN # ISBN
+    78e1d827-2212-4a13-957c-9dc64a17abec: Publish # Publish
+    90ee564e-8247-4ea3-a293-0f8c7bd5dff2: 'Reading status' # Reading status
+    110afe68-a647-4ed8-8b63-6e1a597301ef: 'Readwise cover URL' # Readwise cover URL
     140eed2d-edff-435a-8ab3-a4b34d4936f1: 'Scott Gruber notebook' # Scott Gruber notebook
+    822a95c1-8ef0-4a27-9639-161fc43a82d9: Aliases # Aliases
+    967dd671-5a65-4e23-8278-b27d0825ccb1: Shelf # Shelf
+    6780bcad-7975-42df-9204-5987939b84fa: Shelves # Shelves
+    19108b11-a985-48c3-8a5c-8034996919a7: Link # Link
+    890793fb-9435-41c7-a463-8a111447ab24: 'Chinese label' # Chinese label
+    a1ee8ed3-e61c-4a2c-bd05-10893a81ceca: Intro # Intro
+    a8dfb2e2-d897-4fa5-b460-5d8bb89519df: 'Readwise ID' # Readwise ID
+    ac7fa403-7ce3-4239-9fd5-8abb16721155: Author # Author
+    b302184d-78e0-4e9b-89dc-05d9406e7bd9: 'Public Schema' # Public Schema
+    c8ad0ff7-9613-4ecc-8a39-b10ac1578a85: Note # Note
+    c493d132-d10a-4ed4-a06c-304b1f392112: Authors # Authors
+    dd97603d-3f25-4a70-a837-84f6170846a4: Authors # Authors
+    fd65379d-b2f3-44ee-a6f9-b7098d31af1d: Highlights # Highlights
 system:
   edition: solo
   live: true

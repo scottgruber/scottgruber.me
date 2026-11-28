@@ -27,12 +27,23 @@ Personal site on Eleventy 3, built from Andy Clarke's "Eleventy in a Box" boiler
 - Sentence-case headings. Curly quotes in copy.
 - Respect `prefers-reduced-motion`. Put `lang="zh-Hant"` on every Chinese run.
 
-## Library (Readwise)
+## Craft CMS (cms/)
 
-- `src/_data/library.js` reads the Readwise export API when `READWISE_TOKEN` is set in `.env` (see `.env.example`). Responses are cached for a day in `.cache/`.
-- Only books tagged `publish` in Readwise appear. `reading` puts a book under "Reading now", `finished` stamps it with the seal, and `shelf-<name>` picks its shelf: history, china, ideas, nature, design, music, cycling, fiction (aliases such as prehistory, thrillers and sport also work). The `shelf` column in `src/_data/library-shelves.csv` overrides tags, and its `cover` column replaces a missing or wrong Readwise cover. On each shelf, books with a number in the `order` column of either CSV come first, lowest first; the rest follow by title.
-- Paper books with no Readwise highlights go in `src/_data/library-books.csv` (title, author, shelf, status, note, cover, url, order). They're always published, with the note in place of highlights.
-- With no token, dev builds use the sample exports in `src/notes/` and show a "Sample data" notice; production builds show an empty library. Build production locally, where the token is, and deploy only `dist/`.
+- Craft 5 runs headless in DDEV (`cms/`, project `sg-notebook-cms`) on this Mac only, on Tahiti's stack: nginx (`cms/.ddev/nginx_full/nginx-site.conf`, modeled on Tahiti's Craft vhosts), PHP 8.5, MySQL 8.4. Tahiti never runs it.
+- Eleventy reads Craft's public, read-only GraphQL API at `CRAFT_GRAPHQL_URL` (`http://sg-notebook-cms.ddev.site/api`). Each fetch saves a committed snapshot in `snapshots/`, which builds use when Craft is stopped. A build never needs Craft, Readwise or Strava.
+- `cms/modules/notebook` holds the commands: `notebook/sync` (Readwise, and Strava later), `notebook/import/*` (the one-time CSV import), `notebook/import/tidy-authors`. `npm run cms:sync` runs the sync; `npm run build:fresh` syncs, then builds.
+- Schema changes are content migrations in `cms/migrations/`, and project config in `cms/config/project/` is tracked. The database holds the content and is the only copy: back it up with `ddev snapshot`.
+- The repo is public. Never commit `cms/.env`, `cms/config/license.key` or anything from `cms/storage/`.
+
+## Library (Craft + Readwise)
+
+- Sections: **Shelves** (Structure; drag order is shelf order on `/library/`; each has aliases), **Authors** (Channel, with a sort name), **Books** (Channel). A book links one shelf and its authors.
+- `notebook/sync/readwise` copies Readwise books tagged `publish` into Books, keyed by `readwiseId`. Highlights and the Readwise cover URL are refreshed every run; everything else (title, authors, shelf, status, order, note, year, publish) is filled once and is Scott's after that.
+- A book with no `readwiseId` isn't linked to Readwise (a paper book). If the same book later appears in Readwise, the sync links it (ASIN = ISBN, or the same title slug) instead of duplicating it.
+- Book slugs are title-based and must not change: they're the `/library/<slug>/` URLs. ISBN is an optional field, never a URL.
+- `src/_data/library.js` reads Craft (or `snapshots/craft-library.json`) and builds three views: by topic (`/library/`), by author (`/library/authors/`), by year read (`/library/years/`, from `finishedYear`). On a shelf, books with a shelf order come first, lowest first; the rest follow by title.
+- Covers uploaded in Craft live in `cms/web/uploads/covers/` (tracked) and reach the `cover` shortcode as `file:cms/web/uploads/covers/…`. Readwise covers are downloaded at build time. Either way they're served from this site.
+- With no Craft and no snapshot, dev builds use the sample exports in `src/notes/` and show a "Sample data" notice.
 
 ## Practice
 

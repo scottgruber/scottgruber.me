@@ -34,7 +34,9 @@ src/
 ├── case-studies.md                 → /work/
 ├── 404.md                          → /404.html
 │
-├── library.njk                     → /library/                 built from _data (below)
+├── library.njk                     → /library/                 by topic; books come from Craft (below)
+├── library-authors.njk             → /library/authors/         by author
+├── library-years.njk               → /library/years/           by year read
 ├── library-book.njk                → /library/<book>/          one page per book
 ├── writing-topics.njk              → /writing/tag/<topic>/
 ├── bike-tours.njk                  → /bike-tours/
@@ -45,8 +47,6 @@ src/
 ├── accessibility.njk, brand.njk, colophon.njk   → /accessibility/, /brand/, /colophon/
 │
 ├── _data/                          content kept as data, not pages
-│   ├── library-books.csv           paper books with no Readwise highlights
-│   ├── library-shelves.csv         shelf, status, cover and order for Readwise books
 │   ├── practice-resources.csv      resources on /practice/chinese/ and /practice/guitar/
 │   ├── now.json                    the short "Currently" list on the home page
 │   ├── topics.json                 the topics a post can use
@@ -55,24 +55,37 @@ src/
 │   ├── zodiacAnimals.json          zodiac text; zodiac.js has the years
 │   └── navigation.json, footer_navigation.json   site menus
 │
-├── notes/                          sample Readwise exports, used only when there's no token
-├── images/                         images, including images/covers/ for book covers
+├── notes/                          sample Readwise exports, used only when there's no Craft data
+├── images/                         images
 ├── _includes/                      layouts and partials (templates, not content)
 └── css/, js/, fonts/               styles, scripts and type
 ```
 
-Outside `src/`, `bike-tours/` at the repo root holds the standalone tour microsites, copied to the site unchanged.
+Outside `src/`:
 
-Books mostly come from Readwise, not files: tag a book `publish` there and it appears. See CLAUDE.md, Library.
+```text
+cms/                                Craft CMS, headless, run with DDEV on this Mac only
+├── modules/notebook/               the sync and import commands (php craft notebook/…)
+├── config/project/                 the content model (sections, fields), tracked in git
+├── web/uploads/covers/             book covers uploaded in Craft, tracked in git
+└── docs/                           developers_guide.md and editors-guide.md
+snapshots/                          last good data from Craft and Strava, committed
+bike-tours/                         standalone tour microsites, copied to the site unchanged
+docs/post-ideas.md                  write-ups waiting to be written
+```
+
+The library is edited in Craft. Readwise books tagged `publish` are copied in by `npm run cms:sync`, highlights and all; paper books are added in Craft by hand. See `cms/docs/editors-guide.md`.
 
 ## Secrets
 
 Copy `.env.example` to `.env` (gitignored) and fill in:
 
-- `READWISE_TOKEN`: the Library, from https://readwise.io/access_token
+- `CRAFT_GRAPHQL_URL`: the local Craft API, `http://sg-notebook-cms.ddev.site/api`
 - `STRAVA_CLIENT_ID`, `STRAVA_CLIENT_SECRET`, `STRAVA_REFRESH_TOKEN`: Around Los Angeles on the Rides page. The refresh token needs the `activity:read` scope; see CLAUDE.md, Rides (Strava).
 
-Without them the build still works: Rides falls back to `snapshots/local-rides.json`, and the Library is empty in production.
+`READWISE_TOKEN` lives in `cms/.env` now: only Craft's sync talks to Readwise.
+
+Without them the build still works: the Library uses `snapshots/craft-library.json` and Rides uses `snapshots/local-rides.json`.
 
 ## Build
 
@@ -116,8 +129,14 @@ Notes:
 
 ## Refreshing data
 
+Start Craft, pull in Readwise (and later Strava), then build:
+
 ```bash
-npm run library:refresh
+cd cms && ddev start
+```
+
+```bash
+npm run build:fresh
 ```
 
 ```bash
@@ -128,22 +147,20 @@ npm run rides:refresh
 npm run routes
 ```
 
-The first two skip the one-day API cache. `routes` redraws the tour maps from their GPX files.
+`build:fresh` runs `npm run cms:sync` and then `npm run build`. `rides:refresh` skips the one-day Strava cache. `routes` redraws the tour maps from their GPX files.
 
-## Trial: headless Craft CMS (branch `trial-craft`)
+## Craft CMS (cms/)
 
-Your own books live in a local Craft 5 install in `cms/` (gitignored, run with DDEV), in a Books structure you can drag into order. Eleventy reads them through Craft’s GraphQL API.
+Craft is the editing desk; Eleventy still builds every page. Craft runs only on this Mac, in DDEV, on the same stack as Tahiti (nginx, PHP 8.5, MySQL 8.4). Tahiti stays static.
 
 ```bash
 cd cms && ddev start
 ```
 
-Set a password for the `scott` user, then sign in at http://sg-notebook-cms.ddev.site:30000/admin:
+Sign in at https://sg-notebook-cms.ddev.site/admin. The first time, set a password for the `scott` user:
 
 ```bash
 cd cms && ddev craft users/set-password scott
 ```
 
-Build from Craft by adding `CRAFT_GRAPHQL_URL=http://sg-notebook-cms.ddev.site:30000/api` to `.env`. Each fetch saves `snapshots/craft-books.json`, which the build uses if DDEV is stopped. Without `CRAFT_GRAPHQL_URL`, the build uses `library-books.csv` as on `main`.
-
-The setup and import are content migrations in `cms/migrations/`.
+The database is the only copy of what you edit in Craft, so back it up now and then (`ddev snapshot` inside `cms/`). More in `cms/docs/developers_guide.md`.
