@@ -16,6 +16,55 @@ npm start
 
 The dev server runs at http://localhost:8080. Stop it before a production build: both write to `dist/`.
 
+## Where content lives
+
+Everything you edit is under `src/`. The page each file makes is on the right.
+
+```text
+src/
+├── posts/                          Writing
+│   ├── 2026-11-27-how-to-write-a-post.md   → /writing/how-to-write-a-post/ (draft: copy it to start a post)
+│   └── posts.11tydata.js           settings shared by every post (layout, URL, drafts)
+├── case-studies/                   Work: one .md per project, listed on /work/ (no page of their own)
+│
+├── index.md                        → /           home page
+├── about.md                        → /about/
+├── now.md                          → /now/       update `updated:` when you edit it
+├── blog.md                         → /writing/   the list of posts
+├── case-studies.md                 → /work/
+├── 404.md                          → /404.html
+│
+├── library.njk                     → /library/                 built from _data (below)
+├── library-book.njk                → /library/<book>/          one page per book
+├── writing-topics.njk              → /writing/tag/<topic>/
+├── bike-tours.njk                  → /bike-tours/
+├── practice.njk                    → /practice/
+├── practice/chinese.njk            → /practice/chinese/
+├── practice/guitar.njk             → /practice/guitar/
+├── shengxiao/                      → /shengxiao/ and /shengxiao/<animal>/
+├── accessibility.njk, brand.njk, colophon.njk   → /accessibility/, /brand/, /colophon/
+│
+├── _data/                          content kept as data, not pages
+│   ├── library-books.csv           paper books with no Readwise highlights
+│   ├── library-shelves.csv         shelf, status, cover and order for Readwise books
+│   ├── practice-resources.csv      resources on /practice/chinese/ and /practice/guitar/
+│   ├── now.json                    the short "Currently" list on the home page
+│   ├── topics.json                 the topics a post can use
+│   ├── tours.json                  bike tours on /bike-tours/
+│   ├── ride-loops.json             loops and landmarks for "Around Los Angeles"
+│   ├── zodiacAnimals.json          zodiac text; zodiac.js has the years
+│   └── navigation.json, footer_navigation.json   site menus
+│
+├── notes/                          sample Readwise exports, used only when there's no token
+├── images/                         images, including images/covers/ for book covers
+├── _includes/                      layouts and partials (templates, not content)
+└── css/, js/, fonts/               styles, scripts and type
+```
+
+Outside `src/`, `bike-tours/` at the repo root holds the standalone tour microsites, copied to the site unchanged.
+
+Books mostly come from Readwise, not files: tag a book `publish` there and it appears. See CLAUDE.md, Library.
+
 ## Secrets
 
 Copy `.env.example` to `.env` (gitignored) and fill in:
