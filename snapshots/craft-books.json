@@ -1,0 +1,32 @@
+[
+  {
+    "title": "Hardboiled Web Design",
+    "author": "Andy Clarke",
+    "shelf": "design",
+    "status": "finished",
+    "note": "The book that made me want to push CSS past the safe defaults. Andy’s case for progressive enhancement over pixel-perfect sameness still shapes how I build.",
+    "url": "",
+    "cover": "http://sg-notebook-cms.ddev.site:30000/covers/hardboiled-web-design.avif",
+    "order": 1
+  },
+  {
+    "title": "Standout Designs for the Web",
+    "author": "Andy Clarke",
+    "shelf": "design",
+    "status": "finished",
+    "note": "Andy’s newest, on finding a client’s story and creating a unique visual identity. A companion to Art Direction for the Web.",
+    "url": "",
+    "cover": "http://sg-notebook-cms.ddev.site:30000/covers/standout-designs-for-the-web.avif",
+    "order": 2
+  },
+  {
+    "title": "Web Typography",
+    "author": "Richard Rutter",
+    "shelf": "design",
+    "status": "finished",
+    "note": "Richard Rutter’s handbook for responsive type on the web, free to read online. Close to hand whenever I set type for a site, this one included.",
+    "url": "https://book.webtypography.net/",
+    "cover": "http://sg-notebook-cms.ddev.site:30000/covers/web-typography.png",
+    "order": 3
+  }
+]
