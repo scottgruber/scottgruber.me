@@ -80,3 +80,21 @@ npm run routes
 ```
 
 The first two skip the one-day API cache. `routes` redraws the tour maps from their GPX files.
+
+## Trial: headless Craft CMS (branch `trial-craft`)
+
+Your own books live in a local Craft 5 install in `cms/` (gitignored, run with DDEV), in a Books structure you can drag into order. Eleventy reads them through Craft’s GraphQL API.
+
+```bash
+cd cms && ddev start
+```
+
+Set a password for the `scott` user, then sign in at http://sg-notebook-cms.ddev.site:30000/admin:
+
+```bash
+cd cms && ddev craft users/set-password scott
+```
+
+Build from Craft by adding `CRAFT_GRAPHQL_URL=http://sg-notebook-cms.ddev.site:30000/api` to `.env`. Each fetch saves `snapshots/craft-books.json`, which the build uses if DDEV is stopped. Without `CRAFT_GRAPHQL_URL`, the build uses `library-books.csv` as on `main`.
+
+The setup and import are content migrations in `cms/migrations/`.

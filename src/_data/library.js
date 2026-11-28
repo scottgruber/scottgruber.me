@@ -69,9 +69,62 @@ const SHELF_CSV = path.join(__dirname, "library-shelves.csv");
 
 const SHELF_BOOKS_CSV = path.join(__dirname, "library-books.csv");
 
-function readShelfBooks() {
+// Trial (headless Craft): with CRAFT_GRAPHQL_URL set, your own books come from
+// the Books structure in the local Craft install (cms/, run with DDEV), in
+// structure order, instead of library-books.csv. Each fetch is saved to
+// snapshots/craft-books.json, which is used if Craft isn't running.
+const CRAFT_URL = process.env.CRAFT_GRAPHQL_URL;
+const CRAFT_SNAPSHOT = path.join(__dirname, "..", "..", "snapshots", "craft-books.json");
+const CRAFT_QUERY = `{
+  entries(section: "books") {
+    title
+    ... on book_Entry { bookAuthor shelf readingStatus note bookUrl { url } cover { url } }
+  }
+}`;
+
+async function fetchCraftRows() {
+  try {
+    const response = await fetch(CRAFT_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ query: CRAFT_QUERY }),
+    });
+    const json = await response.json();
+    if (!response.ok || json.errors) throw new Error(json.message || JSON.stringify(json.errors));
+    // Structure order is the shelf order
+    const rows = json.data.entries.map((entry, i) => ({
+      title: entry.title,
+      author: entry.bookAuthor || "",
+      shelf: entry.shelf || "",
+      status: entry.readingStatus || "",
+      note: entry.note || "",
+      url: entry.bookUrl?.url || "",
+      cover: entry.cover?.[0]?.url || "",
+      order: i + 1,
+    }));
+    const text = `${JSON.stringify(rows, null, 2)}\n`;
+    let current = "";
+    try { current = fs.readFileSync(CRAFT_SNAPSHOT, "utf8"); } catch (error) { /* none yet */ }
+    if (text !== current) {
+      fs.mkdirSync(path.dirname(CRAFT_SNAPSHOT), { recursive: true });
+      fs.writeFileSync(CRAFT_SNAPSHOT, text);
+    }
+    console.log(`[library] ${rows.length} book(s) from Craft.`);
+    return rows;
+  } catch (error) {
+    console.warn(`[library] Craft unavailable (${error.message}). Using snapshots/craft-books.json.`);
+    try { return JSON.parse(fs.readFileSync(CRAFT_SNAPSHOT, "utf8")); } catch { return []; }
+  }
+}
+
+async function readShelfRows() {
+  if (CRAFT_URL) return fetchCraftRows();
   if (!fs.existsSync(SHELF_BOOKS_CSV)) return [];
-  return parseCsv(fs.readFileSync(SHELF_BOOKS_CSV, "utf8"))
+  return parseCsv(fs.readFileSync(SHELF_BOOKS_CSV, "utf8"));
+}
+
+async function readShelfBooks() {
+  return (await readShelfRows())
     .filter((row) => row.title)
     .map((row) => {
       const book = shapeBook({
@@ -280,7 +333,7 @@ module.exports = async function () {
 
   // Paper books from the shelf, skipping any already in Readwise
   const known = new Set(books.map((book) => book.slug));
-  for (const book of readShelfBooks()) {
+  for (const book of await readShelfBooks()) {
     if (!known.has(book.slug)) books.push(book);
   }
 
