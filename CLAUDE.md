@@ -61,15 +61,16 @@ Personal site on Eleventy 3, built from Andy Clarke's "Eleventy in a Box" boiler
 - `/now/` is `src/now.md`: a Markdown narrative. Update `updated:` in its front matter when you edit it.
 - The short "Currently" list on the home page comes from `src/_data/now.json` and links to `/now/`.
 
-## Rides (Strava)
+## Rides (Craft + Strava)
 
-- "Around Los Angeles" on `/bike-tours/` comes from `src/_data/localRides.js`, which reads the Strava API at build time. It needs `STRAVA_CLIENT_ID`, `STRAVA_CLIENT_SECRET` and `STRAVA_REFRESH_TOKEN` in `.env`.
-- The refresh token must have the `activity:read` scope; the one on Strava's API settings page only has `read`. Get one by authorizing at `https://www.strava.com/oauth/authorize?client_id=ID&response_type=code&redirect_uri=http://localhost&approval_prompt=force&scope=activity:read`, then exchanging the `code` at `https://www.strava.com/oauth/token` with `grant_type=authorization_code`.
-- Strava rotates refresh tokens. The newest is kept in `.cache/strava-token.json`, tied to the `.env` token it came from, so a new `.env` token always takes over.
-- Loops and landmarks live in `src/_data/ride-loops.json`. Landmarks must be public places, never near home. Each drawn route drops its first and last `trimMiles`. No dates, times or start points are published; "big days" show only the month.
-- Responses are cached for a day; `npm run rides:refresh` skips the cache.
-- Each successful fetch saves `snapshots/local-rides.json` (committed; page data only, no coordinates or dates). Without credentials, or if Strava fails, the build uses that snapshot.
-- `STRAVA_FIXTURE=/path/to/activities.json` builds from a saved activity list instead of the API, for testing.
+- "Around Los Angeles" on `/bike-tours/` comes from `src/_data/localRides.js`, which reads Craft's Rides section through GraphQL. It shows the regular loops, totals by year, featured rides and big days.
+- `notebook/sync/strava` (in `npm run cms:sync`) copies outdoor rides since `--since` (default 2025-01-01, keep it in step with `since` in `ride-loops.json`) into Rides, keyed by `stravaId`. It keeps only the year, distance, climb, sport and summary polyline; never a date or time. In Craft, Scott sets `featured`, `rideTitle`, `caption` and `photos`.
+- Strava keys live in `cms/.env`: `STRAVA_CLIENT_ID`, `STRAVA_CLIENT_SECRET`, `STRAVA_REFRESH_TOKEN`. The refresh token must have the `activity:read` scope; the one on Strava's API settings page only has `read`. Get one by authorizing at `https://www.strava.com/oauth/authorize?client_id=ID&response_type=code&redirect_uri=http://localhost&approval_prompt=force&scope=activity:read`, then exchanging the `code` at `https://www.strava.com/oauth/token` with `grant_type=authorization_code`.
+- Strava rotates refresh tokens. The newest is kept in `cms/storage/strava-token.json`, tied to the `.env` token it came from, so a new `.env` token always takes over.
+- `ddev craft notebook/sync/strava --fixture=storage/<file>.json` syncs from a saved activity list instead of the API, for testing.
+- Loops and landmarks live in `src/_data/ride-loops.json`. Landmarks must be public places, never near home. Each drawn route, loops and featured rides alike, drops its first and last `trimMiles`. Featured rides are keyed by a hash, never the Strava ID. "Big days" show only the month.
+- Ride photos live in `cms/web/uploads/rides/`, which is gitignored (the repo is public and originals can carry GPS data). The `ridePhoto` shortcode re-encodes them to WebP, which drops all metadata.
+- Each build that reaches Craft saves `snapshots/local-rides.json` (committed; page data only, no routes or dates). Without Craft, the build uses that snapshot. A Craft copy with fewer rides than the snapshot is ignored until a full sync; `RIDES_FROM_CRAFT=1` forces it for testing without saving.
 
 ## Deploy (Tahiti, git pull)
 

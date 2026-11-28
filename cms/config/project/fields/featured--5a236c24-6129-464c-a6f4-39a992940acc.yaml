@@ -1,0 +1,15 @@
+columnSuffix: null
+handle: featured
+instructions: 'Show this ride under “Featured rides”, with its shape trimmed at both ends.'
+name: Featured
+searchable: false
+settings:
+  default: false
+  offLabel: null
+  onLabel: null
+  showLabelsInCards: false
+tip: null
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\Lightswitch
+warning: null

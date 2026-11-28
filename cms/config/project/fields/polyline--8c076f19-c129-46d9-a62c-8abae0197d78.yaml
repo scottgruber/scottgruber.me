@@ -1,0 +1,18 @@
+columnSuffix: null
+handle: polyline
+instructions: 'Never published as is: the site trims both ends and draws a sketch.'
+name: 'Route (summary polyline)'
+searchable: false
+settings:
+  byteLimit: null
+  charLimit: null
+  code: false
+  initialRows: 2
+  multiline: true
+  placeholder: null
+  uiMode: normal
+tip: null
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\PlainText
+warning: null

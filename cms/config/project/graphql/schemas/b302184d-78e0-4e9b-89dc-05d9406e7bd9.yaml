@@ -6,3 +6,5 @@ scope:
   - 'sections.6780bcad-7975-42df-9204-5987939b84fa:read' # Shelves
   - 'sections.dd97603d-3f25-4a70-a837-84f6170846a4:read' # Authors
   - 'sections.1ce2fef6-ea1f-4c31-aef0-748e3c66fc42:read' # Books
+  - 'sections.35514c89-546f-4998-b9bf-1aa9fa8b92e2:read' # Rides
+  - 'volumes.60638fa5-6ac6-4a30-97b0-5b4697b1a502:read' # Ride photos

@@ -29,7 +29,7 @@ From the repo root:
 npm run build:fresh
 ```
 
-That runs `php craft notebook/sync` (Readwise now; Strava when rides move in) and then the production build. Each build that reaches Craft rewrites `snapshots/craft-library.json` when the data changed; commit it with the rest. With DDEV stopped, builds use the snapshot.
+That runs `php craft notebook/sync` (Readwise and Strava) and then the production build. Each build that reaches Craft rewrites `snapshots/craft-library.json` and `snapshots/local-rides.json` when the data changed; commit them with the rest. With DDEV stopped, builds use the snapshot.
 
 ## Commands (`modules/notebook`)
 
@@ -37,6 +37,7 @@ That runs `php craft notebook/sync` (Readwise now; Strava when rides move in) an
 |---|---|
 | `notebook/sync` | Every sync |
 | `notebook/sync/readwise` | Books tagged `publish` in Readwise → Books; highlights and Readwise cover refreshed every run |
+| `notebook/sync/strava` | Outdoor rides since `--since` → Rides; year, distance, climb and route only. `--fixture=storage/<file>.json` uses a saved activity list |
 | `notebook/import/shelves` | One time: the original shelves |
 | `notebook/import/books` | One time: `import/library-books.csv` (paper books) |
 | `notebook/import/overrides` | One time: `import/library-shelves.csv` onto synced books |
@@ -51,7 +52,9 @@ Created by `migrations/m261128_120000_library_model.php`; the result is in `conf
 - **Shelves** (Structure): title, slug, `zh`, `aliases`, `intro`. Drag order = shelf order.
 - **Authors** (Channel): title, `sortName`.
 - **Books** (Channel): `bookAuthors`, `shelf`, `shelfOrder`, `readingStatus`, `finishedYear`, `cover`, `note`, `bookUrl`, `publish`; on the Readwise tab, `readwiseId`, `isbn`, `readwiseCover`, `highlights`.
+- **Rides** (Channel): `featured`, `rideTitle`, `caption`, `photos`; on the Strava tab, `stravaId`, `sportType`, `rideYear`, `distanceMeters`, `climbMeters`, `polyline`. Created by `migrations/m261128_130000_rides_model.php`.
 - **Covers** volume: `web/uploads/covers/`, tracked in git so builds work anywhere.
+- **Ride photos** volume: `web/uploads/rides/`, gitignored (originals can carry GPS data; the site re-encodes them without metadata). Time Machine is their backup.
 
 `authors` is a reserved handle on entries, hence `bookAuthors`.
 

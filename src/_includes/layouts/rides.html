@@ -32,6 +32,23 @@
 <div class="wide">
 <h2 class="running-head" id="rides-local"><span>Around Los Angeles</span><span class="data">{{ localRides.loops.length }} regular loops</span></h2>
 <p class="rides-local-lede">Road and gravel, solo and with friends: the loops I ride most, drawn from my rides. Each sketch leaves off the first and last couple of miles.</p>
+{% if localRides.featured and localRides.featured.length %}
+<h3 class="running-head"><span>Featured rides</span><span class="data">{{ localRides.featured.length }}</span></h3>
+<ol class="items-loops items-featured-rides" role="list">
+{% for ride in localRides.featured %}
+<li class="item-loop item-featured-ride">
+{% if ride.shape %}<svg class="item-loop-route" viewBox="-8 -8 {{ ride.shape.width + 16 }} {{ ride.shape.height + 16 }}" aria-hidden="true" focusable="false"><path d="{{ ride.shape.d }}"/></svg>{% endif %}
+<div>
+<h4>{{ ride.title }}</h4>
+{% if ride.caption %}<p>{{ ride.caption }}</p>{% endif %}
+<p class="item-loop-stats">{% if ride.year %}<span class="data">{{ ride.year }}</span> · {% endif %}<span class="data">{{ ride.miles }} mi</span>, <span class="data">{{ ride.feet | num }} ft</span></p>
+{% if ride.photos.length %}<div class="item-featured-ride-photos">{% for photo in ride.photos %}{% ridePhoto photo.src, photo.alt, "(min-width: 48em) 12rem, 45vw", "ride-" ~ ride.key ~ "-" ~ loop.index %}{% endfor %}</div>{% endif %}
+</div>
+</li>
+{% endfor %}
+</ol>
+{% endif %}
+
 <ol class="items-loops" role="list">
 {% for loop in localRides.loops %}
 <li class="item-loop">
@@ -44,6 +61,21 @@
 </li>
 {% endfor %}
 </ol>
+
+{% if localRides.years and localRides.years.length %}
+<h3 class="running-head"><span>By year</span></h3>
+<div class="rides-years-wrap">
+<table class="rides-years">
+<caption class="visually-hidden">Outdoor rides by year</caption>
+<thead><tr><th scope="col">Year</th><th scope="col">Rides</th><th scope="col">Miles</th><th scope="col">Feet climbed</th><th scope="col">Most ridden</th></tr></thead>
+<tbody>
+{% for year in localRides.years %}
+<tr><th scope="row" class="data">{{ year.year }}</th><td class="data">{{ year.rides | num }}</td><td class="data">{{ year.miles | num }}</td><td class="data">{{ year.feet | num }}</td><td>{% for loop in year.loops | head(2) %}{{ loop.name }} <span class="data">({{ loop.count }})</span>{% if not loop.last %}, {% endif %}{% endfor %}</td></tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+{% endif %}
 
 {% if localRides.highlights.length %}
 <h3 class="running-head"><span>Big days</span></h3>

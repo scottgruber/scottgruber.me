@@ -12,6 +12,12 @@ Sign in at https://sg-notebook-cms.ddev.site/admin (start Craft first with `ddev
 - **Hide a book:** turn *Publish* off.
 - **Authors:** Entries → Authors. The *Sort name* (“Clarke, Andy”) sets the order on /library/authors/. If the same person appears twice, move their books to one entry and delete the other.
 
+## Rides
+
+- Rides arrive from Strava with `npm run cms:sync`: outdoor rides only, with the year but never the date.
+- **Feature a ride:** open it under Entries → Rides, switch on *Featured*, and add a *Title on the site*, a *Caption* and up to three photos. Its sketch is trimmed at both ends like the loops.
+- **Photos:** only public places, nothing near home. Fill in each photo’s alt text in the asset editor. Location data is stripped when the site is built.
+
 ## Then
 
 From the repo root, `npm run build:fresh` builds the site with your changes. Check it, commit, and deploy as usual.

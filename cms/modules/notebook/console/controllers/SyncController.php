@@ -22,13 +22,30 @@ class SyncController extends Controller
     /** Readwise tag that brings a book into Craft. */
     private const PUBLISH_TAG = 'publish';
 
+    /** Strava sport types that count as rides outdoors. */
+    private const OUTDOOR = ['Ride', 'GravelRide', 'MountainBikeRide'];
+
+    /** @var string First day of rides to copy (YYYY-MM-DD), as `since` in src/_data/ride-loops.json */
+    public $since = '2025-01-01';
+
+    /** @var string|null A saved Strava activity list (JSON) to use instead of the API, for testing */
+    public $fixture;
+
+    public function options($actionID): array
+    {
+        $options = parent::options($actionID);
+        if (in_array($actionID, ['all', 'strava'], true)) {
+            $options[] = 'since';
+            $options[] = 'fixture';
+        }
+        return $options;
+    }
+
     public function actionAll(): int
     {
-        $code = $this->actionReadwise();
-        if (method_exists($this, 'actionStrava')) {
-            $code = max($code, $this->actionStrava());
-        }
-        return $code;
+        $readwise = $this->actionReadwise();
+        $strava = $this->actionStrava();
+        return $readwise !== ExitCode::OK ? $readwise : $strava;
     }
 
     /**
@@ -112,6 +129,121 @@ class SyncController extends Controller
             $this->stdout("  More than one unlinked book could be “{$title}”. Set its Readwise ID by hand.\n", Console::FG_YELLOW);
         }
         return ExitCode::OK;
+    }
+
+    /**
+     * Copies outdoor rides from Strava since --since into Rides, keyed by
+     * Strava ID. Strava owns name, sport, year, distance, climb and route,
+     * refreshed every run. Featured, title on the site, caption and photos
+     * are Scott’s and never touched. Only the year is kept, never a date.
+     *
+     * Needs STRAVA_CLIENT_ID, STRAVA_CLIENT_SECRET and STRAVA_REFRESH_TOKEN
+     * (scope activity:read) in cms/.env. Strava rotates refresh tokens; the
+     * newest is kept in storage/strava-token.json, tied to the .env token it
+     * came from, so pasting a new token into .env always takes over.
+     */
+    public function actionStrava(): int
+    {
+        try {
+            if ($this->fixture) {
+                $activities = json_decode(file_get_contents($this->fixture), true, 512, JSON_THROW_ON_ERROR);
+            } else {
+                if (!App::env('STRAVA_CLIENT_ID') || !App::env('STRAVA_CLIENT_SECRET') || !App::env('STRAVA_REFRESH_TOKEN')) {
+                    $this->stderr("Strava keys aren’t set in cms/.env. Skipping Strava.\n", Console::FG_YELLOW);
+                    return ExitCode::CONFIG;
+                }
+                $activities = $this->fetchActivities();
+            }
+        } catch (\Throwable $e) {
+            $this->stderr("Strava fetch failed: {$e->getMessage()}\n", Console::FG_RED);
+            return ExitCode::UNAVAILABLE;
+        }
+
+        $entries = Craft::$app->getEntries();
+        $sectionId = $entries->getSectionByHandle('rides')->id;
+        $typeId = $entries->getEntryTypeByHandle('ride')->id;
+        $created = $updated = 0;
+
+        foreach ($activities as $a) {
+            $sport = $a['sport_type'] ?? ($a['type'] ?? '');
+            $polyline = $a['map']['summary_polyline'] ?? '';
+            if (!in_array($sport, self::OUTDOOR, true) || !empty($a['trainer']) || $polyline === '') {
+                continue;
+            }
+            $id = (string)$a['id'];
+            $ride = Entry::find()->section('rides')->status(null)->stravaId($id)->one();
+            $isNew = !$ride;
+            if ($isNew) {
+                $ride = new Entry(['sectionId' => $sectionId, 'typeId' => $typeId]);
+                $ride->setFieldValue('stravaId', $id);
+            }
+            $ride->title = trim($a['name'] ?? '') ?: 'Ride';
+            $ride->setFieldValues([
+                'sportType' => $sport,
+                'rideYear' => (int)substr((string)($a['start_date_local'] ?? ''), 0, 4),
+                'distanceMeters' => round((float)($a['distance'] ?? 0), 1),
+                'climbMeters' => round((float)($a['total_elevation_gain'] ?? 0), 1),
+                'polyline' => $polyline,
+            ]);
+            if (!Craft::$app->getElements()->saveElement($ride)) {
+                $this->stderr("Not saved: {$ride->title} " . json_encode($ride->getErrors()) . "\n", Console::FG_RED);
+                continue;
+            }
+            $isNew ? $created++ : $updated++;
+        }
+
+        $this->stdout("Strava: $created new, $updated refreshed.\n", Console::FG_GREEN);
+        return ExitCode::OK;
+    }
+
+    private function fetchActivities(): array
+    {
+        $client = Craft::createGuzzleClient(['timeout' => 60]);
+        $tokenFile = Craft::getAlias('@storage/strava-token.json');
+        $envToken = App::env('STRAVA_REFRESH_TOKEN');
+        $from = hash('sha256', $envToken);
+        $refresh = $envToken;
+        if (is_file($tokenFile)) {
+            $cached = json_decode(file_get_contents($tokenFile), true);
+            if (($cached['from'] ?? '') === $from && !empty($cached['refresh_token'])) {
+                $refresh = $cached['refresh_token'];
+            }
+        }
+
+        $response = $client->post('https://www.strava.com/oauth/token', ['http_errors' => false, 'form_params' => [
+            'client_id' => App::env('STRAVA_CLIENT_ID'),
+            'client_secret' => App::env('STRAVA_CLIENT_SECRET'),
+            'grant_type' => 'refresh_token',
+            'refresh_token' => $refresh,
+        ]]);
+        $body = json_decode((string)$response->getBody(), true);
+        if ($response->getStatusCode() !== 200 || empty($body['access_token'])) {
+            throw new \RuntimeException('token refresh failed (' . $response->getStatusCode() . ')');
+        }
+        file_put_contents($tokenFile, json_encode(['from' => $from, 'refresh_token' => $body['refresh_token']]));
+        chmod($tokenFile, 0600);
+
+        $after = strtotime($this->since . 'T00:00:00Z');
+        $all = [];
+        for ($page = 1; $page <= 20; $page++) {
+            $response = $client->get('https://www.strava.com/api/v3/athlete/activities', [
+                'http_errors' => false,
+                'headers' => ['Authorization' => 'Bearer ' . $body['access_token']],
+                'query' => ['after' => $after, 'per_page' => 200, 'page' => $page],
+            ]);
+            if (in_array($response->getStatusCode(), [401, 403], true)) {
+                throw new \RuntimeException('Strava refused the activity list. The refresh token needs the activity:read scope (see CLAUDE.md, Rides)');
+            }
+            if ($response->getStatusCode() !== 200) {
+                throw new \RuntimeException('HTTP ' . $response->getStatusCode());
+            }
+            $batch = json_decode((string)$response->getBody(), true);
+            array_push($all, ...$batch);
+            if (count($batch) < 200) {
+                break;
+            }
+        }
+        return $all;
     }
 
     /** @return array[] every book in the export, with its highlights */

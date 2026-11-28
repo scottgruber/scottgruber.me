@@ -1,0 +1,51 @@
+altTranslationKeyFormat: null
+altTranslationMethod: none
+fieldLayouts:
+  12e2cf35-598d-432c-98da-b3ee2d7aabbb:
+    cardThumbAlignment: end
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            autocapitalize: true
+            autocomplete: false
+            autocorrect: true
+            class: null
+            dateAdded: null
+            disabled: false
+            elementCondition: null
+            id: null
+            inputType: null
+            instructions: null
+            label: null
+            max: null
+            min: null
+            name: null
+            orientation: null
+            placeholder: null
+            readonly: false
+            requirable: false
+            size: null
+            step: null
+            tip: null
+            title: null
+            type: craft\fieldlayoutelements\assets\AssetTitleField
+            uid: fd21a168-2e4f-4e19-aded-f9dcf0fc06db
+            userCondition: null
+            warning: null
+            width: 100
+        name: Content
+        uid: eb193ffe-5594-41bc-b758-8c33d997dfa5
+        userCondition: null
+    thumbFieldKey: null
+fs: ridePhotos
+handle: ridePhotos
+name: 'Ride photos'
+propagationMethod: custom
+sortOrder: 2
+subpath: ''
+titleTranslationKeyFormat: null
+titleTranslationMethod: site
+transformFs: null
+transformSubpath: ''

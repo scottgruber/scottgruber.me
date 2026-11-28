@@ -61,15 +61,18 @@ function minifyHtmlOutput(content, outputPath) {
 // and paths such as /images/book.jpg are under src/. If a cover can't be
 // fetched, nothing is shown.
 // Files are named after the book, e.g. /img/covers/bloodlands-240.webp.
+function imageInput(src) {
+  // file:cms/… is a path from the repo root (uploads in Craft)
+  return /^https?:\/\//.test(src) ? src
+    : src.startsWith("file:") ? `./${src.slice(5)}`
+    : `./src${src.startsWith("/") ? "" : "/"}${src}`;
+}
+
 async function coverImage(src, sizes = "7rem", className = "", name = "") {
   if (!src) return "";
   const Image = require("@11ty/eleventy-img");
-  // file:cms/… is a path from the repo root (covers uploaded in Craft)
-  const input = /^https?:\/\//.test(src) ? src
-    : src.startsWith("file:") ? `./${src.slice(5)}`
-    : `./src${src.startsWith("/") ? "" : "/"}${src}`;
   try {
-    const metadata = await Image(input, {
+    const metadata = await Image(imageInput(src), {
       widths: [120, 240, 480],
       formats: ["webp"],
       outputDir: "./dist/img/covers/",
@@ -90,8 +93,29 @@ async function coverImage(src, sizes = "7rem", className = "", name = "") {
   }
 }
 
+// Ride photos from Craft. Re-encoding to WebP drops all metadata, so no
+// location or camera data reaches the site.
+async function ridePhoto(src, alt = "", sizes = "(min-width: 48em) 20rem, 100vw", name = "") {
+  if (!src) return "";
+  const Image = require("@11ty/eleventy-img");
+  try {
+    const metadata = await Image(imageInput(src), {
+      widths: [320, 640, 1280],
+      formats: ["webp"],
+      outputDir: "./dist/img/rides/",
+      urlPath: "/img/rides/",
+      filenameFormat: (id, source, width, format) => `${name || id}-${width}.${format}`
+    });
+    return Image.generateHTML(metadata, { alt, decoding: "async", loading: "lazy", sizes });
+  } catch (error) {
+    console.warn(`[photo] Skipped ${src}: ${error.message}`);
+    return "";
+  }
+}
+
 module.exports = function(eleventyConfig) {
   eleventyConfig.addAsyncShortcode("cover", coverImage);
+  eleventyConfig.addAsyncShortcode("ridePhoto", ridePhoto);
 
   // Filters
   eleventyConfig.addFilter("dateFilter", dateFilter);

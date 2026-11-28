@@ -1,99 +1,74 @@
-// Local rides around Los Angeles, from the Strava API at build time.
+// Local rides around Los Angeles, from the local Craft CMS (cms/).
 //
-// Needs STRAVA_CLIENT_ID, STRAVA_CLIENT_SECRET and STRAVA_REFRESH_TOKEN in a
-// gitignored .env file (scope activity:read, so "Only You" rides stay out).
-// Each build trades the refresh token for a short-lived access token. Strava
-// can rotate refresh tokens, so the newest one is kept in .cache/.
+// `npm run cms:sync` (php craft notebook/sync/strava) copies outdoor rides
+// from Strava into Craft's Rides section; only the year of each ride is kept.
+// In Craft, Scott marks featured rides and gives them a title, caption and
+// photos. This file reads them through Craft's GraphQL API.
 //
-// Rides are grouped into the loops defined in ride-loops.json. Only route
-// shapes and totals are published: each drawn route has its first and last
-// miles trimmed, and no start points, dates or times appear on the site.
+// Rides are grouped into the loops defined in ride-loops.json, and totaled by
+// year. Only route shapes and totals are published: each drawn route has its
+// first and last miles trimmed, and no start points, dates or times appear on
+// the site.
+//
+// Each build that reaches Craft saves snapshots/local-rides.json (page data
+// only: no raw routes). With Craft stopped, the build uses that snapshot.
 
 const fs = require("fs");
 const path = require("path");
 const crypto = require("crypto");
-const Fetch = require("@11ty/eleventy-fetch");
 const { decodePolyline, metersBetween, trimEnds, shape } = require("../../lib/route-shape.js");
 const config = require("./ride-loops.json");
 
 try { process.loadEnvFile(path.join(__dirname, "..", "..", ".env")); } catch (error) { /* no .env */ }
 
 const ROOT = path.join(__dirname, "..", "..");
-const TOKEN_CACHE = path.join(ROOT, ".cache", "strava-token.json");
-// Last good summary, committed so the section survives a missing or expired
-// token. It holds only what the page shows (no raw activities). Kept outside
-// src/ so writing it doesn't retrigger the dev server.
+// Last good summary, committed so the section survives without Craft. It
+// holds only what the page shows. Kept outside src/ so writing it doesn't
+// retrigger the dev server.
 const SNAPSHOT = path.join(ROOT, "snapshots", "local-rides.json");
-const FIXTURE = process.env.STRAVA_FIXTURE; // a saved activity list, for testing without the API
-const CACHE_DURATION = process.env.STRAVA_REFRESH ? "0s" : "1d";
+const CRAFT_URL = process.env.CRAFT_GRAPHQL_URL;
+// Ride photos uploaded in Craft (not in git: the repo is public)
+const PHOTOS_DIR = "cms/web/uploads/rides";
 const OUTDOOR = new Set(["Ride", "GravelRide", "MountainBikeRide"]);
 const METERS_PER_MILE = 1609.344;
 const FEET_PER_METER = 3.28084;
 
-// A rotated token is only used while .env still holds the token it came
-// from; paste a new token into .env and it takes over
-const envTokenId = () => crypto.createHash("sha256").update(process.env.STRAVA_REFRESH_TOKEN || "").digest("hex");
-
-function readRefreshToken() {
-  try {
-    const cached = JSON.parse(fs.readFileSync(TOKEN_CACHE, "utf8"));
-    if (cached.refresh_token && cached.from === envTokenId()) return cached.refresh_token;
-  } catch (error) { /* no cached token */ }
-  return process.env.STRAVA_REFRESH_TOKEN;
-}
-
-async function accessToken() {
-  const response = await fetch("https://www.strava.com/oauth/token", {
-    method: "POST",
-    headers: { "Content-Type": "application/x-www-form-urlencoded" },
-    body: new URLSearchParams({
-      client_id: process.env.STRAVA_CLIENT_ID,
-      client_secret: process.env.STRAVA_CLIENT_SECRET,
-      grant_type: "refresh_token",
-      refresh_token: readRefreshToken(),
-    }),
-  });
-  const body = await response.json();
-  if (!response.ok || !body.access_token) {
-    throw new Error(`token refresh failed (${response.status} ${body.message || ""})`.trim());
-  }
-  fs.mkdirSync(path.dirname(TOKEN_CACHE), { recursive: true });
-  fs.writeFileSync(TOKEN_CACHE, JSON.stringify({ from: envTokenId(), refresh_token: body.refresh_token }), { mode: 0o600 });
-  return body.access_token;
-}
-
-async function fetchActivities() {
-  const token = await accessToken();
-  const after = Math.floor(new Date(`${config.since}T00:00:00Z`).getTime() / 1000);
-  const all = [];
-  for (let page = 1; page <= 20; page++) {
-    const url = `https://www.strava.com/api/v3/athlete/activities?after=${after}&per_page=200&page=${page}`;
-    let batch;
-    try {
-      batch = await Fetch(url, { duration: CACHE_DURATION, type: "json", fetchOptions: { headers: { Authorization: `Bearer ${token}` } } });
-    } catch (error) {
-      if (/40[13]/.test(error.message)) {
-        throw new Error("Strava refused the activity list. The token needs the activity:read scope (see CLAUDE.md, Rides)");
-      }
-      throw error;
+const QUERY = `{
+  entries(section: "rides", limit: null) {
+    title
+    ... on ride_Entry {
+      stravaId sportType rideYear distanceMeters climbMeters polyline
+      featured rideTitle caption photos { path alt title }
     }
-    all.push(...batch);
-    if (batch.length < 200) break;
   }
-  return all;
+}`;
+
+async function fetchCraftRides() {
+  const response = await fetch(CRAFT_URL, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ query: QUERY }),
+  });
+  const json = await response.json();
+  if (!response.ok || json.errors) throw new Error(json.message || JSON.stringify(json.errors));
+  return json.data.entries;
 }
 
-// The fields used below, from either the API or a saved fixture
-function normalize(activity) {
+// The fields used below, from a Craft ride entry
+function normalize(entry) {
   return {
-    id: String(activity.id),
-    name: activity.name,
-    sport: activity.sport_type || activity.type,
-    trainer: Boolean(activity.trainer),
-    meters: activity.distance,
-    climb: activity.total_elevation_gain || 0,
-    polyline: (activity.map && activity.map.summary_polyline) || "",
-    date: (activity.start_date_local || "").slice(0, 10),
+    id: String(entry.stravaId),
+    name: entry.title,
+    sport: entry.sportType,
+    trainer: false,
+    meters: Number(entry.distanceMeters) || 0,
+    climb: Number(entry.climbMeters) || 0,
+    polyline: entry.polyline || "",
+    year: Number(entry.rideYear) || null,
+    featured: Boolean(entry.featured),
+    title: entry.rideTitle || entry.title,
+    caption: entry.caption || "",
+    photos: (entry.photos || []).map((photo) => ({ src: `file:${PHOTOS_DIR}/${photo.path}`, alt: photo.alt || "" })),
   };
 }
 
@@ -162,13 +137,53 @@ function summarize(activities) {
     });
 
   const highlights = bigDayGroups();
+  const miles = (list) => Math.round(list.reduce((sum, r) => sum + r.meters, 0) / METERS_PER_MILE);
+  const feet = (list) => Math.round(list.reduce((sum, r) => sum + r.climb, 0) * FEET_PER_METER);
+
+  // Totals by year, newest first, with how often each loop was ridden
+  const years = [...new Set(rides.map((r) => r.year).filter(Boolean))]
+    .sort((a, b) => b - a)
+    .map((year) => {
+      const list = rides.filter((r) => r.year === year);
+      return {
+        year,
+        rides: list.length,
+        miles: miles(list),
+        feet: feet(list),
+        loops: loops
+          .map((loop) => ({ name: loop.name, count: loop.rides.filter((r) => r.year === year).length }))
+          .filter((loop) => loop.count)
+          .sort((a, b) => b.count - a.count),
+      };
+    });
+
+  // Rides Scott featured in Craft: title, caption, photos and a trimmed sketch
+  const featured = rides
+    .filter((r) => r.featured)
+    .sort((a, b) => (b.year || 0) - (a.year || 0) || b.meters - a.meters)
+    .map((r) => {
+      const trimmed = trimEnds(r.points, trim);
+      return {
+        // Not the Strava ID: that would lead to the ride's date and start
+        key: crypto.createHash("sha256").update(r.id).digest("hex").slice(0, 10),
+        title: r.title,
+        caption: r.caption,
+        year: r.year,
+        miles: Math.round(r.meters / METERS_PER_MILE),
+        feet: Math.round((r.climb * FEET_PER_METER) / 10) * 10,
+        photos: r.photos,
+        shape: trimmed.length > 2 ? shape(trimmed, 300) : null,
+      };
+    });
 
   return {
     since: config.since,
     rides: rides.length,
-    miles: Math.round(rides.reduce((sum, r) => sum + r.meters, 0) / METERS_PER_MILE),
-    feet: Math.round(rides.reduce((sum, r) => sum + r.climb, 0) * FEET_PER_METER),
+    miles: miles(rides),
+    feet: feet(rides),
     loops: published,
+    years,
+    featured,
     highlights,
   };
 }
@@ -195,19 +210,19 @@ function fromSnapshot(reason) {
 }
 
 module.exports = async function () {
+  if (!CRAFT_URL) return fromSnapshot("CRAFT_GRAPHQL_URL is not set");
   try {
-    if (FIXTURE) {
-      const summary = summarize(JSON.parse(fs.readFileSync(FIXTURE, "utf8")));
-      if (process.env.STRAVA_SAVE_SNAPSHOT) saveSnapshot(summary);
-      return { source: "fixture", ...summary };
+    const entries = await fetchCraftRides();
+    const summary = summarize(entries);
+    // Don't replace a fuller snapshot with a partial Craft copy (say, before
+    // the first full Strava sync). RIDES_FROM_CRAFT=1 overrides, for testing.
+    const saved = (() => { try { return JSON.parse(fs.readFileSync(SNAPSHOT, "utf8")); } catch { return null; } })();
+    if (saved && summary.rides < saved.rides && !process.env.RIDES_FROM_CRAFT) {
+      return fromSnapshot(`Craft has ${summary.rides} rides, the snapshot ${saved.rides}. Run npm run cms:sync`);
     }
-    if (!process.env.STRAVA_CLIENT_ID || !process.env.STRAVA_CLIENT_SECRET || !readRefreshToken()) {
-      return fromSnapshot("Strava credentials are not set");
-    }
-    const summary = summarize(await fetchActivities());
-    saveSnapshot(summary);
-    return { source: "strava", ...summary };
+    if (!process.env.RIDES_FROM_CRAFT) saveSnapshot(summary);
+    return { source: "craft", ...summary };
   } catch (error) {
-    return fromSnapshot(error.message);
+    return fromSnapshot(`Craft unavailable (${error.message})`);
   }
 };

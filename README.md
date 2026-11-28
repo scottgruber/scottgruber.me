@@ -81,9 +81,8 @@ The library is edited in Craft. Readwise books tagged `publish` are copied in by
 Copy `.env.example` to `.env` (gitignored) and fill in:
 
 - `CRAFT_GRAPHQL_URL`: the local Craft API, `http://sg-notebook-cms.ddev.site/api`
-- `STRAVA_CLIENT_ID`, `STRAVA_CLIENT_SECRET`, `STRAVA_REFRESH_TOKEN`: Around Los Angeles on the Rides page. The refresh token needs the `activity:read` scope; see CLAUDE.md, Rides (Strava).
 
-`READWISE_TOKEN` lives in `cms/.env` now: only Craft's sync talks to Readwise.
+`READWISE_TOKEN` and the Strava keys live in `cms/.env` now: only Craft's sync talks to Readwise and Strava. The Strava refresh token needs the `activity:read` scope; see CLAUDE.md, Rides.
 
 Without them the build still works: the Library uses `snapshots/craft-library.json` and Rides uses `snapshots/local-rides.json`.
 
@@ -129,7 +128,7 @@ Notes:
 
 ## Refreshing data
 
-Start Craft, pull in Readwise (and later Strava), then build:
+Start Craft, pull in Readwise and Strava, then build:
 
 ```bash
 cd cms && ddev start
@@ -140,14 +139,10 @@ npm run build:fresh
 ```
 
 ```bash
-npm run rides:refresh
-```
-
-```bash
 npm run routes
 ```
 
-`build:fresh` runs `npm run cms:sync` and then `npm run build`. `rides:refresh` skips the one-day Strava cache. `routes` redraws the tour maps from their GPX files.
+`build:fresh` runs `npm run cms:sync` and then `npm run build`. `routes` redraws the tour maps from their GPX files.
 
 ## Craft CMS (cms/)
 
