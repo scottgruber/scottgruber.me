@@ -49,8 +49,11 @@ class SyncController extends Controller
     }
 
     /**
-     * Brings Readwise books tagged “publish” into Craft, and copies their
-     * highlights.
+     * Brings every Readwise book into Craft, and copies its highlights.
+     * Articles come in only when tagged “publish”. A new book starts with
+     * Publish on if it’s tagged “publish” in Readwise, and off otherwise, so
+     * Craft holds the whole reading record and the site shows only what
+     * Scott switches on.
      *
      * Readwise owns highlights and its cover URL; those are refreshed on every
      * run. Everything else (title, authors, shelf, status, order, note,
@@ -82,7 +85,8 @@ class SyncController extends Controller
 
         foreach ($items as $item) {
             $tags = $this->tagNames($item['book_tags'] ?? []);
-            if (!in_array(self::PUBLISH_TAG, $tags, true)) {
+            $tagged = in_array(self::PUBLISH_TAG, $tags, true);
+            if (($item['category'] ?? '') !== 'books' && !$tagged) {
                 continue;
             }
 
@@ -105,7 +109,12 @@ class SyncController extends Controller
                 } else {
                     $entry = Library::newBook();
                     $entry->title = $title;
+                    // Two books can share a title; the URL must stay unique
+                    if (Entry::find()->section('books')->status(null)->slug($slug)->exists()) {
+                        $slug .= '-' . Library::slug((string)($item['author'] ?? $readwiseId));
+                    }
                     $entry->slug = $slug;
+                    $entry->setFieldValue('publish', $tagged);
                     $isNew = true;
                 }
                 $entry->setFieldValue('readwiseId', $readwiseId);

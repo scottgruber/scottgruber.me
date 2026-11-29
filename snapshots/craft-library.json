@@ -4206,7 +4206,7 @@
     {
       "slug": "web-typography",
       "title": "Web Typography",
-      "readwiseId": null,
+      "readwiseId": "65540217",
       "isbn": null,
       "shelfOrder": null,
       "readingStatus": "finished",
@@ -4236,11 +4236,11 @@
       },
       "highlights": [
         {
-          "text": null,
-          "note": null,
-          "location": null,
-          "locationNumber": null,
-          "url": null
+          "text": "Typography is just that – the design of the reading experience",
+          "note": "",
+          "location": "",
+          "locationNumber": 0,
+          "url": "https://readwise.io/open/1077361156"
         }
       ]
     }

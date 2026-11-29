@@ -76,7 +76,7 @@ bike-tours/                         standalone tour microsites, copied to the si
 docs/post-ideas.md                  write-ups waiting to be written
 ```
 
-The library is edited in Craft. Readwise books tagged `publish` are copied in by `npm run cms:sync`, highlights and all; paper books are added in Craft by hand. See `cms/docs/editors-guide.md`.
+The library is edited in Craft. `npm run cms:sync` copies every Readwise book in, highlights and all, with *Publish* off unless it's tagged `publish` in Readwise; switch *Publish* on in Craft to show a book. Paper books are added in Craft by hand. See `cms/docs/editors-guide.md`.
 
 ## Secrets
 

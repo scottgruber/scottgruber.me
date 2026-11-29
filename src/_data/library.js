@@ -1,7 +1,8 @@
 // The library: books, shelves and authors from the local Craft CMS (cms/).
 //
-// Craft holds every book. Readwise books tagged `publish` are copied in by
-// `npm run cms:sync` (php craft notebook/sync), highlights and all; paper
+// Craft holds every book. Every Readwise book is copied in by
+// `npm run cms:sync` (php craft notebook/sync), highlights and all, and only
+// books with Publish on reach the site or the snapshot; paper
 // books are added in Craft by hand. Shelf, status, order, note, cover and
 // year are edited in Craft. See cms/docs/developers_guide.md.
 //

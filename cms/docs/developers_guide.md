@@ -99,7 +99,7 @@ claude mcp add --scope local craft -- sh -c 'cd ~/Sites/scottgruber.me/cms && ex
 | Command | What it does |
 |---|---|
 | `notebook/sync` | Every sync |
-| `notebook/sync/readwise` | Books tagged `publish` in Readwise → Books; highlights and Readwise cover refreshed every run |
+| `notebook/sync/readwise` | Every Readwise book → Books, *Publish* on only if tagged `publish` (articles only when tagged); highlights and Readwise cover refreshed every run |
 | `notebook/sync/strava` | Outdoor rides since `--since` → Rides; year, distance, climb and route only. `--fixture=storage/<file>.json` uses a saved activity list |
 | `notebook/import/shelves` | One time: the original shelves |
 | `notebook/import/books` | One time: `import/library-books.csv` (paper books) |
