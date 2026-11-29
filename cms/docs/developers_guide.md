@@ -31,6 +31,56 @@ npm run build:fresh
 
 That runs `php craft notebook/sync` (Readwise and Strava) and then the production build. Each build that reaches Craft rewrites `snapshots/craft-library.json` and `snapshots/local-rides.json` when the data changed; commit them with the rest. With DDEV stopped, builds use the snapshot.
 
+## How Eleventy reads Craft
+
+Craft never renders a page. Eleventy asks Craft's GraphQL API for data while it builds, then writes static HTML to `dist/`.
+
+```text
+Readwise, Strava ─ npm run cms:sync ─▶ Craft ─ GraphQL (/api) ─▶ Eleventy ─▶ dist/
+                                          you edit here    │
+                                                           └─▶ snapshots/*.json (committed)
+```
+
+Three files do the asking. Each sends one POST with a GraphQL query to `CRAFT_GRAPHQL_URL` (set in the repo root's `.env`):
+
+| File | Reads | Runs | Snapshot |
+|---|---|---|---|
+| `src/_data/library.js` | Shelves, Authors, Books | every build, as global data `library` | `snapshots/craft-library.json` |
+| `src/_data/localRides.js` | Rides | every build, as global data `localRides` | `snapshots/local-rides.json` |
+| `lib/craft-features.js` | Features and their blocks | once, when `.eleventy.js` starts | `snapshots/craft-features.json` |
+
+- **Craft is never required.** When the fetch works, the file rewrites its snapshot if the data changed. When Craft is stopped, it reads the snapshot instead and logs a warning. Commit the snapshots: they are what a build on a fresh checkout uses.
+- **The API is public and read only.** It uses Craft's Public schema, so no token is needed. Only sections and volumes listed in that schema can be queried.
+- **Try a query** in the control panel under GraphQL → GraphiQL. Paste the `QUERY` from any of the three files to see exactly what Eleventy gets.
+- **Images:** the API returns asset paths, not URLs. Covers become `file:cms/web/uploads/covers/<path>`, and the `cover`, `ridePhoto` and `featureImage` shortcodes in `.eleventy.js` resize them into `dist/`. Nothing in `dist/` points at `ddev.site`.
+
+### Seeing your edits
+
+| What you edited in Craft | Dev server (`npm start`) | Production |
+|---|---|---|
+| A book, shelf, author or ride | Save any file in `src/` to trigger a rebuild, or restart | `npm run build` |
+| A feature | Restart `npm start` (features load at startup) | `npm run build` |
+| Something in Readwise or Strava | `npm run cms:sync` first, then as above | `npm run build:fresh` |
+
+Then commit the changed snapshots and deploy as usual (`npm run deploy:build`).
+
+### Adding content
+
+- **A new book, ride caption, feature, shelf:** add or edit the entry in the control panel. Nothing in the code changes. Books need *Publish* on, and features need *Draft* off to reach a production build.
+- **A new field on an existing section** (say, a subtitle on Books):
+  1. Add the field in a content migration (see Changing the model), or in the control panel, and commit `config/project/`.
+  2. Add the field's handle to the `QUERY` in the matching file above (`library.js`, `localRides.js` or `craft-features.js`).
+  3. Map it in that file's shaping function (`fromCraft()` in `library.js`, `normalize()` in `localRides.js`, `shapeFeature()` in `craft-features.js`).
+  4. Use it in the template (`src/_includes/layouts/…`).
+  5. Build with Craft running so the snapshot picks it up, and commit the snapshot.
+- **A new feature block type:** add its entry type to the `layoutBlocks` Matrix, add a `... on <handle>_Entry { … }` fragment to the query in `lib/craft-features.js`, map its fields in `shapeBlock()`, and add `src/_includes/blocks/<handle>.html`.
+- **A whole new section** (say, Bookmarks):
+  1. Create the section, entry type and fields in a content migration.
+  2. Add the section to the Public schema (Settings → GraphQL → Schemas → Public, or in the migration, as the rides and features migrations do). Without this the API returns nothing for it.
+  3. Write `src/_data/<name>.js` modeled on `library.js`: fetch, save a snapshot, fall back to it.
+  4. Add a page in `src/` that uses that data.
+- **Ordinary posts and pages** don't involve Craft at all: they're Markdown in `src/`. See the content tree in the repo's `README.md`.
+
 ## Commands (`modules/notebook`)
 
 | Command | What it does |

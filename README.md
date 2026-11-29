@@ -154,7 +154,12 @@ Craft is the editing desk; Eleventy still builds every page. Craft runs only on 
 cd cms && ddev start
 ```
 
-Sign in at https://sg-notebook-cms.ddev.site/admin. The first time, set a password for the `scott` user:
+Craft is headless, so its home page (https://sg-notebook-cms.ddev.site/) answers with a 404. That's expected. The two addresses that matter:
+
+- Control panel: https://sg-notebook-cms.ddev.site/admin. It sends you to the login page, which is right.
+- GraphQL API: https://sg-notebook-cms.ddev.site/api. It answers queries; Eleventy reads it here.
+
+How the build reads Craft, and how to add new content, is in `cms/docs/developers_guide.md`. The first time, set a password for the `scott` user:
 
 ```bash
 cd cms && ddev craft users/set-password scott
