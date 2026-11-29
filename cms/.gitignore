@@ -13,3 +13,5 @@
 # Control panel thumbnails Craft generates next to the covers
 /web/uploads/covers/_*/
 /web/uploads/readwise-covers
+# Libby loan history: personal, never commit
+/import/libby/

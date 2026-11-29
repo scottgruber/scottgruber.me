@@ -18,12 +18,21 @@ use yii\console\ExitCode;
  *   php craft notebook/import/books       library-books.csv (paper books)
  *   php craft notebook/import/overrides   library-shelves.csv, applied to
  *                                         Readwise books already synced
+ *   php craft notebook/import/libby <file> Libby loans (see actionLibby)
  *
  * Run them in that order, with notebook/sync/readwise between books and
  * overrides.
  */
 class ImportController extends Controller
 {
+    /** For libby: report what would change, save nothing. */
+    public bool $dryRun = false;
+
+    public function options($actionID): array
+    {
+        return [...parent::options($actionID), ...($actionID === 'libby' ? ['dryRun'] : [])];
+    }
+
     /** As SHELVES and SHELF_ALIASES were in src/_data/library.js. */
     private const SHELVES = [
         ['history', 'History', '歷史', 'prehistory, world-history'],
@@ -196,6 +205,127 @@ class ImportController extends Controller
         $elements->deleteElement($feature, true);
         $this->stdout("Deleted: {$feature->title}\n", Console::FG_GREEN);
         return ExitCode::OK;
+    }
+
+    /**
+     * Adds Libby loans to the library, from a Libby timeline export saved in
+     * import/libby/ (gitignored: it's a full loan history).
+     *
+     *   php craft notebook/import/libby libby/libbytimeline-all-loans.json --dry-run
+     *
+     * Magazines are skipped. Loans are grouped by title; the latest loan
+     * gives the year (Los Angeles time). A title already in Craft (same
+     * ISBN, or else the same title before any subtitle) gets its ISBN if it
+     * had none, and its Year read if that's empty or earlier. Anything else
+     * becomes a new book, unpublished and not linked to Readwise, with its
+     * Libby cover downloaded into the Readwise covers volume. Titles that
+     * could be more than one Craft book are listed and left alone. Safe to
+     * run again with a newer export.
+     */
+    public function actionLibby(string $file): int
+    {
+        $path = Craft::getAlias('@root/import/') . $file;
+        $loans = json_decode(file_get_contents($path), true, 512, JSON_THROW_ON_ERROR)['timeline'] ?? [];
+        $la = new \DateTimeZone('America/Los_Angeles');
+
+        $titles = [];
+        foreach ($loans as $loan) {
+            if (($loan['cover']['format'] ?? '') === 'magazine' || empty($loan['title']['text'])) {
+                continue;
+            }
+            $key = $this->shortKey($loan['title']['text']);
+            $year = (int)(new \DateTime('@' . intdiv((int)$loan['timestamp'], 1000)))->setTimezone($la)->format('Y');
+            $t = $titles[$key] ?? ['year' => 0, 'isbn' => ''];
+            if ($year >= $t['year']) {
+                $t = ['title' => trim($loan['title']['text']), 'author' => (string)($loan['author'] ?? ''), 'cover' => (string)($loan['cover']['url'] ?? ''), 'year' => $year, 'isbn' => $t['isbn']];
+            }
+            $t['isbn'] = $t['isbn'] ?: (string)($loan['isbn'] ?? '');
+            $titles[$key] = $t;
+        }
+
+        $byIsbn = $byKey = [];
+        foreach (Entry::find()->section('books')->status(null)->all() as $book) {
+            if ($isbn = (string)$book->getFieldValue('isbn')) {
+                $byIsbn[$isbn][] = $book;
+            }
+            $byKey[$this->shortKey($book->title)][] = $book;
+        }
+
+        $elements = Craft::$app->getElements();
+        $created = $updated = 0;
+        $ambiguous = [];
+        foreach ($titles as $key => $t) {
+            // Same ISBN, or else same short title and an author name in common
+            $matches = ($t['isbn'] !== '' ? ($byIsbn[$t['isbn']] ?? []) : [])
+                ?: array_values(array_filter($byKey[$key] ?? [], fn(Entry $book) => $this->sharesAuthor($t['author'], $book)));
+            if (count($matches) > 1) {
+                $ambiguous[] = $t['title'];
+                continue;
+            }
+
+            if ($book = $matches[0] ?? null) {
+                $changed = false;
+                if ($t['isbn'] !== '' && !(string)$book->getFieldValue('isbn')) {
+                    $book->setFieldValue('isbn', $t['isbn']);
+                    $changed = true;
+                }
+                if ((int)$book->getFieldValue('readYear') < $t['year']) {
+                    $book->setFieldValue('readYear', $t['year']);
+                    $changed = true;
+                }
+                if ($changed) {
+                    $updated++;
+                    $this->dryRun || $elements->saveElement($book) || $this->stderr("Not saved: {$book->title}\n", Console::FG_RED);
+                }
+                continue;
+            }
+
+            $created++;
+            if ($this->dryRun) {
+                continue;
+            }
+            $slug = Library::slug($t['title']);
+            if (Entry::find()->section('books')->status(null)->slug($slug)->exists()) {
+                $slug .= '-' . Library::slug($t['author'] ?: 'libby');
+            }
+            $book = Library::newBook();
+            $book->title = $t['title'];
+            $book->slug = $slug;
+            $book->setFieldValues(['publish' => false, 'readYear' => $t['year'], 'isbn' => $t['isbn'], 'readwiseCover' => $t['cover']]);
+            if ($t['author'] !== '') {
+                $book->setFieldValue('bookAuthors', Library::authorIds($t['author']));
+            }
+            if ($t['cover'] !== '' && ($assetId = Library::importCover($t['cover'], $slug, 'readwiseCovers'))) {
+                $book->setFieldValue('readwiseCoverImage', [$assetId]);
+            }
+            if ($elements->saveElement($book)) {
+                $byKey[$key][] = $book;
+            } else {
+                $this->stderr("Not saved: {$t['title']} " . json_encode($book->getErrors()) . "\n", Console::FG_RED);
+            }
+        }
+
+        $verb = $this->dryRun ? 'Would add' : 'Added';
+        $this->stdout(count($titles) . " Libby titles. $verb $created new books (unpublished); " . ($this->dryRun ? 'would update' : 'updated') . " $updated already in Craft.\n", Console::FG_GREEN);
+        foreach ($ambiguous as $title) {
+            $this->stdout("  More than one book could be “{$title}”. Left alone.\n", Console::FG_YELLOW);
+        }
+        return ExitCode::OK;
+    }
+
+    /** Whether a book shares an author name (3+ letters) with an author string; true if either has none. */
+    private function sharesAuthor(string $author, Entry $book): bool
+    {
+        $words = fn(string $s) => preg_match_all('/\p{L}{3,}/u', mb_strtolower($s), $m) ? $m[0] : [];
+        $theirs = $words($author);
+        $ours = $words(implode(' ', array_map(fn($a) => $a->title, $book->getFieldValue('bookAuthors')->status(null)->all())));
+        return !$theirs || !$ours || array_intersect($theirs, $ours);
+    }
+
+    /** A title's slug before any subtitle, for matching across sources. */
+    private function shortKey(string $title): string
+    {
+        return Library::slug(preg_split('/\s*[:(]/', $title)[0]);
     }
 
     /**

@@ -38,7 +38,7 @@ const QUERY = `{
   books: entries(section: "books", orderBy: "title") {
     slug title
     ... on book_Entry {
-      readwiseId isbn shelfOrder readingStatus finishedYear readwiseCover note publish
+      readwiseId isbn shelfOrder readingStatus readYear readwiseCover note publish
       bookAuthors { slug title ... on author_Entry { sortName } }
       shelf { slug }
       cover { path }
@@ -102,7 +102,7 @@ function fromCraft(entry) {
     shelf: entry.shelf?.[0]?.slug || OTHER_SHELF.key,
     reading: entry.readingStatus === "reading",
     finished: entry.readingStatus === "finished",
-    finishedYear: Number(entry.finishedYear) || null,
+    readYear: Number(entry.readYear) || null,
     note: entry.note || "",
     highlights,
     // Not linked to Readwise: a book from the shelf at home
@@ -143,7 +143,7 @@ function shapeSample({ title, author, category, cover, sourceUrl, highlights }) 
     shelf: category === "articles" ? "articles" : "nature",
     reading: false,
     finished: false,
-    finishedYear: null,
+    readYear: null,
     note: "",
     highlights: highlights.slice().sort((a, b) => (a.locationNumber ?? 0) - (b.locationNumber ?? 0)),
     fromShelf: false,
@@ -252,7 +252,7 @@ module.exports = async function () {
     const pyrocene = books.find((book) => book.slug === "the-pyrocene");
     if (pyrocene) pyrocene.reading = true;
     const fire = books.find((book) => book.slug === "fire");
-    if (fire) { fire.finished = true; fire.finishedYear = 2025; }
+    if (fire) { fire.finished = true; fire.readYear = 2025; }
     console.warn(`[library] Using ${books.length} sample exports from src/notes (dev only).`);
   } else {
     console.warn("[library] No Craft and no snapshot: the library is empty.");
@@ -283,11 +283,10 @@ module.exports = async function () {
     .map((author) => ({ ...author, books: author.books.slice().sort(byTitle) }))
     .sort((a, b) => a.sortName.localeCompare(b.sortName));
 
-  // By year read, newest first; finished books with no year go last
-  const finished = books.filter((book) => book.finished);
-  const yearList = [...new Set(finished.map((book) => book.finishedYear).filter(Boolean))].sort((a, b) => b - a);
-  const years = yearList.map((year) => ({ key: String(year), label: String(year), books: finished.filter((book) => book.finishedYear === year).sort(byTitle) }));
-  const undated = finished.filter((book) => !book.finishedYear).sort(byTitle);
+  // By year read (finished or not), newest first; books with no year go last
+  const yearList = [...new Set(books.map((book) => book.readYear).filter(Boolean))].sort((a, b) => b - a);
+  const years = yearList.map((year) => ({ key: String(year), label: String(year), books: books.filter((book) => book.readYear === year).sort(byTitle) }));
+  const undated = books.filter((book) => !book.readYear).sort(byTitle);
   if (undated.length) years.push({ key: "undated", label: "Undated", books: undated });
 
   if (source !== "craft") console.log(`[library] ${books.length} book(s) from ${source}.`);

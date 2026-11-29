@@ -106,6 +106,7 @@ claude mcp add --scope local craft -- sh -c 'cd ~/Sites/scottgruber.me/cms && ex
 | `notebook/import/overrides` | One time: `import/library-shelves.csv` onto synced books |
 | `notebook/import/feature <file>` | Creates or replaces a feature from `import/features/<file>.json` (blocks and images) |
 | `notebook/import/delete-feature <slug>` | Deletes a feature and its block images |
+| `notebook/import/libby <file>` | Libby loans from `import/libby/<file>` (gitignored) → Books: matches get an ISBN and a later Year read; the rest come in unpublished. `--dry-run` first |
 | `notebook/import/tidy-authors` | Drops translators from authors and deletes unused authors |
 
 Run them with `ddev craft <command>`.
@@ -116,7 +117,7 @@ Created by `migrations/m261128_120000_library_model.php`; the result is in `conf
 
 - **Shelves** (Structure): title, slug, `zh`, `aliases`, `intro`. Drag order = shelf order.
 - **Authors** (Channel): title, `sortName`.
-- **Books** (Channel): `bookAuthors`, `shelf`, `shelfOrder`, `readingStatus`, `finishedYear`, `cover`, `note`, `bookUrl`, `publish`; on the Readwise tab, `readwiseId`, `isbn`, `readwiseCover`, `readwiseCoverImage` (the local copy, and the books' thumbnail), `highlights`.
+- **Books** (Channel): `bookAuthors`, `shelf`, `shelfOrder`, `readingStatus`, `readYear`, `cover`, `note`, `bookUrl`, `publish`; on the Readwise tab, `readwiseId`, `isbn`, `readwiseCover`, `readwiseCoverImage` (the local copy, and the books' thumbnail), `highlights`.
 - **Rides** (Channel): `featured`, `rideTitle`, `caption`, `photos`; on the Strava tab, `stravaId`, `sportType`, `rideYear`, `distanceMeters`, `climbMeters`, `polyline`. Created by `migrations/m261128_130000_rides_model.php`.
 - **Features** (Channel): `lede`, `layoutBlocks` (Matrix: `textBlock`, `imageBlock`, `pullquoteBlock`, `numeralBlock`, `spacerBlock`, `galleryBlock`), `postTopics`, `marginNote`, `isDraft`, `accentColor`, `layoutVariant`, `stylesheet`. Created by `migrations/m261128_140000_features_model.php`. Eleventy renders each block type with `src/_includes/blocks/<handle>.html`; add a partial when you add a block type.
 - **Covers** volume: `web/uploads/covers/`, tracked in git so builds work anywhere.

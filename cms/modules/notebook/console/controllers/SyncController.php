@@ -24,6 +24,7 @@ class SyncController extends Controller
 
     private int $coversFetched = 0;
     private int $coverFailures = 0;
+    private int $yearsFilled = 0;
 
     /** Strava sport types that count as rides outdoors. */
     private const OUTDOOR = ['Ride', 'GravelRide', 'MountainBikeRide'];
@@ -130,6 +131,11 @@ class SyncController extends Controller
             $this->refreshCoverImage($entry, $cover, $slug);
             $entry->setFieldValue('readwiseCover', $cover);
             $entry->setFieldValue('highlights', $this->highlightRows($item['highlights'] ?? []));
+            // Year read: filled only when empty, from the latest highlight
+            if (!$entry->getFieldValue('readYear') && ($year = $this->latestHighlightYear($item['highlights'] ?? []))) {
+                $entry->setFieldValue('readYear', $year);
+                $this->yearsFilled++;
+            }
 
             if (!Craft::$app->getElements()->saveElement($entry)) {
                 $this->stderr("Not saved: $title " . json_encode($entry->getErrors()) . "\n", Console::FG_RED);
@@ -139,6 +145,7 @@ class SyncController extends Controller
         }
 
         $this->stdout("Readwise: $created new, $linked linked, " . ($updated - $linked) . " refreshed.\n", Console::FG_GREEN);
+        $this->stdout("Year read filled from highlights: {$this->yearsFilled}.\n", Console::FG_GREEN);
         $this->stdout("Covers: {$this->coversFetched} downloaded" . ($this->coverFailures ? ", {$this->coverFailures} failed (the cover URL is still used)" : '') . ".\n", Console::FG_GREEN);
         foreach ($ambiguous as $title) {
             $this->stdout("  More than one unlinked book could be “{$title}”. Set its Readwise ID by hand.\n", Console::FG_YELLOW);
@@ -357,6 +364,22 @@ class SyncController extends Controller
         }
         $entry->setFieldValue('readwiseCoverImage', [$id]);
         $this->coversFetched++;
+    }
+
+    /** The year of the latest kept highlight, in Los Angeles time. */
+    private function latestHighlightYear(array $highlights): ?int
+    {
+        $latest = null;
+        foreach ($highlights as $h) {
+            if (!empty($h['is_deleted']) || !empty($h['is_discard']) || empty($h['highlighted_at'])) {
+                continue;
+            }
+            $latest = max($latest ?? '', $h['highlighted_at']);
+        }
+        if (!$latest) {
+            return null;
+        }
+        return (int)(new \DateTime($latest))->setTimezone(new \DateTimeZone('America/Los_Angeles'))->format('Y');
     }
 
     private function highlightRows(array $highlights): array

@@ -1,4 +1,4 @@
-dateModified: 1795921740
+dateModified: 1795960984
 email:
   fromEmail: scott@sg-notebook-cms.ddev.site
   fromName: 'Scott Gruber notebook'
@@ -49,7 +49,7 @@ meta:
     6cccc9b3-d02d-4296-a455-3bf37134eb8a: 'Sort name' # Sort name
     8c076f19-c129-46d9-a62c-8abae0197d78: 'Route (summary polyline)' # Route (summary polyline)
     9d008f78-90ee-41b0-85bb-f1e37bfb5bbb: 'Scott Gruber notebook' # Scott Gruber notebook
-    19e3d775-8fac-4aee-8300-3dc200798387: 'Year finished' # Year finished
+    19e3d775-8fac-4aee-8300-3dc200798387: 'Year read' # Year read
     26cc7e19-bb6c-4ac3-b08d-875d0e8c50e2: Citation # Citation
     40c02064-9ee1-4880-808f-0d287132e81d: Shelf # Shelf
     40e2240e-c943-4a9a-8557-c0bc0dfab992: ISBN # ISBN
