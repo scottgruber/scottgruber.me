@@ -12,6 +12,7 @@
 <p><a href="/library/">Library</a></p>
 {% if book.finished %}<p class="stamp">{% include "partials/logo.svg" %}</p><p>Finished</p>{% endif %}
 {% if book.reading %}<p>Reading now</p>{% endif %}
+{% if book.featured %}<p><a href="/library/#library-favorites">A favorite</a></p>{% endif %}
 {% if book.fromShelf %}<p>From my bookshelf</p>{% else %}<p><span class="data">{{ book.highlights.length }}</span> highlight{{ "s" if book.highlights.length != 1 }}</p>{% endif %}
 {% if shelf %}<p><a href="/library/#shelf-{{ shelf.key }}">{{ shelf.label }}</a></p>{% endif %}
 {% if book.sourceUrl %}<p><a href="{{ book.sourceUrl }}">Read the original</a></p>{% endif %}

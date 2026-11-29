@@ -47,6 +47,8 @@ Personal site on Eleventy 3, built from Andy Clarke's "Eleventy in a Box" boiler
 
 ## Library (Craft + Readwise)
 
+- **Featured** books (the Rides lightswitch, reused) show under Favorites at the top of `/library/` and say “A favorite” on their page.
+- Reviewing in bulk: `cms/import/shelf-suggestions.csv` (gitignored, for Modern CSV) lists every book with its shelf, practice, published and featured; `notebook/import/shelf-suggestions … --replace` applies it.
 - Topics (Shelves, in order): History, China and Taiwan, Languages (all language learning, Chinese included), Ideas and politics, Science and nature, Design and code (programming and art too), Music and guitar, Cycling, sport and health, Food and wine, Fiction and thrillers, Articles. Books with none show as “Other reading”.
 - Sections: **Shelves** (Structure; drag order is shelf order on `/library/`; each has aliases), **Authors** (Channel, with a sort name), **Books** (Channel). A book links one shelf and its authors.
 - `notebook/sync/readwise` copies every Readwise book into Books (articles only when tagged `publish`), keyed by `readwiseId`. Highlights and the Readwise cover URL are refreshed every run; everything else (title, authors, shelf, status, order, note, year, publish) is filled once and is Scott's after that. A new book starts with Publish on only if it's tagged `publish` in Readwise; Craft holds the whole reading record and the site shows only published books. A new book whose title slug is taken gets the author added (`the-spanish-civil-war-helen-graham`).

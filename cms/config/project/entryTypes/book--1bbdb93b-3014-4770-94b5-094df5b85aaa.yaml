@@ -206,6 +206,23 @@ fieldLayouts:
             userCondition: null
             warning: null
             width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 5a236c24-6129-464c-a6f4-39a992940acc # Featured
+            handle: null
+            instructions: 'One of your most important books: shown under Favorites at the top of /library/. Needs Publish on.'
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: db1786a1-f878-4188-87e5-0ce64c7617d6
+            userCondition: null
+            warning: null
+            width: 100
         name: Book
         uid: 5bc9523d-54d6-41ca-8350-7e0818598d2a
         userCondition: null

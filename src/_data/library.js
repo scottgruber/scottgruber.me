@@ -38,7 +38,7 @@ const QUERY = `{
   books: entries(section: "books", orderBy: "title") {
     slug title
     ... on book_Entry {
-      readwiseId isbn shelfOrder readingStatus readYear readwiseCover note publish practice
+      readwiseId isbn shelfOrder readingStatus readYear readwiseCover note publish featured practice
       bookAuthors { slug title ... on author_Entry { sortName } }
       shelf { slug }
       cover { path }
@@ -114,6 +114,7 @@ function fromCraft(entry) {
     finished: entry.readingStatus === "finished",
     readYear: Number(entry.readYear) || null,
     practice: entry.practice || [],
+    featured: Boolean(entry.featured),
     note: entry.note || "",
     highlights,
     // Not linked to Readwise: a book from the shelf at home
@@ -156,6 +157,7 @@ function shapeSample({ title, author, category, cover, sourceUrl, highlights }) 
     finished: false,
     readYear: null,
     practice: [],
+    featured: false,
     note: "",
     highlights: highlights.slice().sort((a, b) => (a.locationNumber ?? 0) - (b.locationNumber ?? 0)),
     fromShelf: false,
@@ -311,6 +313,8 @@ module.exports = async function () {
     source,
     books,
     reading: books.filter((book) => book.reading),
+    // Scott's most important books, by title, for Favorites on /library/
+    featured: books.filter((book) => book.featured).sort(byTitle),
     practice,
     shelves,
     authors,

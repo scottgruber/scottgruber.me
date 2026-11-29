@@ -79,6 +79,7 @@
       "readwiseCover": "https://images-na.ssl-images-amazon.com/images/I/41iljxofIXL._SL2000_.jpg",
       "note": null,
       "publish": true,
+      "featured": false,
       "practice": [],
       "bookAuthors": [
         {
@@ -144,6 +145,7 @@
       "readwiseCover": "https://m.media-amazon.com/images/I/91yRzlPpi4L._SL2000_.jpg",
       "note": null,
       "publish": true,
+      "featured": false,
       "practice": [],
       "bookAuthors": [
         {
@@ -199,6 +201,7 @@
       "readwiseCover": "https://images-na.ssl-images-amazon.com/images/I/51G2Wr9XL%2BL._SL2000_.jpg",
       "note": null,
       "publish": true,
+      "featured": false,
       "practice": [],
       "bookAuthors": [
         {
@@ -254,6 +257,7 @@
       "readwiseCover": null,
       "note": null,
       "publish": true,
+      "featured": false,
       "practice": [],
       "bookAuthors": [
         {
@@ -295,6 +299,7 @@
       "readwiseCover": "https://images-na.ssl-images-amazon.com/images/I/51CW0FHDtmL._SL2000_.jpg",
       "note": null,
       "publish": true,
+      "featured": false,
       "practice": [],
       "bookAuthors": [
         {
@@ -392,6 +397,7 @@
       "readwiseCover": "https://m.media-amazon.com/images/I/91rFpnwVTEL._SL2000_.jpg",
       "note": null,
       "publish": true,
+      "featured": false,
       "practice": [],
       "bookAuthors": [
         {
@@ -440,6 +446,7 @@
       "readwiseCover": "https://m.media-amazon.com/images/I/61-on8htcFL._SL2000_.jpg",
       "note": null,
       "publish": true,
+      "featured": false,
       "practice": [],
       "bookAuthors": [
         {
@@ -572,6 +579,7 @@
       "readwiseCover": "https://images-na.ssl-images-amazon.com/images/I/51l5xnISOxL._SL2000_.jpg",
       "note": null,
       "publish": true,
+      "featured": false,
       "practice": [],
       "bookAuthors": [
         {
@@ -620,6 +628,7 @@
       "readwiseCover": "https://images-na.ssl-images-amazon.com/images/I/51r1NMXBHcL._SL2000_.jpg",
       "note": null,
       "publish": true,
+      "featured": false,
       "practice": [],
       "bookAuthors": [
         {
@@ -864,6 +873,7 @@
       "readwiseCover": "https://m.media-amazon.com/images/I/71RM6X99y9L._SL2000_.jpg",
       "note": null,
       "publish": true,
+      "featured": false,
       "practice": [
         "chinese"
       ],
@@ -919,6 +929,7 @@
       "readwiseCover": "https://images-na.ssl-images-amazon.com/images/I/41ASVzWAuBL._SL2000_.jpg",
       "note": null,
       "publish": true,
+      "featured": false,
       "practice": [],
       "bookAuthors": [
         {
@@ -1128,6 +1139,7 @@
       "readwiseCover": "https://images-na.ssl-images-amazon.com/images/I/512SNpLWQ0L._SL2000_.jpg",
       "note": null,
       "publish": true,
+      "featured": false,
       "practice": [],
       "bookAuthors": [
         {
@@ -1169,6 +1181,7 @@
       "readwiseCover": null,
       "note": "The book that made me want to push CSS past the safe defaults. Andy’s case for progressive enhancement over pixel-perfect sameness still shapes how I build.",
       "publish": true,
+      "featured": false,
       "practice": [],
       "bookAuthors": [
         {
@@ -1210,6 +1223,7 @@
       "readwiseCover": "https://images-na.ssl-images-amazon.com/images/I/51IarCM%2BISL._SL2000_.jpg",
       "note": null,
       "publish": true,
+      "featured": false,
       "practice": [],
       "bookAuthors": [
         {
@@ -1258,6 +1272,7 @@
       "readwiseCover": "https://images-na.ssl-images-amazon.com/images/I/511YJc2Z-kL._SL2000_.jpg",
       "note": null,
       "publish": true,
+      "featured": false,
       "practice": [],
       "bookAuthors": [
         {
@@ -1341,6 +1356,7 @@
       "readwiseCover": "https://m.media-amazon.com/images/I/81WGtTIAhxL._SL2000_.jpg",
       "note": null,
       "publish": true,
+      "featured": false,
       "practice": [],
       "bookAuthors": [
         {
@@ -1382,6 +1398,7 @@
       "readwiseCover": "https://m.media-amazon.com/images/I/71tiDoaRG3L._SL2000_.jpg",
       "note": null,
       "publish": true,
+      "featured": false,
       "practice": [],
       "bookAuthors": [
         {
@@ -1423,6 +1440,7 @@
       "readwiseCover": "https://m.media-amazon.com/images/I/51giVQ7063L._SL2000_.jpg",
       "note": null,
       "publish": true,
+      "featured": false,
       "practice": [],
       "bookAuthors": [
         {
@@ -1513,6 +1531,7 @@
       "readwiseCover": "https://images-na.ssl-images-amazon.com/images/I/41c4Imv9-KL._SL2000_.jpg",
       "note": null,
       "publish": true,
+      "featured": false,
       "practice": [
         "guitar"
       ],
@@ -1787,6 +1806,7 @@
       "readwiseCover": "https://m.media-amazon.com/images/I/81ziGajL1SL._SL2000_.jpg",
       "note": null,
       "publish": true,
+      "featured": false,
       "practice": [],
       "bookAuthors": [
         {
@@ -1905,6 +1925,7 @@
       "readwiseCover": "https://m.media-amazon.com/images/I/81Otbznm4+L._SL2000_.jpg",
       "note": null,
       "publish": true,
+      "featured": false,
       "practice": [],
       "bookAuthors": [
         {
@@ -1988,6 +2009,7 @@
       "readwiseCover": "https://m.media-amazon.com/images/I/810Ms7KVyLL._SL2000_.jpg",
       "note": null,
       "publish": true,
+      "featured": false,
       "practice": [],
       "bookAuthors": [
         {
@@ -2048,6 +2070,7 @@
       "readwiseCover": "https://images-na.ssl-images-amazon.com/images/I/41P0vehqsRL._SL2000_.jpg",
       "note": null,
       "publish": true,
+      "featured": false,
       "practice": [],
       "bookAuthors": [
         {
@@ -2243,6 +2266,7 @@
       "readwiseCover": "https://images-na.ssl-images-amazon.com/images/I/51zy6SoQUsL._SL2000_.jpg",
       "note": null,
       "publish": true,
+      "featured": false,
       "practice": [],
       "bookAuthors": [
         {
@@ -2291,6 +2315,7 @@
       "readwiseCover": "https://img3.od-cdn.com/ImageType-100/0111-1/{65896374-34F5-4199-AA0D-7A2769D78EBF}Img100.jpg",
       "note": null,
       "publish": true,
+      "featured": false,
       "practice": [],
       "bookAuthors": [
         {
@@ -2339,6 +2364,7 @@
       "readwiseCover": null,
       "note": "Andy’s newest, on finding a client’s story and creating a unique visual identity. A companion to Art Direction for the Web.",
       "publish": true,
+      "featured": false,
       "practice": [],
       "bookAuthors": [
         {
@@ -2380,6 +2406,7 @@
       "readwiseCover": "https://images-na.ssl-images-amazon.com/images/I/412upv1ojsL._SL2000_.jpg",
       "note": null,
       "publish": true,
+      "featured": false,
       "practice": [],
       "bookAuthors": [
         {
@@ -2428,6 +2455,7 @@
       "readwiseCover": "https://images-na.ssl-images-amazon.com/images/I/41k09w-Q0UL._SL2000_.jpg",
       "note": null,
       "publish": true,
+      "featured": false,
       "practice": [],
       "bookAuthors": [
         {
@@ -2511,6 +2539,7 @@
       "readwiseCover": "https://images-na.ssl-images-amazon.com/images/I/51Joz8lHyuL._SL2000_.jpg",
       "note": null,
       "publish": true,
+      "featured": false,
       "practice": [],
       "bookAuthors": [
         {
@@ -2559,6 +2588,7 @@
       "readwiseCover": "https://m.media-amazon.com/images/I/81EfBp9qruL._SL2000_.jpg",
       "note": null,
       "publish": true,
+      "featured": false,
       "practice": [],
       "bookAuthors": [
         {
@@ -2628,6 +2658,7 @@
       "readwiseCover": "https://m.media-amazon.com/images/I/919NKMSZFWL._SL2000_.jpg",
       "note": null,
       "publish": true,
+      "featured": false,
       "practice": [
         "guitar"
       ],
@@ -2720,6 +2751,7 @@
       "readwiseCover": "https://m.media-amazon.com/images/I/61oi1JPInuL._SL2000_.jpg",
       "note": null,
       "publish": true,
+      "featured": false,
       "practice": [
         "guitar"
       ],
@@ -2763,6 +2795,7 @@
       "readwiseCover": "https://m.media-amazon.com/images/I/71qvbdlEJCL._SL2000_.jpg",
       "note": null,
       "publish": true,
+      "featured": false,
       "practice": [],
       "bookAuthors": [
         {
@@ -2818,6 +2851,7 @@
       "readwiseCover": "https://images-na.ssl-images-amazon.com/images/I/51TjCK2gqIL._SL2000_.jpg",
       "note": null,
       "publish": true,
+      "featured": false,
       "practice": [],
       "bookAuthors": [
         {
@@ -2859,6 +2893,7 @@
       "readwiseCover": "https://m.media-amazon.com/images/I/817ndpxdDzL._SL2000_.jpg",
       "note": null,
       "publish": true,
+      "featured": false,
       "practice": [],
       "bookAuthors": [],
       "shelf": [
@@ -2985,6 +3020,7 @@
       "readwiseCover": "https://m.media-amazon.com/images/I/81yBQThn6GL._SL2000_.jpg",
       "note": null,
       "publish": true,
+      "featured": false,
       "practice": [],
       "bookAuthors": [
         {
@@ -3033,6 +3069,7 @@
       "readwiseCover": "https://m.media-amazon.com/images/I/81XH33W+UYL._SL2000_.jpg",
       "note": null,
       "publish": true,
+      "featured": false,
       "practice": [],
       "bookAuthors": [
         {
@@ -3095,6 +3132,7 @@
       "readwiseCover": "https://m.media-amazon.com/images/I/91E6E-yXJyS._SL2000_.jpg",
       "note": null,
       "publish": true,
+      "featured": false,
       "practice": [],
       "bookAuthors": [
         {
@@ -3143,6 +3181,7 @@
       "readwiseCover": "https://m.media-amazon.com/images/I/91fooyyIkML._SL2000_.jpg",
       "note": null,
       "publish": true,
+      "featured": false,
       "practice": [],
       "bookAuthors": [
         {
@@ -3198,6 +3237,7 @@
       "readwiseCover": "https://m.media-amazon.com/images/I/71XKEchaqUS._SL2000_.jpg",
       "note": null,
       "publish": true,
+      "featured": false,
       "practice": [],
       "bookAuthors": [
         {
@@ -3477,6 +3517,7 @@
       "readwiseCover": "https://m.media-amazon.com/images/I/91ao2t-i2VL._SL2000_.jpg",
       "note": null,
       "publish": true,
+      "featured": false,
       "practice": [],
       "bookAuthors": [
         {
@@ -3588,6 +3629,7 @@
       "readwiseCover": "https://m.media-amazon.com/images/I/61F6yd9G7HL._SL2000_.jpg",
       "note": null,
       "publish": true,
+      "featured": false,
       "practice": [],
       "bookAuthors": [
         {
@@ -3643,6 +3685,7 @@
       "readwiseCover": "https://m.media-amazon.com/images/I/81+91LK+aJL._SL2000_.jpg",
       "note": null,
       "publish": true,
+      "featured": false,
       "practice": [],
       "bookAuthors": [
         {
@@ -3684,6 +3727,7 @@
       "readwiseCover": "https://m.media-amazon.com/images/I/81h4HDrkl5S._SL2000_.jpg",
       "note": null,
       "publish": true,
+      "featured": false,
       "practice": [],
       "bookAuthors": [
         {
@@ -3760,6 +3804,7 @@
       "readwiseCover": "https://images-na.ssl-images-amazon.com/images/I/417n2QvOYZL._SL2000_.jpg",
       "note": null,
       "publish": true,
+      "featured": false,
       "practice": [],
       "bookAuthors": [
         {
@@ -4214,6 +4259,7 @@
       "readwiseCover": "https://images-na.ssl-images-amazon.com/images/I/51mfKXdK6VL._SL2000_.jpg",
       "note": null,
       "publish": true,
+      "featured": false,
       "practice": [],
       "bookAuthors": [
         {
@@ -4269,6 +4315,7 @@
       "readwiseCover": "https://images-na.ssl-images-amazon.com/images/I/51Uy%2B9b7mUL._SL2000_.jpg",
       "note": null,
       "publish": true,
+      "featured": false,
       "practice": [],
       "bookAuthors": [
         {
@@ -4380,6 +4427,7 @@
       "readwiseCover": "https://images-na.ssl-images-amazon.com/images/I/51i2ArdhBBL._SL2000_.jpg",
       "note": null,
       "publish": true,
+      "featured": false,
       "practice": [],
       "bookAuthors": [
         {
@@ -4477,6 +4525,7 @@
       "readwiseCover": "https://images-na.ssl-images-amazon.com/images/I/51pTcauIGJL._SL2000_.jpg",
       "note": null,
       "publish": true,
+      "featured": false,
       "practice": [],
       "bookAuthors": [
         {
@@ -4532,6 +4581,7 @@
       "readwiseCover": "https://m.media-amazon.com/images/I/81m--vdSO3L._SL2000_.jpg",
       "note": null,
       "publish": true,
+      "featured": false,
       "practice": [],
       "bookAuthors": [],
       "shelf": [
@@ -4574,6 +4624,7 @@
       "readwiseCover": null,
       "note": "Richard Rutter’s handbook for responsive type on the web, free to read online. Close to hand whenever I set type for a site, this one included.",
       "publish": true,
+      "featured": false,
       "practice": [],
       "bookAuthors": [
         {

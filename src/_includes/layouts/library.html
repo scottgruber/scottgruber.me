@@ -59,6 +59,24 @@
 </section>
 {% endif %}
 
+{% if library.featured.length and view != "authors" and view != "years" %}
+<section class="layout" data-layout="notebook" aria-labelledby="library-favorites">
+<div class="margin-note"><p>The ones I’d hand you first</p></div>
+<div class="wide">
+<h2 class="running-head" id="library-favorites"><span>Favorites</span><span class="data">{{ library.featured.length }}</span></h2>
+<ul class="items-favorites" role="list">
+{% for book in library.featured %}
+<li class="item-favorite">
+{% if book.cover %}<a class="item-favorite-cover" href="/library/{{ book.slug }}/" tabindex="-1" aria-hidden="true">{% cover book.cover, "(min-width: 48em) 9rem, 40vw", "", book.slug %}</a>{% endif %}
+<h3><a href="/library/{{ book.slug }}/">{{ book.title }}</a></h3>
+{% if book.author %}<p class="item-favorite-author">{{ book.author }}</p>{% endif %}
+</li>
+{% endfor %}
+</ul>
+</div>
+</section>
+{% endif %}
+
 {% for shelf in groups %}
 {% set shelfKey = shelf.key or shelf.slug %}
 <section class="layout" data-layout="notebook" aria-labelledby="{{ idPrefix }}-{{ shelfKey }}">

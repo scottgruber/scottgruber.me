@@ -79,6 +79,43 @@ line-height: 1.5; }
 color: var(--color-text-muted);
 font-size: var(--font-size-s); }
 
+/* Favorites: the books Scott would hand you first */
+
+.items-favorites {
+display: grid;
+gap: var(--spacing-l) var(--grid-column-gap);
+grid-template-columns: repeat(auto-fill, minmax(min(9rem, 40%), 1fr));
+list-style: none;
+margin: 0;
+padding: 0; }
+
+.items-favorites > li::before { content: none; }
+
+.item-favorite { min-inline-size: 0; }
+
+.item-favorite-cover img {
+block-size: auto;
+box-shadow: 6px 6px 0 color-mix(in srgb, var(--accent, var(--indigo)) 18%, transparent);
+display: block;
+inline-size: 100%;
+margin-block-end: var(--spacing-r); }
+
+.item-favorite h3 {
+font-size: var(--font-size-m);
+line-height: 1.25;
+margin: 0; }
+
+.item-favorite h3 a { color: var(--ink); }
+
+.item-favorite-author {
+color: var(--color-text-muted);
+font-family: var(--font-family-alt);
+font-size: var(--font-size-s);
+font-stretch: var(--font-stretch-condensed);
+font-weight: 600;
+letter-spacing: .03em;
+margin-block-start: var(--spacing-xs); }
+
 /* Shelves: books as spines. Thickness follows the number of highlights. */
 
 .items-spines {

@@ -28,9 +28,16 @@ class ImportController extends Controller
     /** For libby: report what would change, save nothing. */
     public bool $dryRun = false;
 
+    /** For shelf-suggestions: make each book match the CSV, not just fill empty shelves. */
+    public bool $replace = false;
+
     public function options($actionID): array
     {
-        return [...parent::options($actionID), ...(in_array($actionID, ['libby', 'shelf-suggestions'], true) ? ['dryRun'] : [])];
+        return [...parent::options($actionID), ...match ($actionID) {
+            'libby' => ['dryRun'],
+            'shelf-suggestions' => ['dryRun', 'replace'],
+            default => [],
+        }];
     }
 
     /** As SHELVES and SHELF_ALIASES were in src/_data/library.js. */
@@ -316,43 +323,97 @@ class ImportController extends Controller
     }
 
     /**
-     * Sets shelves from a reviewed CSV in import/ (columns slug and shelf;
-     * the rest are for reading). Only books with no shelf yet are changed;
-     * rows whose shelf is empty or “other” are skipped.
+     * Applies a reviewed CSV in import/ to books' topics, practice and
+     * switches. Columns: slug, shelf (a shelf slug or alias, or “other” for
+     * none), practice (“chinese”, “guitar”, both separated by a space, or
+     * blank), published and featured (“yes” or blank); the other columns are
+     * for reading. A column that's missing is left alone.
      *
-     *   php craft notebook/import/shelf-suggestions shelf-suggestions.csv --dry-run
+     * Without --replace, only books with no shelf get one, and practice,
+     * published and featured are only switched on, never off. With
+     * --replace, each book is made to match its row: “other” clears the
+     * shelf, and a blank practice, published or featured clears it.
+     * Changes are listed, and --dry-run saves nothing.
+     *
+     *   php craft notebook/import/shelf-suggestions shelf-suggestions.csv --replace --dry-run
      */
     public function actionShelfSuggestions(string $file): int
     {
-        $set = $kept = $skipped = 0;
-        $unknown = [];
+        $changed = $same = 0;
+        $problems = [];
         foreach ($this->csv($file) as $row) {
+            $slug = trim($row['slug'] ?? '');
+            $book = Entry::find()->section('books')->status(null)->slug($slug)->one();
+            if (!$book) {
+                $problems[] = "No book with the slug “{$slug}”";
+                continue;
+            }
+
+            // Shelf
             $name = strtolower(trim($row['shelf'] ?? ''));
-            if ($name === '' || $name === 'other') {
-                $skipped++;
+            $current = $book->getFieldValue('shelf')->status(null)->one();
+            $target = $current;
+            if ($name === 'other') {
+                $this->replace && $target = null;
+            } elseif ($name !== '') {
+                $shelf = Library::shelfFor($name);
+                if (!$shelf) {
+                    $problems[] = "{$slug}: no shelf called “{$name}”";
+                    continue;
+                }
+                ($this->replace || !$current) && $target = $shelf;
+            }
+
+            // Practice
+            $currentPractice = array_map(fn($o) => $o->value, iterator_to_array($book->getFieldValue('practice')));
+            $wanted = array_values(array_intersect(['chinese', 'guitar'], preg_split('/[\s,]+/', strtolower(trim($row['practice'] ?? '')), -1, PREG_SPLIT_NO_EMPTY)));
+            $unknown = array_diff(preg_split('/[\s,]+/', strtolower(trim($row['practice'] ?? '')), -1, PREG_SPLIT_NO_EMPTY), ['chinese', 'guitar']);
+            if ($unknown) {
+                $problems[] = "{$slug}: unknown practice “" . implode(' ', $unknown) . '”';
+            }
+            $targetPractice = $this->replace ? $wanted : array_values(array_unique([...$currentPractice, ...$wanted]));
+            sort($targetPractice);
+            $sortedCurrent = $currentPractice;
+            sort($sortedCurrent);
+
+            // Published and featured switches
+            $switches = [];
+            foreach (['published' => 'publish', 'featured' => 'featured'] as $column => $handle) {
+                if (!array_key_exists($column, $row)) {
+                    continue;
+                }
+                $on = in_array(strtolower(trim($row[$column])), ['yes', 'y', 'x', 'true', '1'], true);
+                $was = (bool)$book->getFieldValue($handle);
+                $want = $this->replace ? $on : ($was || $on);
+                if ($want !== $was) {
+                    $switches[$handle] = $want;
+                }
+            }
+
+            $shelfChanged = ($current?->id) !== ($target?->id);
+            $practiceChanged = $targetPractice !== $sortedCurrent;
+            if (!$shelfChanged && !$practiceChanged && !$switches) {
+                $same++;
                 continue;
             }
-            $book = Entry::find()->section('books')->status(null)->slug(trim($row['slug'] ?? ''))->one();
-            $shelf = Library::shelfFor($name);
-            if (!$book || !$shelf) {
-                $unknown[] = ($row['slug'] ?? '?') . " ($name)";
-                continue;
+            $changed++;
+            $what = [];
+            $shelfChanged && $what[] = ($current?->slug ?? 'other') . ' → ' . ($target?->slug ?? 'other');
+            $practiceChanged && $what[] = 'practice ' . (implode(' ', $sortedCurrent) ?: 'none') . ' → ' . (implode(' ', $targetPractice) ?: 'none');
+            foreach ($switches as $handle => $on) {
+                $what[] = ($handle === 'publish' ? 'published' : $handle) . ($on ? ' on' : ' off');
             }
-            if ($book->getFieldValue('shelf')->ids()) {
-                $kept++;
-                continue;
-            }
-            $set++;
+            $this->stdout("  {$book->title}: " . implode('; ', $what) . "\n");
             if (!$this->dryRun) {
-                $book->setFieldValue('shelf', [$shelf->id]);
+                $book->setFieldValues(['shelf' => $target ? [$target->id] : [], 'practice' => $targetPractice, ...$switches]);
                 Craft::$app->getElements()->saveElement($book) || $this->stderr("Not saved: {$book->title}\n", Console::FG_RED);
             }
         }
-        $this->stdout(($this->dryRun ? 'Would set' : 'Set') . " $set shelves; $kept books already had one; $skipped rows left as other.\n", Console::FG_GREEN);
-        foreach ($unknown as $u) {
-            $this->stdout("  Unknown book or shelf: $u\n", Console::FG_YELLOW);
+        $this->stdout(($this->dryRun ? 'Would change' : 'Changed') . " $changed books; $same already match" . ($this->replace ? '' : ' or were left alone (no --replace)') . ".\n", Console::FG_GREEN);
+        foreach ($problems as $problem) {
+            $this->stdout("  $problem\n", Console::FG_YELLOW);
         }
-        return ExitCode::OK;
+        return $problems ? ExitCode::DATAERR : ExitCode::OK;
     }
 
     /** Whether a book shares an author name (3+ letters) with an author string; true if either has none. */
