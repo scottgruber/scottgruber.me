@@ -82,7 +82,7 @@ async function coverImage(src, sizes = "7rem", className = "", name = "") {
     });
     return Image.generateHTML(metadata, {
       alt: "",
-      class: className || undefined,
+      ...(className ? { class: className } : {}),
       decoding: "async",
       loading: "lazy",
       sizes
