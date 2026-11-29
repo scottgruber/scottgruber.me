@@ -95,7 +95,7 @@ class SyncController extends Controller
             }
 
             $readwiseId = (string)$item['user_book_id'];
-            $title = trim(preg_replace('/\s+/', ' ', $item['readable_title'] ?: $item['title']));
+            $title = trim(preg_replace('/\s+/', ' ', html_entity_decode($item['readable_title'] ?: $item['title'], ENT_QUOTES | ENT_HTML5)));
             $slug = Library::slug($title);
 
             $entry = Entry::find()->section('books')->status(null)->readwiseId($readwiseId)->one();

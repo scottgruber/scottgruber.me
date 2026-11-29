@@ -1,4 +1,4 @@
-dateModified: 1795960984
+dateModified: 1795964243
 email:
   fromEmail: scott@sg-notebook-cms.ddev.site
   fromName: 'Scott Gruber notebook'
@@ -38,6 +38,7 @@ meta:
     0f1c77e8-591c-4b97-86a3-03c9987e33a8: Quote # Quote
     1bbdb93b-3014-4770-94b5-094df5b85aaa: Book # Book
     1ce2fef6-ea1f-4c31-aef0-748e3c66fc42: Books # Books
+    2a71e7e2-b34a-4ecf-b2e1-4671df6f259e: Practice # Practice
     2b36bfb7-49ef-467b-b894-0e727f8e2dd1: Covers # Covers
     2bd9a06a-7196-4f09-bad7-b58682d3ef3b: Cover # Cover
     2c9b3fe3-810f-430d-9dd1-07fb7045e0ef: Spacer # Spacer

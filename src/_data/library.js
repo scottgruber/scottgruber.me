@@ -38,7 +38,7 @@ const QUERY = `{
   books: entries(section: "books", orderBy: "title") {
     slug title
     ... on book_Entry {
-      readwiseId isbn shelfOrder readingStatus readYear readwiseCover note publish
+      readwiseId isbn shelfOrder readingStatus readYear readwiseCover note publish practice
       bookAuthors { slug title ... on author_Entry { sortName } }
       shelf { slug }
       cover { path }
@@ -48,6 +48,12 @@ const QUERY = `{
     }
   }
 }`;
+
+// LIBRARY_PREVIEW=read shows every book with a Year read, published or not,
+// to test the site with a bigger library. It needs Craft running and never
+// writes the snapshot, so nothing unpublished reaches git.
+const PREVIEW_READ = process.env.LIBRARY_PREVIEW === "read";
+const shown = (book) => book.publish || (PREVIEW_READ && Boolean(book.readYear));
 
 // Books with no shelf, and the label for them
 const OTHER_SHELF = { key: "other", label: "Other reading", zh: "雜" };
@@ -61,7 +67,11 @@ async function fetchCraft() {
   const json = await response.json();
   if (!response.ok || json.errors) throw new Error(json.message || JSON.stringify(json.errors));
   // Only what the site shows goes into the committed snapshot
-  json.data.books = json.data.books.filter((book) => book.publish);
+  json.data.books = json.data.books.filter(shown);
+  if (PREVIEW_READ) {
+    console.warn(`[library] Preview: ${json.data.books.length} books with Publish on or a Year read. Snapshot not saved.`);
+    return json.data;
+  }
   const text = `${JSON.stringify(json.data, null, 2)}\n`;
   let current = "";
   try { current = fs.readFileSync(SNAPSHOT, "utf8"); } catch (error) { /* none yet */ }
@@ -103,6 +113,7 @@ function fromCraft(entry) {
     reading: entry.readingStatus === "reading",
     finished: entry.readingStatus === "finished",
     readYear: Number(entry.readYear) || null,
+    practice: entry.practice || [],
     note: entry.note || "",
     highlights,
     // Not linked to Readwise: a book from the shelf at home
@@ -144,6 +155,7 @@ function shapeSample({ title, author, category, cover, sourceUrl, highlights }) 
     reading: false,
     finished: false,
     readYear: null,
+    practice: [],
     note: "",
     highlights: highlights.slice().sort((a, b) => (a.locationNumber ?? 0) - (b.locationNumber ?? 0)),
     fromShelf: false,
@@ -234,6 +246,7 @@ module.exports = async function () {
       data = await fetchCraft();
       source = "craft";
     } catch (error) {
+      if (PREVIEW_READ) throw new Error(`[library] LIBRARY_PREVIEW needs Craft running (${error.message}).`);
       console.warn(`[library] Craft unavailable (${error.message}). Using snapshots/craft-library.json.`);
     }
   }
@@ -242,7 +255,7 @@ module.exports = async function () {
   let books = [];
   let shelfList = [];
   if (data) {
-    books = data.books.filter((book) => book.publish !== false).map(fromCraft);
+    books = data.books.filter(shown).map(fromCraft);
     shelfList = data.shelves.map((shelf) => ({ key: shelf.slug, label: shelf.title, zh: shelf.zh || "", intro: shelf.intro || "" }));
   } else if (!IS_PRODUCTION) {
     books = readSamples();
@@ -291,10 +304,14 @@ module.exports = async function () {
 
   if (source !== "craft") console.log(`[library] ${books.length} book(s) from ${source}.`);
 
+  // Books ticked for /practice/chinese/ and /practice/guitar/, by title
+  const practice = Object.fromEntries(["chinese", "guitar"].map((key) => [key, books.filter((book) => book.practice.includes(key)).sort(byTitle)]));
+
   return {
     source,
     books,
     reading: books.filter((book) => book.reading),
+    practice,
     shelves,
     authors,
     years,

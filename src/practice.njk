@@ -5,8 +5,8 @@ metaDesc: Scott Gruber’s practice logs for learning Chinese and playing guitar
 permalink: /practice/
 pageStylesheet: practice
 ---
-{% set chinaShelf = library.shelves | findBy("key", "china") %}
-{% set musicShelf = library.shelves | findBy("key", "music") %}
+{% set chineseBooks = library.practice.chinese %}
+{% set guitarBooks = library.practice.guitar %}
 
 <div class="layout" data-layout="notebook">
 <div class="margin-note">
@@ -28,13 +28,13 @@ pageStylesheet: practice
 <a class="item-practice item-practice-chinese" href="/practice/chinese/">
 <span class="tianzige practice-tianzige" lang="zh-Hant" aria-hidden="true"><span>中</span><span>文</span></span>
 <h2 class="item-practice-title">Chinese</h2>
-<span class="item-practice-meta">Poems, the zodiac, my wife’s memoir site and a ride around Taiwan{% if chinaShelf %} · <span class="data">{{ chinaShelf.books.length }}</span> books{% endif %}</span>
+<span class="item-practice-meta">Poems, the zodiac, my wife’s memoir site and a ride around Taiwan{% if chineseBooks.length %} · <span class="data">{{ chineseBooks.length }}</span> books{% endif %}</span>
 </a>
 
 <a class="item-practice item-practice-guitar" href="/practice/guitar/">
 <span class="practice-tab" aria-hidden="true"></span>
 <h2 class="item-practice-title">Guitar</h2>
-<span class="item-practice-meta">Classical guitar, with two teachers online{% if musicShelf %} · <span class="data">{{ musicShelf.books.length }}</span> books{% endif %}</span>
+<span class="item-practice-meta">Classical guitar, with two teachers online{% if guitarBooks.length %} · <span class="data">{{ guitarBooks.length }}</span> books{% endif %}</span>
 </a>
 
 </div>

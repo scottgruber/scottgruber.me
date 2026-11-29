@@ -30,7 +30,7 @@ class ImportController extends Controller
 
     public function options($actionID): array
     {
-        return [...parent::options($actionID), ...($actionID === 'libby' ? ['dryRun'] : [])];
+        return [...parent::options($actionID), ...(in_array($actionID, ['libby', 'shelf-suggestions'], true) ? ['dryRun'] : [])];
     }
 
     /** As SHELVES and SHELF_ALIASES were in src/_data/library.js. */
@@ -233,6 +233,8 @@ class ImportController extends Controller
             if (($loan['cover']['format'] ?? '') === 'magazine' || empty($loan['title']['text'])) {
                 continue;
             }
+            $loan['title']['text'] = html_entity_decode($loan['title']['text'], ENT_QUOTES | ENT_HTML5);
+            $loan['author'] = html_entity_decode((string)($loan['author'] ?? ''), ENT_QUOTES | ENT_HTML5);
             $key = $this->shortKey($loan['title']['text']);
             $year = (int)(new \DateTime('@' . intdiv((int)$loan['timestamp'], 1000)))->setTimezone($la)->format('Y');
             $t = $titles[$key] ?? ['year' => 0, 'isbn' => ''];
@@ -309,6 +311,46 @@ class ImportController extends Controller
         $this->stdout(count($titles) . " Libby titles. $verb $created new books (unpublished); " . ($this->dryRun ? 'would update' : 'updated') . " $updated already in Craft.\n", Console::FG_GREEN);
         foreach ($ambiguous as $title) {
             $this->stdout("  More than one book could be “{$title}”. Left alone.\n", Console::FG_YELLOW);
+        }
+        return ExitCode::OK;
+    }
+
+    /**
+     * Sets shelves from a reviewed CSV in import/ (columns slug and shelf;
+     * the rest are for reading). Only books with no shelf yet are changed;
+     * rows whose shelf is empty or “other” are skipped.
+     *
+     *   php craft notebook/import/shelf-suggestions shelf-suggestions.csv --dry-run
+     */
+    public function actionShelfSuggestions(string $file): int
+    {
+        $set = $kept = $skipped = 0;
+        $unknown = [];
+        foreach ($this->csv($file) as $row) {
+            $name = strtolower(trim($row['shelf'] ?? ''));
+            if ($name === '' || $name === 'other') {
+                $skipped++;
+                continue;
+            }
+            $book = Entry::find()->section('books')->status(null)->slug(trim($row['slug'] ?? ''))->one();
+            $shelf = Library::shelfFor($name);
+            if (!$book || !$shelf) {
+                $unknown[] = ($row['slug'] ?? '?') . " ($name)";
+                continue;
+            }
+            if ($book->getFieldValue('shelf')->ids()) {
+                $kept++;
+                continue;
+            }
+            $set++;
+            if (!$this->dryRun) {
+                $book->setFieldValue('shelf', [$shelf->id]);
+                Craft::$app->getElements()->saveElement($book) || $this->stderr("Not saved: {$book->title}\n", Console::FG_RED);
+            }
+        }
+        $this->stdout(($this->dryRun ? 'Would set' : 'Set') . " $set shelves; $kept books already had one; $skipped rows left as other.\n", Console::FG_GREEN);
+        foreach ($unknown as $u) {
+            $this->stdout("  Unknown book or shelf: $u\n", Console::FG_YELLOW);
         }
         return ExitCode::OK;
     }

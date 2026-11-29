@@ -75,6 +75,23 @@ fieldLayouts:
             editCondition: null
             elementCondition: null
             elementEditCondition: null
+            fieldUid: 2a71e7e2-b34a-4ecf-b2e1-4671df6f259e # Practice
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 02b6b195-d2bd-4f2c-97c7-e65fcd2f216a
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
             fieldUid: 4dbf7be4-e449-4690-834a-cd7c35fd72d9 # Shelf order
             handle: null
             instructions: null

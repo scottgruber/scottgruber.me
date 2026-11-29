@@ -47,6 +47,7 @@ Personal site on Eleventy 3, built from Andy Clarke's "Eleventy in a Box" boiler
 
 ## Library (Craft + Readwise)
 
+- Topics (Shelves, in order): History, China and Taiwan, Languages (all language learning, Chinese included), Ideas and politics, Science and nature, Design and code (programming and art too), Music and guitar, Cycling, sport and health, Food and wine, Fiction and thrillers, Articles. Books with none show as “Other reading”.
 - Sections: **Shelves** (Structure; drag order is shelf order on `/library/`; each has aliases), **Authors** (Channel, with a sort name), **Books** (Channel). A book links one shelf and its authors.
 - `notebook/sync/readwise` copies every Readwise book into Books (articles only when tagged `publish`), keyed by `readwiseId`. Highlights and the Readwise cover URL are refreshed every run; everything else (title, authors, shelf, status, order, note, year, publish) is filled once and is Scott's after that. A new book starts with Publish on only if it's tagged `publish` in Readwise; Craft holds the whole reading record and the site shows only published books. A new book whose title slug is taken gets the author added (`the-spanish-civil-war-helen-graham`).
 - `notebook/import/libby <file>` adds Libby loans from a timeline export in `cms/import/libby/` (gitignored: it's a full loan history). Titles match by ISBN, or else by the title before any subtitle plus an author name in common. A match gets its ISBN and a later Year read; anything else becomes an unpublished, unlinked book with its Libby cover. `--dry-run` reports without saving. Magazines are skipped.
@@ -59,7 +60,7 @@ Personal site on Eleventy 3, built from Andy Clarke's "Eleventy in a Box" boiler
 
 ## Practice
 
-- `/practice/`, `/practice/chinese/` and `/practice/guitar/` list books from the library's `china` and `music` shelves automatically.
+- `/practice/`, `/practice/chinese/` and `/practice/guitar/` list published books ticked in the book's **Practice** field in Craft (Chinese, Guitar), as `library.practice.chinese` and `.guitar`.
 - Resources and communities come from `src/_data/practice-resources.csv` (columns: practice, type, name, url, note; practice is `chinese` or `guitar`). The section stays hidden until the file has rows.
 
 ## Writing

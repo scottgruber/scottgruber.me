@@ -14,9 +14,9 @@ pageStylesheet: practice
 <header class="opener practice-opener guitar-opener">
 <h1 class="opener-title">Guitar</h1>
 <div class="practice-tab practice-tab-large" aria-hidden="true"></div>
-<p class="opener-lede">I’m learning classical guitar from two teachers online, and from the books on my music shelf.</p>
+<p class="opener-lede">I’m learning classical guitar from two teachers online, and from these books.</p>
 </header>
 </div>
 
 {% set practiceKey = "guitar" %}{% include "partials/practice-resources.html" %}
-{% set shelfKey = "music" %}{% include "partials/practice-books.html" %}
+{% set shelfKey = "music" %}{% set practiceKey = "guitar" %}{% include "partials/practice-books.html" %}

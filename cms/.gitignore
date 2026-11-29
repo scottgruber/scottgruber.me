@@ -15,3 +15,5 @@
 /web/uploads/readwise-covers
 # Libby loan history: personal, never commit
 /import/libby/
+# Shelf suggestions list unpublished reading: never commit
+/import/shelf-suggestions.csv

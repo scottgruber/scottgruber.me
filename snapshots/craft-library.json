@@ -13,21 +13,27 @@
       "intro": null
     },
     {
+      "slug": "languages",
+      "title": "Languages",
+      "zh": "語言",
+      "intro": null
+    },
+    {
       "slug": "ideas",
       "title": "Ideas and politics",
       "zh": "思想",
       "intro": null
     },
     {
-      "slug": "nature",
-      "title": "Nature and climate",
-      "zh": "自然",
+      "slug": "science",
+      "title": "Science and nature",
+      "zh": "科學與自然",
       "intro": null
     },
     {
       "slug": "design",
-      "title": "Design and the web",
-      "zh": "設計",
+      "title": "Design and code",
+      "zh": "設計與程式",
       "intro": null
     },
     {
@@ -38,8 +44,14 @@
     },
     {
       "slug": "cycling",
-      "title": "Cycling and sport",
-      "zh": "單車",
+      "title": "Cycling, sport and health",
+      "zh": "單車、運動與健康",
+      "intro": null
+    },
+    {
+      "slug": "food",
+      "title": "Food and wine",
+      "zh": "飲食",
       "intro": null
     },
     {
@@ -67,6 +79,7 @@
       "readwiseCover": "https://images-na.ssl-images-amazon.com/images/I/41iljxofIXL._SL2000_.jpg",
       "note": null,
       "publish": true,
+      "practice": [],
       "bookAuthors": [
         {
           "slug": "jane-gross",
@@ -131,6 +144,7 @@
       "readwiseCover": "https://m.media-amazon.com/images/I/91yRzlPpi4L._SL2000_.jpg",
       "note": null,
       "publish": true,
+      "practice": [],
       "bookAuthors": [
         {
           "slug": "jonathan-clements",
@@ -185,6 +199,7 @@
       "readwiseCover": "https://images-na.ssl-images-amazon.com/images/I/51G2Wr9XL%2BL._SL2000_.jpg",
       "note": null,
       "publish": true,
+      "practice": [],
       "bookAuthors": [
         {
           "slug": "robert-harris",
@@ -239,6 +254,7 @@
       "readwiseCover": null,
       "note": null,
       "publish": true,
+      "practice": [],
       "bookAuthors": [
         {
           "slug": "andy-clarke",
@@ -279,6 +295,7 @@
       "readwiseCover": "https://images-na.ssl-images-amazon.com/images/I/51CW0FHDtmL._SL2000_.jpg",
       "note": null,
       "publish": true,
+      "practice": [],
       "bookAuthors": [
         {
           "slug": "timothy-snyder",
@@ -375,6 +392,7 @@
       "readwiseCover": "https://m.media-amazon.com/images/I/91rFpnwVTEL._SL2000_.jpg",
       "note": null,
       "publish": true,
+      "practice": [],
       "bookAuthors": [
         {
           "slug": "michael-livingston",
@@ -382,7 +400,11 @@
           "sortName": "Livingston, Michael"
         }
       ],
-      "shelf": [],
+      "shelf": [
+        {
+          "slug": "history"
+        }
+      ],
       "cover": [],
       "readwiseCoverImage": [
         {
@@ -418,6 +440,7 @@
       "readwiseCover": "https://m.media-amazon.com/images/I/61-on8htcFL._SL2000_.jpg",
       "note": null,
       "publish": true,
+      "practice": [],
       "bookAuthors": [
         {
           "slug": "susan-neiman",
@@ -549,6 +572,7 @@
       "readwiseCover": "https://images-na.ssl-images-amazon.com/images/I/51l5xnISOxL._SL2000_.jpg",
       "note": null,
       "publish": true,
+      "practice": [],
       "bookAuthors": [
         {
           "slug": "robert-harris",
@@ -556,7 +580,11 @@
           "sortName": "Harris, Robert"
         }
       ],
-      "shelf": [],
+      "shelf": [
+        {
+          "slug": "fiction"
+        }
+      ],
       "cover": [],
       "readwiseCoverImage": [
         {
@@ -592,6 +620,7 @@
       "readwiseCover": "https://images-na.ssl-images-amazon.com/images/I/51r1NMXBHcL._SL2000_.jpg",
       "note": null,
       "publish": true,
+      "practice": [],
       "bookAuthors": [
         {
           "slug": "lea-verou",
@@ -835,6 +864,9 @@
       "readwiseCover": "https://m.media-amazon.com/images/I/71RM6X99y9L._SL2000_.jpg",
       "note": null,
       "publish": true,
+      "practice": [
+        "chinese"
+      ],
       "bookAuthors": [
         {
           "slug": "vivian-ling",
@@ -849,7 +881,7 @@
       ],
       "shelf": [
         {
-          "slug": "china"
+          "slug": "languages"
         }
       ],
       "cover": [],
@@ -887,6 +919,7 @@
       "readwiseCover": "https://images-na.ssl-images-amazon.com/images/I/41ASVzWAuBL._SL2000_.jpg",
       "note": null,
       "publish": true,
+      "practice": [],
       "bookAuthors": [
         {
           "slug": "karen-armstrong",
@@ -1095,6 +1128,7 @@
       "readwiseCover": "https://images-na.ssl-images-amazon.com/images/I/512SNpLWQ0L._SL2000_.jpg",
       "note": null,
       "publish": true,
+      "practice": [],
       "bookAuthors": [
         {
           "slug": "rana-mitter",
@@ -1135,6 +1169,7 @@
       "readwiseCover": null,
       "note": "The book that made me want to push CSS past the safe defaults. Andy’s case for progressive enhancement over pixel-perfect sameness still shapes how I build.",
       "publish": true,
+      "practice": [],
       "bookAuthors": [
         {
           "slug": "andy-clarke",
@@ -1175,6 +1210,7 @@
       "readwiseCover": "https://images-na.ssl-images-amazon.com/images/I/51IarCM%2BISL._SL2000_.jpg",
       "note": null,
       "publish": true,
+      "practice": [],
       "bookAuthors": [
         {
           "slug": "louise-penny",
@@ -1182,7 +1218,11 @@
           "sortName": "Penny, Louise"
         }
       ],
-      "shelf": [],
+      "shelf": [
+        {
+          "slug": "fiction"
+        }
+      ],
       "cover": [],
       "readwiseCoverImage": [
         {
@@ -1218,6 +1258,7 @@
       "readwiseCover": "https://images-na.ssl-images-amazon.com/images/I/511YJc2Z-kL._SL2000_.jpg",
       "note": null,
       "publish": true,
+      "practice": [],
       "bookAuthors": [
         {
           "slug": "stephen-r-platt",
@@ -1300,6 +1341,7 @@
       "readwiseCover": "https://m.media-amazon.com/images/I/81WGtTIAhxL._SL2000_.jpg",
       "note": null,
       "publish": true,
+      "practice": [],
       "bookAuthors": [
         {
           "slug": "jing-tsu",
@@ -1340,6 +1382,7 @@
       "readwiseCover": "https://m.media-amazon.com/images/I/71tiDoaRG3L._SL2000_.jpg",
       "note": null,
       "publish": true,
+      "practice": [],
       "bookAuthors": [
         {
           "slug": "dan-jones",
@@ -1347,7 +1390,11 @@
           "sortName": "Jones, Dan"
         }
       ],
-      "shelf": [],
+      "shelf": [
+        {
+          "slug": "history"
+        }
+      ],
       "cover": [],
       "readwiseCoverImage": [
         {
@@ -1376,6 +1423,7 @@
       "readwiseCover": "https://m.media-amazon.com/images/I/51giVQ7063L._SL2000_.jpg",
       "note": null,
       "publish": true,
+      "practice": [],
       "bookAuthors": [
         {
           "slug": "alice-feiring",
@@ -1383,7 +1431,11 @@
           "sortName": "Feiring, Alice"
         }
       ],
-      "shelf": [],
+      "shelf": [
+        {
+          "slug": "food"
+        }
+      ],
       "cover": [],
       "readwiseCoverImage": [
         {
@@ -1461,6 +1513,9 @@
       "readwiseCover": "https://images-na.ssl-images-amazon.com/images/I/41c4Imv9-KL._SL2000_.jpg",
       "note": null,
       "publish": true,
+      "practice": [
+        "guitar"
+      ],
       "bookAuthors": [
         {
           "slug": "david-leisner",
@@ -1732,6 +1787,7 @@
       "readwiseCover": "https://m.media-amazon.com/images/I/81ziGajL1SL._SL2000_.jpg",
       "note": null,
       "publish": true,
+      "practice": [],
       "bookAuthors": [
         {
           "slug": "david-chaffetz",
@@ -1849,6 +1905,7 @@
       "readwiseCover": "https://m.media-amazon.com/images/I/81Otbznm4+L._SL2000_.jpg",
       "note": null,
       "publish": true,
+      "practice": [],
       "bookAuthors": [
         {
           "slug": "jonathan-clements",
@@ -1931,6 +1988,7 @@
       "readwiseCover": "https://m.media-amazon.com/images/I/810Ms7KVyLL._SL2000_.jpg",
       "note": null,
       "publish": true,
+      "practice": [],
       "bookAuthors": [
         {
           "slug": "wu-wu-he",
@@ -1990,6 +2048,7 @@
       "readwiseCover": "https://images-na.ssl-images-amazon.com/images/I/41P0vehqsRL._SL2000_.jpg",
       "note": null,
       "publish": true,
+      "practice": [],
       "bookAuthors": [
         {
           "slug": "mike-monteiro",
@@ -2184,6 +2243,7 @@
       "readwiseCover": "https://images-na.ssl-images-amazon.com/images/I/51zy6SoQUsL._SL2000_.jpg",
       "note": null,
       "publish": true,
+      "practice": [],
       "bookAuthors": [
         {
           "slug": "james-c-scott",
@@ -2231,6 +2291,7 @@
       "readwiseCover": "https://img3.od-cdn.com/ImageType-100/0111-1/{65896374-34F5-4199-AA0D-7A2769D78EBF}Img100.jpg",
       "note": null,
       "publish": true,
+      "practice": [],
       "bookAuthors": [
         {
           "slug": "david-allen-sibley",
@@ -2240,7 +2301,7 @@
       ],
       "shelf": [
         {
-          "slug": "nature"
+          "slug": "science"
         }
       ],
       "cover": [],
@@ -2278,6 +2339,7 @@
       "readwiseCover": null,
       "note": "Andy’s newest, on finding a client’s story and creating a unique visual identity. A companion to Art Direction for the Web.",
       "publish": true,
+      "practice": [],
       "bookAuthors": [
         {
           "slug": "andy-clarke",
@@ -2318,6 +2380,7 @@
       "readwiseCover": "https://images-na.ssl-images-amazon.com/images/I/412upv1ojsL._SL2000_.jpg",
       "note": null,
       "publish": true,
+      "practice": [],
       "bookAuthors": [
         {
           "slug": "annie-jacobsen",
@@ -2325,7 +2388,11 @@
           "sortName": "Jacobsen, Annie"
         }
       ],
-      "shelf": [],
+      "shelf": [
+        {
+          "slug": "history"
+        }
+      ],
       "cover": [],
       "readwiseCoverImage": [
         {
@@ -2361,6 +2428,7 @@
       "readwiseCover": "https://images-na.ssl-images-amazon.com/images/I/41k09w-Q0UL._SL2000_.jpg",
       "note": null,
       "publish": true,
+      "practice": [],
       "bookAuthors": [
         {
           "slug": "ha-jin",
@@ -2368,7 +2436,11 @@
           "sortName": "Jin, Ha"
         }
       ],
-      "shelf": [],
+      "shelf": [
+        {
+          "slug": "china"
+        }
+      ],
       "cover": [],
       "readwiseCoverImage": [
         {
@@ -2439,6 +2511,7 @@
       "readwiseCover": "https://images-na.ssl-images-amazon.com/images/I/51Joz8lHyuL._SL2000_.jpg",
       "note": null,
       "publish": true,
+      "practice": [],
       "bookAuthors": [
         {
           "slug": "louise-penny",
@@ -2446,7 +2519,11 @@
           "sortName": "Penny, Louise"
         }
       ],
-      "shelf": [],
+      "shelf": [
+        {
+          "slug": "fiction"
+        }
+      ],
       "cover": [],
       "readwiseCoverImage": [
         {
@@ -2482,6 +2559,7 @@
       "readwiseCover": "https://m.media-amazon.com/images/I/81EfBp9qruL._SL2000_.jpg",
       "note": null,
       "publish": true,
+      "practice": [],
       "bookAuthors": [
         {
           "slug": "kurt-andersen",
@@ -2550,6 +2628,9 @@
       "readwiseCover": "https://m.media-amazon.com/images/I/919NKMSZFWL._SL2000_.jpg",
       "note": null,
       "publish": true,
+      "practice": [
+        "guitar"
+      ],
       "bookAuthors": [
         {
           "slug": "victor-anand-coelho",
@@ -2639,6 +2720,9 @@
       "readwiseCover": "https://m.media-amazon.com/images/I/61oi1JPInuL._SL2000_.jpg",
       "note": null,
       "publish": true,
+      "practice": [
+        "guitar"
+      ],
       "bookAuthors": [
         {
           "slug": "simon-powis",
@@ -2679,6 +2763,7 @@
       "readwiseCover": "https://m.media-amazon.com/images/I/71qvbdlEJCL._SL2000_.jpg",
       "note": null,
       "publish": true,
+      "practice": [],
       "bookAuthors": [
         {
           "slug": "sheila-fitzpatrick",
@@ -2686,7 +2771,11 @@
           "sortName": "Fitzpatrick, Sheila"
         }
       ],
-      "shelf": [],
+      "shelf": [
+        {
+          "slug": "history"
+        }
+      ],
       "cover": [],
       "readwiseCoverImage": [
         {
@@ -2729,6 +2818,7 @@
       "readwiseCover": "https://images-na.ssl-images-amazon.com/images/I/51TjCK2gqIL._SL2000_.jpg",
       "note": null,
       "publish": true,
+      "practice": [],
       "bookAuthors": [
         {
           "slug": "r-f-kuang",
@@ -2769,6 +2859,7 @@
       "readwiseCover": "https://m.media-amazon.com/images/I/817ndpxdDzL._SL2000_.jpg",
       "note": null,
       "publish": true,
+      "practice": [],
       "bookAuthors": [],
       "shelf": [
         {
@@ -2894,6 +2985,7 @@
       "readwiseCover": "https://m.media-amazon.com/images/I/81yBQThn6GL._SL2000_.jpg",
       "note": null,
       "publish": true,
+      "practice": [],
       "bookAuthors": [
         {
           "slug": "louise-penny",
@@ -2901,7 +2993,11 @@
           "sortName": "Penny, Louise"
         }
       ],
-      "shelf": [],
+      "shelf": [
+        {
+          "slug": "fiction"
+        }
+      ],
       "cover": [],
       "readwiseCoverImage": [
         {
@@ -2937,6 +3033,7 @@
       "readwiseCover": "https://m.media-amazon.com/images/I/81XH33W+UYL._SL2000_.jpg",
       "note": null,
       "publish": true,
+      "practice": [],
       "bookAuthors": [
         {
           "slug": "steven-johnson",
@@ -2998,6 +3095,7 @@
       "readwiseCover": "https://m.media-amazon.com/images/I/91E6E-yXJyS._SL2000_.jpg",
       "note": null,
       "publish": true,
+      "practice": [],
       "bookAuthors": [
         {
           "slug": "louise-penny",
@@ -3045,6 +3143,7 @@
       "readwiseCover": "https://m.media-amazon.com/images/I/91fooyyIkML._SL2000_.jpg",
       "note": null,
       "publish": true,
+      "practice": [],
       "bookAuthors": [
         {
           "slug": "wu-ming-yi",
@@ -3099,6 +3198,7 @@
       "readwiseCover": "https://m.media-amazon.com/images/I/71XKEchaqUS._SL2000_.jpg",
       "note": null,
       "publish": true,
+      "practice": [],
       "bookAuthors": [
         {
           "slug": "phil-cavell",
@@ -3377,6 +3477,7 @@
       "readwiseCover": "https://m.media-amazon.com/images/I/91ao2t-i2VL._SL2000_.jpg",
       "note": null,
       "publish": true,
+      "practice": [],
       "bookAuthors": [
         {
           "slug": "kim-stanley-robinson",
@@ -3386,7 +3487,7 @@
       ],
       "shelf": [
         {
-          "slug": "nature"
+          "slug": "science"
         }
       ],
       "cover": [],
@@ -3487,6 +3588,7 @@
       "readwiseCover": "https://m.media-amazon.com/images/I/61F6yd9G7HL._SL2000_.jpg",
       "note": null,
       "publish": true,
+      "practice": [],
       "bookAuthors": [
         {
           "slug": "stephen-marche",
@@ -3494,7 +3596,11 @@
           "sortName": "Marche, Stephen"
         }
       ],
-      "shelf": [],
+      "shelf": [
+        {
+          "slug": "ideas"
+        }
+      ],
       "cover": [],
       "readwiseCoverImage": [
         {
@@ -3537,6 +3643,7 @@
       "readwiseCover": "https://m.media-amazon.com/images/I/81+91LK+aJL._SL2000_.jpg",
       "note": null,
       "publish": true,
+      "practice": [],
       "bookAuthors": [
         {
           "slug": "bojan-pancevski",
@@ -3577,6 +3684,7 @@
       "readwiseCover": "https://m.media-amazon.com/images/I/81h4HDrkl5S._SL2000_.jpg",
       "note": null,
       "publish": true,
+      "practice": [],
       "bookAuthors": [
         {
           "slug": "stephen-j-pyne",
@@ -3586,7 +3694,7 @@
       ],
       "shelf": [
         {
-          "slug": "nature"
+          "slug": "science"
         }
       ],
       "cover": [],
@@ -3652,6 +3760,7 @@
       "readwiseCover": "https://images-na.ssl-images-amazon.com/images/I/417n2QvOYZL._SL2000_.jpg",
       "note": null,
       "publish": true,
+      "practice": [],
       "bookAuthors": [
         {
           "slug": "alex-ross",
@@ -4105,6 +4214,7 @@
       "readwiseCover": "https://images-na.ssl-images-amazon.com/images/I/51mfKXdK6VL._SL2000_.jpg",
       "note": null,
       "publish": true,
+      "practice": [],
       "bookAuthors": [
         {
           "slug": "charles-mccarry",
@@ -4112,7 +4222,11 @@
           "sortName": "McCarry, Charles"
         }
       ],
-      "shelf": [],
+      "shelf": [
+        {
+          "slug": "fiction"
+        }
+      ],
       "cover": [],
       "readwiseCoverImage": [
         {
@@ -4155,6 +4269,7 @@
       "readwiseCover": "https://images-na.ssl-images-amazon.com/images/I/51Uy%2B9b7mUL._SL2000_.jpg",
       "note": null,
       "publish": true,
+      "practice": [],
       "bookAuthors": [
         {
           "slug": "paul-preston",
@@ -4265,6 +4380,7 @@
       "readwiseCover": "https://images-na.ssl-images-amazon.com/images/I/51i2ArdhBBL._SL2000_.jpg",
       "note": null,
       "publish": true,
+      "practice": [],
       "bookAuthors": [
         {
           "slug": "svetlana-alexievich",
@@ -4361,6 +4477,7 @@
       "readwiseCover": "https://images-na.ssl-images-amazon.com/images/I/51pTcauIGJL._SL2000_.jpg",
       "note": null,
       "publish": true,
+      "practice": [],
       "bookAuthors": [
         {
           "slug": "adam-tooze",
@@ -4368,7 +4485,11 @@
           "sortName": "Tooze, Adam"
         }
       ],
-      "shelf": [],
+      "shelf": [
+        {
+          "slug": "history"
+        }
+      ],
       "cover": [],
       "readwiseCoverImage": [
         {
@@ -4411,6 +4532,7 @@
       "readwiseCover": "https://m.media-amazon.com/images/I/81m--vdSO3L._SL2000_.jpg",
       "note": null,
       "publish": true,
+      "practice": [],
       "bookAuthors": [],
       "shelf": [
         {
@@ -4452,6 +4574,7 @@
       "readwiseCover": null,
       "note": "Richard Rutter’s handbook for responsive type on the web, free to read online. Close to hand whenever I set type for a site, this one included.",
       "publish": true,
+      "practice": [],
       "bookAuthors": [
         {
           "slug": "richard-rutter",

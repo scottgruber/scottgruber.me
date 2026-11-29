@@ -1,0 +1,35 @@
+columnSuffix: null
+handle: practice
+instructions: 'Lists the book on /practice/chinese/ or /practice/guitar/.'
+name: Practice
+searchable: false
+settings:
+  customOptions: false
+  options:
+    -
+      __assoc__:
+        -
+          - label
+          - Chinese
+        -
+          - value
+          - chinese
+        -
+          - default
+          - false
+    -
+      __assoc__:
+        -
+          - label
+          - Guitar
+        -
+          - value
+          - guitar
+        -
+          - default
+          - false
+tip: null
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\Checkboxes
+warning: null
