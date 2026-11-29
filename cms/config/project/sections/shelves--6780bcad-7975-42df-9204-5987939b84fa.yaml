@@ -1,0 +1,24 @@
+defaultPlacement: end
+enableVersioning: true
+entryTypes:
+  -
+    uid: 967dd671-5a65-4e23-8278-b27d0825ccb1 # Shelf
+handle: shelves
+maxAuthors: 1
+minAuthors: 1
+name: Shelves
+previewTargets:
+  -
+    label: 'Primary entry page'
+    urlFormat: '{url}'
+propagationMethod: all
+siteSettings:
+  9d008f78-90ee-41b0-85bb-f1e37bfb5bbb: # Scott Gruber notebook
+    enabledByDefault: true
+    hasUrls: false
+    template: null
+    uriFormat: null
+structure:
+  maxLevels: null
+  uid: 14760009-2d85-4767-8375-c92ccc37496e
+type: structure

@@ -1,0 +1,21 @@
+columnSuffix: null
+handle: finishedYear
+instructions: 'A year only. Groups the book on /library/years/.'
+name: 'Year finished'
+searchable: false
+settings:
+  decimals: 0
+  defaultValue: null
+  max: 2100
+  min: 1950
+  prefix: null
+  previewCurrency: null
+  previewFormat: none
+  size: null
+  step: null
+  suffix: null
+tip: null
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\Number
+warning: null

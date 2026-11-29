@@ -1,0 +1,60 @@
+allowLineBreaksInTitles: false
+color: null
+description: null
+fieldLayouts:
+  366f5e76-29f5-4a23-a7d6-43715b9177b9:
+    cardThumbAlignment: end
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: acfab21c-1097-4773-ac81-39e2e51f9e85 # Numeral
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 99477fae-9baf-4724-9d90-c2aed6c9a896
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: bef78f2d-51a7-40d4-8f18-e294ad507420 # Label
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: fb0e4aa5-1349-4005-8671-a1550f5cbe23
+            userCondition: null
+            warning: null
+            width: 100
+        name: Content
+        uid: d6b3966d-5a1d-44ba-b04e-2950525c5937
+        userCondition: null
+    thumbFieldKey: null
+handle: numeralBlock
+hasTitleField: false
+icon: null
+name: Numeral
+showSlugField: true
+showStatusField: true
+slugTranslationKeyFormat: null
+slugTranslationMethod: site
+titleFormat: Numeral
+titleTranslationKeyFormat: null
+titleTranslationMethod: site
+uiLabelFormat: '{title}'

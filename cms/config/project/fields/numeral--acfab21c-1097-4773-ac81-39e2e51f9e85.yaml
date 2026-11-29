@@ -1,0 +1,18 @@
+columnSuffix: null
+handle: numeral
+instructions: 'A number set large, e.g. 100 or 3.'
+name: Numeral
+searchable: false
+settings:
+  byteLimit: null
+  charLimit: null
+  code: false
+  initialRows: 4
+  multiline: false
+  placeholder: null
+  uiMode: normal
+tip: null
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\PlainText
+warning: null

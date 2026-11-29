@@ -16,12 +16,12 @@ module.exports = function blogFeature(eleventyConfig) {
   eleventyConfig.addPlugin(rssPlugin);
 
   eleventyConfig.addCollection("blog", (collection) => {
-    return collection.getFilteredByGlob("./src/posts/*.md").sort((a, b) => b.date - a.date);
+    return collection.getFilteredByGlob("./src/posts/*.{md,njk}").sort((a, b) => b.date - a.date);
   });
 
   eleventyConfig.addCollection("postCategories", (collection) => {
     const categories = new Set();
-    collection.getFilteredByGlob("./src/posts/*.md").forEach((post) => {
+    collection.getFilteredByGlob("./src/posts/*.{md,njk}").forEach((post) => {
       if (post.data.postCategories) {
         post.data.postCategories.forEach((cat) => categories.add(cat));
       }
@@ -31,7 +31,7 @@ module.exports = function blogFeature(eleventyConfig) {
 
   eleventyConfig.addCollection("postTags", (collection) => {
     const tags = new Set();
-    collection.getFilteredByGlob("./src/posts/*.md").forEach((post) => {
+    collection.getFilteredByGlob("./src/posts/*.{md,njk}").forEach((post) => {
       if (post.data.postTags) {
         post.data.postTags.forEach((tag) => tags.add(tag));
       }
@@ -41,7 +41,7 @@ module.exports = function blogFeature(eleventyConfig) {
 
   eleventyConfig.addCollection("blogCategoryPages", (collectionApi) => {
     const categories = new Set();
-    const posts = collectionApi.getFilteredByGlob("./src/posts/*.md");
+    const posts = collectionApi.getFilteredByGlob("./src/posts/*.{md,njk}");
 
     posts.forEach((post) => {
       if (post.data.postCategories) {
@@ -59,7 +59,7 @@ module.exports = function blogFeature(eleventyConfig) {
 
   eleventyConfig.addCollection("blogTagPages", (collectionApi) => {
     const tags = new Set();
-    const posts = collectionApi.getFilteredByGlob("./src/posts/*.md");
+    const posts = collectionApi.getFilteredByGlob("./src/posts/*.{md,njk}");
 
     posts.forEach((post) => {
       if (post.data.postTags) {

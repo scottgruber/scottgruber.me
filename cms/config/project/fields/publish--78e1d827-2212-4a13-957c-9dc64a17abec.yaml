@@ -1,0 +1,15 @@
+columnSuffix: null
+handle: publish
+instructions: 'Off hides the book from the site.'
+name: Publish
+searchable: false
+settings:
+  default: true
+  offLabel: null
+  onLabel: null
+  showLabelsInCards: false
+tip: null
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\Lightswitch
+warning: null

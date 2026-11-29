@@ -1,0 +1,53 @@
+columnSuffix: null
+handle: layoutBlocks
+instructions: null
+name: 'Layout blocks'
+searchable: false
+settings:
+  createButtonLabel: null
+  defaultIndexViewMode: cards
+  enableVersioning: false
+  entryTypes:
+    -
+      __assoc__:
+        -
+          - uid
+          - d368f27f-a8ee-4cd5-8221-c63e070674c8 # Text
+    -
+      __assoc__:
+        -
+          - uid
+          - 276b61a7-2a15-4188-8379-49f412d0c936 # Image
+    -
+      __assoc__:
+        -
+          - uid
+          - bd86983d-17de-4b26-b607-76ea206fcdf8 # Pull quote
+    -
+      __assoc__:
+        -
+          - uid
+          - aff257b8-8eeb-4cac-b844-8debe080434c # Numeral
+    -
+      __assoc__:
+        -
+          - uid
+          - 2c9b3fe3-810f-430d-9dd1-07fb7045e0ef # Spacer
+    -
+      __assoc__:
+        -
+          - uid
+          - 98f921e0-7e42-4f48-8012-8b04c2ca1429 # Gallery
+  includeTableView: false
+  maxEntries: null
+  minEntries: 1
+  pageSize: null
+  propagationKeyFormat: null
+  propagationMethod: all
+  showCardsInGrid: false
+  viewMode: blocks
+tip: null
+translationKeyFormat: null
+translationMethod: site
+type: craft\fields\Matrix
+warning: null

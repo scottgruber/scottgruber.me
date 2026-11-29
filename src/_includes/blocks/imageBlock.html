@@ -1,0 +1,6 @@
+{% if block.image %}
+<figure class="block-image {{ place }}" data-align="{{ block.alignment }}">
+{% featureImage block.image.src, block.image.alt, sizes[block.alignment], imageName %}
+{% if block.caption %}<figcaption>{{ block.caption }}</figcaption>{% endif %}
+</figure>
+{% endif %}

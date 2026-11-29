@@ -1,0 +1,117 @@
+dateModified: 1795921740
+email:
+  fromEmail: scott@sg-notebook-cms.ddev.site
+  fromName: 'Scott Gruber notebook'
+  transportType: craft\mail\transportadapters\Sendmail
+fs:
+  covers:
+    hasUrls: true
+    name: Covers
+    settings:
+      path: '@webroot/uploads/covers'
+    type: craft\fs\Local
+    url: '@web/uploads/covers'
+  featureImages:
+    hasUrls: true
+    name: 'Feature images'
+    settings:
+      path: '@webroot/uploads/features'
+    type: craft\fs\Local
+    url: '@web/uploads/features'
+  readwiseCovers:
+    hasUrls: true
+    name: 'Readwise covers'
+    settings:
+      path: '@webroot/uploads/readwise-covers'
+    type: craft\fs\Local
+    url: '@web/uploads/readwise-covers'
+  ridePhotos:
+    hasUrls: true
+    name: 'Ride photos'
+    settings:
+      path: '@webroot/uploads/rides'
+    type: craft\fs\Local
+    url: '@web/uploads/rides'
+meta:
+  __names__:
+    0e63a20c-4bbb-4a90-883a-67f4b34db7f2: Year # Year
+    0f1c77e8-591c-4b97-86a3-03c9987e33a8: Quote # Quote
+    1bbdb93b-3014-4770-94b5-094df5b85aaa: Book # Book
+    1ce2fef6-ea1f-4c31-aef0-748e3c66fc42: Books # Books
+    2b36bfb7-49ef-467b-b894-0e727f8e2dd1: Covers # Covers
+    2bd9a06a-7196-4f09-bad7-b58682d3ef3b: Cover # Cover
+    2c9b3fe3-810f-430d-9dd1-07fb7045e0ef: Spacer # Spacer
+    3e90f375-ed92-43a9-9495-568f6d254500: Feature # Feature
+    4b5dfc63-570a-4dbc-a75e-5c6e187a903f: 'Climb (m)' # Climb (m)
+    4dbf7be4-e449-4690-834a-cd7c35fd72d9: 'Shelf order' # Shelf order
+    5a236c24-6129-464c-a6f4-39a992940acc: Featured # Featured
+    5ab88539-63e0-44fe-bf7f-5f159cdb25cf: Space # Space
+    6cccc9b3-d02d-4296-a455-3bf37134eb8a: 'Sort name' # Sort name
+    8c076f19-c129-46d9-a62c-8abae0197d78: 'Route (summary polyline)' # Route (summary polyline)
+    9d008f78-90ee-41b0-85bb-f1e37bfb5bbb: 'Scott Gruber notebook' # Scott Gruber notebook
+    19e3d775-8fac-4aee-8300-3dc200798387: 'Year finished' # Year finished
+    26cc7e19-bb6c-4ac3-b08d-875d0e8c50e2: Citation # Citation
+    40c02064-9ee1-4880-808f-0d287132e81d: Shelf # Shelf
+    40e2240e-c943-4a9a-8557-c0bc0dfab992: ISBN # ISBN
+    068b6d58-3cf5-4d28-9cdb-cd45e873dd1c: 'Readwise cover' # Readwise cover
+    77fd8af6-77ea-42e8-8843-9f768aeec73c: Accent # Accent
+    78e1d827-2212-4a13-957c-9dc64a17abec: Publish # Publish
+    90ee564e-8247-4ea3-a293-0f8c7bd5dff2: 'Reading status' # Reading status
+    98f921e0-7e42-4f48-8012-8b04c2ca1429: Gallery # Gallery
+    110afe68-a647-4ed8-8b63-6e1a597301ef: 'Readwise cover URL' # Readwise cover URL
+    140eed2d-edff-435a-8ab3-a4b34d4936f1: 'Scott Gruber notebook' # Scott Gruber notebook
+    232e0e50-3cfb-40a1-a568-0b6552ab2f48: Draft # Draft
+    276b61a7-2a15-4188-8379-49f412d0c936: Image # Image
+    0423e809-cd3e-4147-a611-2aa6f3eabfb6: Sport # Sport
+    496ca6db-61a4-47a7-82cd-cc1222599c9c: Stylesheet # Stylesheet
+    607be2f8-3015-4a4a-b99d-aa970781b06f: 'Distance (m)' # Distance (m)
+    822a95c1-8ef0-4a27-9639-161fc43a82d9: Aliases # Aliases
+    967dd671-5a65-4e23-8278-b27d0825ccb1: Shelf # Shelf
+    4339b5ab-8a7b-484b-9de6-a89bd16423ac: 'Layout blocks' # Layout blocks
+    6780bcad-7975-42df-9204-5987939b84fa: Shelves # Shelves
+    6867cdfc-4a56-4a72-8f5f-cd05316ac7c0: Placement # Placement
+    15162d94-0836-4856-aad7-ea389ffc691c: 'Readwise covers' # Readwise covers
+    19108b11-a985-48c3-8a5c-8034996919a7: Link # Link
+    35514c89-546f-4998-b9bf-1aa9fa8b92e2: Rides # Rides
+    60638fa5-6ac6-4a30-97b0-5b4697b1a502: 'Ride photos' # Ride photos
+    450704c8-0c4a-4407-9b8c-bdc766aab747: Caption # Caption
+    890793fb-9435-41c7-a463-8a111447ab24: 'Chinese label' # Chinese label
+    931062fd-da08-4aa1-9eb2-db5a5dba56fc: Image # Image
+    a1ee8ed3-e61c-4a2c-bd05-10893a81ceca: Intro # Intro
+    a8dfb2e2-d897-4fa5-b460-5d8bb89519df: 'Readwise ID' # Readwise ID
+    a299bc40-7529-4411-a7af-af68dcce5c5c: 'Title on the site' # Title on the site
+    ac7fa403-7ce3-4239-9fd5-8abb16721155: Author # Author
+    acfab21c-1097-4773-ac81-39e2e51f9e85: Numeral # Numeral
+    aff257b8-8eeb-4cac-b844-8debe080434c: Numeral # Numeral
+    b1ebda07-9a73-42e0-8854-71df2c50c666: Features # Features
+    b5f6bd09-e830-48f7-a1c1-c170ada51326: Images # Images
+    b6da27b0-2438-478b-9b2b-39acf501374d: 'Margin note' # Margin note
+    b302184d-78e0-4e9b-89dc-05d9406e7bd9: 'Public Schema' # Public Schema
+    bd86983d-17de-4b26-b607-76ea206fcdf8: 'Pull quote' # Pull quote
+    bef78f2d-51a7-40d4-8f18-e294ad507420: Label # Label
+    bf3f668d-3df8-460a-a448-43401b111315: Text # Text
+    bf6b00c4-80db-4d57-b788-97f8db5d768c: Topics # Topics
+    c8ad0ff7-9613-4ecc-8a39-b10ac1578a85: Note # Note
+    c493d132-d10a-4ed4-a06c-304b1f392112: Authors # Authors
+    c633194a-f4b1-47e3-ba20-3116e3adc720: Photos # Photos
+    d368f27f-a8ee-4cd5-8221-c63e070674c8: Text # Text
+    d6500c7c-7094-41a2-b8ac-6dc378da706e: Ride # Ride
+    dd97603d-3f25-4a70-a837-84f6170846a4: Authors # Authors
+    e3b2c43d-f529-4bf9-a5d0-23a847882e00: 'Strava ID' # Strava ID
+    e668ecb5-60e6-4a9c-a830-b5b56566a1fd: Layout # Layout
+    f3a736bb-1374-467e-8998-37fe526fece9: 'Feature images' # Feature images
+    fd57664c-4dfd-4501-a7a4-4fc4e1af2103: Lede # Lede
+    fd65379d-b2f3-44ee-a6f9-b7098d31af1d: Highlights # Highlights
+system:
+  edition: solo
+  live: true
+  name: 'Scott Gruber notebook'
+  schemaVersion: 5.12.0.2
+  timeZone: America/Los_Angeles
+users:
+  allowPublicRegistration: false
+  defaultGroup: null
+  photoSubpath: null
+  photoVolumeUid: null
+  require2fa: false
+  requireEmailVerification: true

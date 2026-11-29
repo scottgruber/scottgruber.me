@@ -205,6 +205,44 @@ margin: 0 0 var(--spacing-xs); }
 color: var(--color-text-muted);
 font-size: var(--font-size-s) !important; }
 
+.item-featured-ride h4 {
+font-size: var(--font-size-l);
+margin-block-end: var(--spacing-xs); }
+
+.item-featured-ride-photos {
+display: flex;
+flex-wrap: wrap;
+gap: var(--spacing-s);
+margin-block-start: var(--spacing-s); }
+
+.item-featured-ride-photos img {
+block-size: auto;
+box-shadow: 4px 4px 0 color-mix(in srgb, var(--indigo) 18%, transparent);
+display: block;
+inline-size: min(12rem, 100%); }
+
+.rides-years-wrap {
+margin-block-end: var(--spacing-l);
+overflow-x: auto; }
+
+.rides-years {
+border-block-start: 2px solid var(--ink);
+border-collapse: collapse;
+font-size: var(--font-size-s);
+inline-size: 100%;
+min-inline-size: 32rem; }
+
+.rides-years th,
+.rides-years td {
+border-block-end: 1px solid var(--rule);
+padding: var(--spacing-xs) var(--spacing-s) var(--spacing-xs) 0;
+text-align: start; }
+
+.rides-years thead th {
+color: var(--color-text-muted);
+font-family: var(--font-family-alt);
+font-weight: 400; }
+
 .items-bigdays {
 border-block-start: 2px solid var(--ink);
 list-style: none;

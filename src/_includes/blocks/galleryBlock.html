@@ -1,0 +1,10 @@
+{% if block.images.length %}
+<figure class="block-gallery {{ place }}" data-align="{{ block.alignment }}">
+<ul class="items-gallery" role="list">
+{% asyncEach photo in block.images %}
+<li class="item-gallery">{% featureImage photo.src, photo.alt, "(min-width: 48em) 24rem, 50vw", imageName ~ "-" ~ loop.index %}</li>
+{% endeach %}
+</ul>
+{% if block.caption %}<figcaption>{{ block.caption }}</figcaption>{% endif %}
+</figure>
+{% endif %}

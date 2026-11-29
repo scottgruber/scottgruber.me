@@ -1,0 +1,39 @@
+columnSuffix: null
+handle: photos
+instructions: 'Up to three. Only public places: nothing near home. Location data is stripped when the site is built.'
+name: Photos
+searchable: false
+settings:
+  allowSelfRelations: false
+  allowSubfolders: false
+  allowUploads: true
+  allowedKinds:
+    - image
+  branchLimit: null
+  defaultPlacement: end
+  defaultUploadLocationSource: 'volume:60638fa5-6ac6-4a30-97b0-5b4697b1a502' # Ride photos
+  defaultUploadLocationSubpath: null
+  maintainHierarchy: false
+  maxRelations: 3
+  minRelations: null
+  previewMode: full
+  restrictFiles: true
+  restrictLocation: false
+  restrictedDefaultUploadSubpath: null
+  restrictedLocationSource: null
+  restrictedLocationSubpath: null
+  selectionLabel: null
+  showSearchInput: true
+  showSiteMenu: false
+  showUnpermittedFiles: false
+  showUnpermittedVolumes: false
+  sources:
+    - 'volume:60638fa5-6ac6-4a30-97b0-5b4697b1a502' # Ride photos
+  targetSiteId: null
+  validateRelatedElements: false
+  viewMode: list
+tip: null
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\Assets
+warning: null

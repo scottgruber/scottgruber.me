@@ -1,0 +1,15 @@
+/.env
+/.idea
+/vendor
+/storage/*
+!/storage/.gitkeep
+/web/cpresources
+/config/license.key.1
+.DS_Store
+/config/license.key
+/.ddev/.env.web
+/web/uploads/rides
+/web/uploads/features
+# Control panel thumbnails Craft generates next to the covers
+/web/uploads/covers/_*/
+/web/uploads/readwise-covers

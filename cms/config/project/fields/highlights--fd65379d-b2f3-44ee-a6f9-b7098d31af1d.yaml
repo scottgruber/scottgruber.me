@@ -1,0 +1,113 @@
+columnSuffix: null
+handle: highlights
+instructions: 'Copied from Readwise by the sync, which replaces these rows each time. Edit highlights in Readwise.'
+name: Highlights
+searchable: false
+settings:
+  addRowLabel: 'Add a row'
+  columns:
+    __assoc__:
+      -
+        - col1
+        -
+          __assoc__:
+            -
+              - heading
+              - Text
+            -
+              - handle
+              - text
+            -
+              - type
+              - multiline
+            -
+              - width
+              - ''
+      -
+        - col2
+        -
+          __assoc__:
+            -
+              - heading
+              - Note
+            -
+              - handle
+              - note
+            -
+              - type
+              - multiline
+            -
+              - width
+              - ''
+      -
+        - col3
+        -
+          __assoc__:
+            -
+              - heading
+              - Location
+            -
+              - handle
+              - location
+            -
+              - type
+              - singleline
+            -
+              - width
+              - 10%
+      -
+        - col4
+        -
+          __assoc__:
+            -
+              - heading
+              - 'Location number'
+            -
+              - handle
+              - locationNumber
+            -
+              - type
+              - number
+            -
+              - width
+              - 8%
+      -
+        - col5
+        -
+          __assoc__:
+            -
+              - heading
+              - 'Readwise URL'
+            -
+              - handle
+              - url
+            -
+              - type
+              - singleline
+            -
+              - width
+              - 15%
+      -
+        - col6
+        -
+          __assoc__:
+            -
+              - heading
+              - 'Highlight ID'
+            -
+              - handle
+              - highlightId
+            -
+              - type
+              - singleline
+            -
+              - width
+              - 8%
+  maxRows: null
+  minRows: null
+  staticRows: false
+tip: null
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\Table
+warning: null

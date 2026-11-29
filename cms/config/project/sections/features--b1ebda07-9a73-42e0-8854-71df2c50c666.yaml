@@ -1,0 +1,21 @@
+defaultPlacement: end
+enableVersioning: true
+entryTypes:
+  -
+    uid: 3e90f375-ed92-43a9-9495-568f6d254500 # Feature
+handle: features
+maxAuthors: 1
+minAuthors: 1
+name: Features
+previewTargets:
+  -
+    label: 'Primary entry page'
+    urlFormat: '{url}'
+propagationMethod: all
+siteSettings:
+  9d008f78-90ee-41b0-85bb-f1e37bfb5bbb: # Scott Gruber notebook
+    enabledByDefault: true
+    hasUrls: false
+    template: null
+    uriFormat: null
+type: channel

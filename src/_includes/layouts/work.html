@@ -59,6 +59,7 @@
 <div>
 <h3><a href="{{ item.url if item.url else item.data.url }}">{{ item.data.title }}</a>{% if item.data.titleZh %} <span lang="zh-Hant">{{ item.data.titleZh }}</span>{% endif %}</h3>
 <p>{{ item.data.summary | safe }}</p>
+{% set writeup = collections.all | findBy("url", item.data.post) if item.data.post %}{% if writeup %}<p class="item-work-post"><a href="{{ writeup.url }}">Read the write-up: {{ writeup.data.title }}</a></p>{% endif %}
 <p class="item-work-meta">{% if item.data.role %}<span>{{ item.data.role }}</span>{% endif %}{% if item.data.platform %}<span>{{ item.data.platform }}</span>{% endif %}<span class="item-work-host">{{ item.data.url | host }}</span></p>
 </div>
 </li>

@@ -22,7 +22,7 @@ Everything you edit is under `src/`. The page each file makes is on the right.
 
 ```text
 src/
-├── posts/                          Writing
+├── posts/                          Writing (Markdown); art-directed features come from Craft
 │   ├── 2026-11-27-how-to-write-a-post.md   → /writing/how-to-write-a-post/ (draft: copy it to start a post)
 │   └── posts.11tydata.js           settings shared by every post (layout, URL, drafts)
 ├── case-studies/                   Work: one .md per project, listed on /work/ (no page of their own)
@@ -34,7 +34,9 @@ src/
 ├── case-studies.md                 → /work/
 ├── 404.md                          → /404.html
 │
-├── library.njk                     → /library/                 built from _data (below)
+├── library.njk                     → /library/                 by topic; books come from Craft (below)
+├── library-authors.njk             → /library/authors/         by author
+├── library-years.njk               → /library/years/           by year read
 ├── library-book.njk                → /library/<book>/          one page per book
 ├── writing-topics.njk              → /writing/tag/<topic>/
 ├── bike-tours.njk                  → /bike-tours/
@@ -45,8 +47,6 @@ src/
 ├── accessibility.njk, brand.njk, colophon.njk   → /accessibility/, /brand/, /colophon/
 │
 ├── _data/                          content kept as data, not pages
-│   ├── library-books.csv           paper books with no Readwise highlights
-│   ├── library-shelves.csv         shelf, status, cover and order for Readwise books
 │   ├── practice-resources.csv      resources on /practice/chinese/ and /practice/guitar/
 │   ├── now.json                    the short "Currently" list on the home page
 │   ├── topics.json                 the topics a post can use
@@ -55,24 +55,38 @@ src/
 │   ├── zodiacAnimals.json          zodiac text; zodiac.js has the years
 │   └── navigation.json, footer_navigation.json   site menus
 │
-├── notes/                          sample Readwise exports, used only when there's no token
-├── images/                         images, including images/covers/ for book covers
+├── notes/                          sample Readwise exports, used only when there's no Craft data
+├── images/                         images
 ├── _includes/                      layouts and partials (templates, not content)
+│   └── blocks/                     one partial per Craft feature block
 └── css/, js/, fonts/               styles, scripts and type
 ```
 
-Outside `src/`, `bike-tours/` at the repo root holds the standalone tour microsites, copied to the site unchanged.
+Outside `src/`:
 
-Books mostly come from Readwise, not files: tag a book `publish` there and it appears. See CLAUDE.md, Library.
+```text
+cms/                                Craft CMS, headless, run with DDEV on this Mac only
+├── modules/notebook/               the sync and import commands (php craft notebook/…)
+├── config/project/                 the content model (sections, fields), tracked in git
+├── web/uploads/covers/             book covers uploaded in Craft, tracked in git
+└── docs/                           developers_guide.md and editors-guide.md
+lib/craft-features.js               loads Craft features as virtual posts in src/posts/
+snapshots/                          last good data from Craft, committed
+bike-tours/                         standalone tour microsites, copied to the site unchanged
+docs/post-ideas.md                  write-ups waiting to be written
+```
+
+The library is edited in Craft. `npm run cms:sync` copies every Readwise book in, highlights and all, with *Publish* off unless it's tagged `publish` in Readwise; switch *Publish* on in Craft to show a book. Paper books are added in Craft by hand. See `cms/docs/editors-guide.md`.
 
 ## Secrets
 
 Copy `.env.example` to `.env` (gitignored) and fill in:
 
-- `READWISE_TOKEN`: the Library, from https://readwise.io/access_token
-- `STRAVA_CLIENT_ID`, `STRAVA_CLIENT_SECRET`, `STRAVA_REFRESH_TOKEN`: Around Los Angeles on the Rides page. The refresh token needs the `activity:read` scope; see CLAUDE.md, Rides (Strava).
+- `CRAFT_GRAPHQL_URL`: the local Craft API, `http://sg-notebook-cms.ddev.site/api`
 
-Without them the build still works: Rides falls back to `snapshots/local-rides.json`, and the Library is empty in production.
+`READWISE_TOKEN` and the Strava keys live in `cms/.env` now: only Craft's sync talks to Readwise and Strava. The Strava refresh token needs the `activity:read` scope; see CLAUDE.md, Rides.
+
+Without them the build still works: the Library uses `snapshots/craft-library.json` and Rides uses `snapshots/local-rides.json`.
 
 ## Build
 
@@ -116,16 +130,39 @@ Notes:
 
 ## Refreshing data
 
+Start Craft, pull in Readwise and Strava, then build:
+
 ```bash
-npm run library:refresh
+cd cms && ddev start
 ```
 
 ```bash
-npm run rides:refresh
+npm run build:fresh
 ```
 
 ```bash
 npm run routes
 ```
 
-The first two skip the one-day API cache. `routes` redraws the tour maps from their GPX files.
+`build:fresh` runs `npm run cms:sync` and then `npm run build`. `routes` redraws the tour maps from their GPX files.
+
+## Craft CMS (cms/)
+
+Craft is the editing desk; Eleventy still builds every page. Craft runs only on this Mac, in DDEV, on the same stack as Tahiti (nginx, PHP 8.5, MySQL 8.4). Tahiti stays static.
+
+```bash
+cd cms && ddev start
+```
+
+Craft is headless and has no front end, so https://sg-notebook-cms.ddev.site/ redirects to the control panel. The two addresses that matter:
+
+- Control panel: https://sg-notebook-cms.ddev.site/admin. It sends you to the login page, which is right.
+- GraphQL API: https://sg-notebook-cms.ddev.site/api. It answers queries; Eleventy reads it here.
+
+How the build reads Craft, and how to add new content, is in `cms/docs/developers_guide.md`. The first time, set a password for the `scott` user:
+
+```bash
+cd cms && ddev craft users/set-password scott
+```
+
+The database is the only copy of what you edit in Craft, so back it up now and then (`ddev snapshot` inside `cms/`). More in `cms/docs/developers_guide.md`.

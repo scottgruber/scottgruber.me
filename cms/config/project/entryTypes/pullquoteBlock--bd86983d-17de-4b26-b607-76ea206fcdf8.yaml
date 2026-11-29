@@ -1,0 +1,77 @@
+allowLineBreaksInTitles: false
+color: null
+description: null
+fieldLayouts:
+  53d090d1-57b0-41c6-a2ba-79fc066e048a:
+    cardThumbAlignment: end
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 0f1c77e8-591c-4b97-86a3-03c9987e33a8 # Quote
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: e6b78512-c9ee-4aa3-8021-8f18db769c18
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 26cc7e19-bb6c-4ac3-b08d-875d0e8c50e2 # Citation
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: a6d5beb8-106f-4505-aa2e-498a6daf367f
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 6867cdfc-4a56-4a72-8f5f-cd05316ac7c0 # Placement
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: c6a60a7d-ecf5-48ae-9624-0f757db6f8bb
+            userCondition: null
+            warning: null
+            width: 100
+        name: Content
+        uid: 64474806-ff34-41de-8f56-e3aff395e372
+        userCondition: null
+    thumbFieldKey: null
+handle: pullquoteBlock
+hasTitleField: false
+icon: null
+name: 'Pull quote'
+showSlugField: true
+showStatusField: true
+slugTranslationKeyFormat: null
+slugTranslationMethod: site
+titleFormat: 'Pull quote'
+titleTranslationKeyFormat: null
+titleTranslationMethod: site
+uiLabelFormat: '{title}'

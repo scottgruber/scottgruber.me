@@ -57,15 +57,22 @@ function minifyHtmlOutput(content, outputPath) {
 // Book covers: Readwise links to covers on Amazon and other CDNs. Download
 // each one at build time, resize it and serve it from this site, so visitors
 // never load images from a third party. Downloads are cached in .cache/ for
-// 30 days. Local covers (library-books.csv) are paths under src/, such as
-// /images/covers/book.jpg. If a cover can't be fetched, nothing is shown.
+// 30 days. Covers uploaded in Craft come as file:cms/web/uploads/covers/…,
+// and paths such as /images/book.jpg are under src/. If a cover can't be
+// fetched, nothing is shown.
 // Files are named after the book, e.g. /img/covers/bloodlands-240.webp.
+function imageInput(src) {
+  // file:cms/… is a path from the repo root (uploads in Craft)
+  return /^https?:\/\//.test(src) ? src
+    : src.startsWith("file:") ? `./${src.slice(5)}`
+    : `./src${src.startsWith("/") ? "" : "/"}${src}`;
+}
+
 async function coverImage(src, sizes = "7rem", className = "", name = "") {
   if (!src) return "";
   const Image = require("@11ty/eleventy-img");
-  const input = /^https?:\/\//.test(src) ? src : `./src${src.startsWith("/") ? "" : "/"}${src}`;
   try {
-    const metadata = await Image(input, {
+    const metadata = await Image(imageInput(src), {
       widths: [120, 240, 480],
       formats: ["webp"],
       outputDir: "./dist/img/covers/",
@@ -75,7 +82,7 @@ async function coverImage(src, sizes = "7rem", className = "", name = "") {
     });
     return Image.generateHTML(metadata, {
       alt: "",
-      class: className || undefined,
+      ...(className ? { class: className } : {}),
       decoding: "async",
       loading: "lazy",
       sizes
@@ -86,8 +93,48 @@ async function coverImage(src, sizes = "7rem", className = "", name = "") {
   }
 }
 
-module.exports = function(eleventyConfig) {
+// Photos from Craft (rides and features). Re-encoding to WebP drops all
+// metadata, so no location or camera data reaches the site.
+function photoShortcode(folder, widths) {
+  return async function (src, alt = "", sizes = "100vw", name = "") {
+    if (!src) return "";
+    const Image = require("@11ty/eleventy-img");
+    try {
+      const metadata = await Image(imageInput(src), {
+        widths,
+        formats: ["webp"],
+        outputDir: `./dist/img/${folder}/`,
+        urlPath: `/img/${folder}/`,
+        filenameFormat: (id, source, width, format) => `${name || id}-${width}.${format}`
+      });
+      return Image.generateHTML(metadata, { alt, decoding: "async", loading: "lazy", sizes });
+    } catch (error) {
+      console.warn(`[photo] Skipped ${src}: ${error.message}`);
+      return "";
+    }
+  };
+}
+
+module.exports = async function(eleventyConfig) {
+  try { process.loadEnvFile(".env"); } catch (error) { /* no .env */ }
+
   eleventyConfig.addAsyncShortcode("cover", coverImage);
+  eleventyConfig.addAsyncShortcode("ridePhoto", photoShortcode("rides", [320, 640, 1280]));
+  eleventyConfig.addAsyncShortcode("featureImage", photoShortcode("writing", [480, 960, 1600, 2400]));
+
+  // Art-directed features from Craft become virtual posts in src/posts/, so
+  // they share /writing/, topics, the feed and the pager with Markdown posts
+  const loadFeatures = require("./lib/craft-features.js");
+  for (const feature of await loadFeatures()) {
+    const hidden = feature.data.draft && isProduction;
+    eleventyConfig.addTemplate(`posts/${feature.date}-${feature.slug}.njk`, `{% include "partials/feature-blocks.html" %}`, {
+      ...feature.data,
+      layout: "layouts/post.html",
+      pageStylesheet: "writing",
+      permalink: hidden ? false : `/writing/${feature.slug}/`,
+      eleventyExcludeFromCollections: hidden,
+    });
+  }
 
   // Filters
   eleventyConfig.addFilter("dateFilter", dateFilter);
