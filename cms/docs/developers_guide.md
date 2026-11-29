@@ -81,6 +81,19 @@ Then commit the changed snapshots and deploy as usual (`npm run deploy:build`).
   4. Add a page in `src/` that uses that data.
 - **Ordinary posts and pages** don't involve Craft at all: they're Markdown in `src/`. See the content tree in the repo's `README.md`.
 
+## Claude and Craft MCP
+
+Craft 5.12 includes an MCP server, which lets an AI assistant use Craft's own tools. It's set up for Claude Code in local mode only:
+
+```bash
+claude mcp add --scope local craft -- sh -c 'cd ~/Sites/scottgruber.me/cms && exec ddev craft mcp/serve --user=scott'
+```
+
+- It runs over stdin/stdout through DDEV, as the `scott` user, only while DDEV is running. Nothing listens on the web, and Craft's MCP settings stay off, so nothing reaches project config or production.
+- Craft Solo has a single admin user, so the limits live in Claude Code: `.claude/settings.json` in the repo root allows reading, allows creating drafts, asks before each entry edit, and denies deleting, applying drafts, configuration, plugins, project config, caches, the queue and permissions. The written rules are in the repo's `CLAUDE.md`.
+- Review Claude's drafts in the control panel and apply them yourself.
+- To remove it: `claude mcp remove craft -s local`.
+
 ## Commands (`modules/notebook`)
 
 | Command | What it does |

@@ -35,6 +35,16 @@ Personal site on Eleventy 3, built from Andy Clarke's "Eleventy in a Box" boiler
 - Schema changes are content migrations in `cms/migrations/`, and project config in `cms/config/project/` is tracked. The database holds the content and is the only copy: back it up with `ddev snapshot`.
 - The repo is public. Never commit `cms/.env`, `cms/config/license.key` or anything from `cms/storage/`.
 
+## Craft MCP (local only)
+
+- Claude reaches Craft through Craft 5.12's MCP server, run locally: `ddev craft mcp/serve --user=scott`, registered as `craft` in Scott's local Claude config (`~/.claude.json`, not in the repo). It needs DDEV running. The HTTP servers at `/mcp` stay off; never turn them on, since that setting lives in project config and would deploy.
+- Craft Solo has one user, an admin, so Craft can't restrict Claude. `.claude/settings.json` does: reads are allowed, creating drafts is allowed, editing or creating entries asks Scott every time, and deleting, applying drafts or revisions, configuration, caches, queue, system status, plugins, project config and permissions are denied. Don't work around a denial with console commands or SQL.
+- Prefer drafts: create a draft, edit it, and let Scott apply it in the control panel.
+- Take `ddev snapshot` before any batch of writes.
+- Never edit fields the syncs own: `highlights`, `readwiseCover`, `readwiseId`, and the Strava tab on Rides.
+- Schema changes stay content migrations in `cms/migrations/`, never MCP configuration tools.
+- Recurring imports (Readwise, Strava, future APIs) belong in `notebook/sync`, not MCP. MCP is for checking and tidying what they produce.
+
 ## Library (Craft + Readwise)
 
 - Sections: **Shelves** (Structure; drag order is shelf order on `/library/`; each has aliases), **Authors** (Channel, with a sort name), **Books** (Channel). A book links one shelf and its authors.
