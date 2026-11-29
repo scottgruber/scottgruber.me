@@ -22,6 +22,7 @@
 {% if book.cover %}<div class="book-opener-cover">{% cover book.cover, "(min-width: 48em) 13rem, 9rem", "book-cover", book.slug %}</div>{% endif %}
 <div class="book-opener-text">
 <h1 class="opener-title">{{ book.title }}</h1>
+{% if book.subtitle %}<p class="book-subtitle">{{ book.subtitle }}</p>{% endif %}
 {% if book.author %}<p class="opener-lede">{{ book.author }}</p>{% endif %}
 {% include "partials/library-sample-note.html" %}
 </div>

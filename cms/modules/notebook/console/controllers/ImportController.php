@@ -326,13 +326,14 @@ class ImportController extends Controller
      * Applies a reviewed CSV in import/ to books' topics, practice and
      * switches. Columns: slug, shelf (a shelf slug or alias, or “other” for
      * none), practice (“chinese”, “guitar”, both separated by a space, or
-     * blank), published and featured (“yes” or blank); the other columns are
-     * for reading. A column that's missing is left alone.
+     * blank), published and featured (“yes” or blank), subtitle; the other
+     * columns are for reading. A column that's missing is left alone.
      *
-     * Without --replace, only books with no shelf get one, and practice,
-     * published and featured are only switched on, never off. With
-     * --replace, each book is made to match its row: “other” clears the
-     * shelf, and a blank practice, published or featured clears it.
+     * Without --replace, only books with no shelf get one, a subtitle only
+     * fills an empty one, and practice, published and featured are only
+     * switched on, never off. With --replace, each book is made to match its
+     * row: “other” clears the shelf, and a blank practice, published,
+     * featured or subtitle clears it.
      * Changes are listed, and --dry-run saves nothing.
      *
      *   php craft notebook/import/shelf-suggestions shelf-suggestions.csv --replace --dry-run
@@ -390,6 +391,16 @@ class ImportController extends Controller
                 }
             }
 
+            // Subtitle
+            if (array_key_exists('subtitle', $row)) {
+                $subtitle = trim($row['subtitle']);
+                $was = (string)$book->getFieldValue('subtitle');
+                $want = $this->replace ? $subtitle : ($was !== '' ? $was : $subtitle);
+                if ($want !== $was) {
+                    $switches['subtitle'] = $want;
+                }
+            }
+
             $shelfChanged = ($current?->id) !== ($target?->id);
             $practiceChanged = $targetPractice !== $sortedCurrent;
             if (!$shelfChanged && !$practiceChanged && !$switches) {
@@ -401,7 +412,9 @@ class ImportController extends Controller
             $shelfChanged && $what[] = ($current?->slug ?? 'other') . ' → ' . ($target?->slug ?? 'other');
             $practiceChanged && $what[] = 'practice ' . (implode(' ', $sortedCurrent) ?: 'none') . ' → ' . (implode(' ', $targetPractice) ?: 'none');
             foreach ($switches as $handle => $on) {
-                $what[] = ($handle === 'publish' ? 'published' : $handle) . ($on ? ' on' : ' off');
+                $what[] = $handle === 'subtitle'
+                    ? ($on === '' ? 'subtitle removed' : "subtitle “{$on}”")
+                    : ($handle === 'publish' ? 'published' : $handle) . ($on ? ' on' : ' off');
             }
             $this->stdout("  {$book->title}: " . implode('; ', $what) . "\n");
             if (!$this->dryRun) {

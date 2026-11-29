@@ -8,6 +8,7 @@ Sign in at https://sg-notebook-cms.ddev.site/admin (start Craft first with `ddev
 - **Readwise books** arrive on their own: `npm run cms:sync` copies every Readwise book here with *Publish* off (on, if you tagged it `publish` in Readwise). Switch *Publish* on to show a book on the site. After that, its shelf, status, order, note and year are yours to edit here; the sync only refreshes highlights and the Readwise cover.
 - **Order on a shelf:** give books a *Shelf order* number. Numbered books come first, lowest first; the rest follow by title.
 - **Order of shelves:** Entries → Shelves, drag them into order.
+- **Subtitle** goes under the title on the book’s page. Leave out the colon.
 - **Featured** puts a published book under Favorites at the top of /library/. Keep it to the few you’d hand someone first.
 - **Year read** groups a book on /library/years/: the year you read it, finished or not, and the latest year if you read it over several. A year only. When it's empty, the Readwise sync fills it from your latest highlight, and the Libby import from your latest loan.
 - **Hide a book:** turn *Publish* off.

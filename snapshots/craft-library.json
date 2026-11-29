@@ -71,6 +71,7 @@
     {
       "slug": "a-bittersweet-season",
       "title": "A Bittersweet Season",
+      "subtitle": null,
       "readwiseId": "46849595",
       "isbn": null,
       "shelfOrder": null,
@@ -137,6 +138,7 @@
     {
       "slug": "a-brief-history-of-china",
       "title": "A Brief History of China",
+      "subtitle": null,
       "readwiseId": "46849440",
       "isbn": "9781462921010",
       "shelfOrder": null,
@@ -193,6 +195,7 @@
     {
       "slug": "an-officer-and-a-spy",
       "title": "An Officer and a Spy",
+      "subtitle": null,
       "readwiseId": "48357279",
       "isbn": "9780385349598",
       "shelfOrder": null,
@@ -249,6 +252,7 @@
     {
       "slug": "art-direction-for-the-web",
       "title": "Art Direction for the Web",
+      "subtitle": null,
       "readwiseId": "65540218",
       "isbn": null,
       "shelfOrder": null,
@@ -291,6 +295,7 @@
     {
       "slug": "bloodlands",
       "title": "Bloodlands",
+      "subtitle": "Europe Between Hitler and Stalin",
       "readwiseId": "61851898",
       "isbn": "9780465032976",
       "shelfOrder": null,
@@ -299,7 +304,7 @@
       "readwiseCover": "https://images-na.ssl-images-amazon.com/images/I/51CW0FHDtmL._SL2000_.jpg",
       "note": null,
       "publish": true,
-      "featured": false,
+      "featured": true,
       "practice": [],
       "bookAuthors": [
         {
@@ -389,6 +394,7 @@
     {
       "slug": "bloody-crowns",
       "title": "Bloody Crowns",
+      "subtitle": null,
       "readwiseId": "61747172",
       "isbn": "9781541607712",
       "shelfOrder": null,
@@ -438,6 +444,7 @@
     {
       "slug": "call-it-evil",
       "title": "Call It Evil",
+      "subtitle": null,
       "readwiseId": "65540193",
       "isbn": "9781324131052",
       "shelfOrder": null,
@@ -571,6 +578,7 @@
     {
       "slug": "conspirata",
       "title": "Conspirata",
+      "subtitle": null,
       "readwiseId": "63704315",
       "isbn": "9781439199824",
       "shelfOrder": null,
@@ -620,6 +628,7 @@
     {
       "slug": "css-secrets",
       "title": "CSS Secrets",
+      "subtitle": null,
       "readwiseId": "46849439",
       "isbn": null,
       "shelfOrder": 1,
@@ -865,6 +874,7 @@
     {
       "slug": "essential-mandarin-chinese-grammar",
       "title": "Essential Mandarin Chinese Grammar",
+      "subtitle": null,
       "readwiseId": "46849382",
       "isbn": null,
       "shelfOrder": null,
@@ -921,6 +931,7 @@
     {
       "slug": "fields-of-blood",
       "title": "Fields of Blood",
+      "subtitle": null,
       "readwiseId": "46849594",
       "isbn": null,
       "shelfOrder": null,
@@ -1131,6 +1142,7 @@
     {
       "slug": "forgotten-ally",
       "title": "Forgotten Ally",
+      "subtitle": null,
       "readwiseId": "46849402",
       "isbn": "9780547840567",
       "shelfOrder": null,
@@ -1173,6 +1185,7 @@
     {
       "slug": "hardboiled-web-design",
       "title": "Hardboiled Web Design",
+      "subtitle": null,
       "readwiseId": null,
       "isbn": null,
       "shelfOrder": null,
@@ -1215,6 +1228,7 @@
     {
       "slug": "how-the-light-gets-in",
       "title": "How the Light Gets In",
+      "subtitle": null,
       "readwiseId": "61698464",
       "isbn": "9781466834705",
       "shelfOrder": null,
@@ -1264,6 +1278,7 @@
     {
       "slug": "imperial-twilight",
       "title": "Imperial Twilight",
+      "subtitle": null,
       "readwiseId": "53456616",
       "isbn": "9780307961747",
       "shelfOrder": null,
@@ -1348,6 +1363,7 @@
     {
       "slug": "kingdom-of-characters",
       "title": "Kingdom of Characters",
+      "subtitle": null,
       "readwiseId": "46849416",
       "isbn": "9780735214743",
       "shelfOrder": null,
@@ -1390,6 +1406,7 @@
     {
       "slug": "lion-hearts",
       "title": "Lion Hearts",
+      "subtitle": null,
       "readwiseId": "57518901",
       "isbn": "9780593511770",
       "shelfOrder": null,
@@ -1432,6 +1449,7 @@
     {
       "slug": "naked-wine",
       "title": "Naked Wine",
+      "subtitle": null,
       "readwiseId": "46849604",
       "isbn": null,
       "shelfOrder": null,
@@ -1523,6 +1541,7 @@
     {
       "slug": "playing-with-ease",
       "title": "Playing With Ease",
+      "subtitle": null,
       "readwiseId": "46849487",
       "isbn": null,
       "shelfOrder": null,
@@ -1798,6 +1817,7 @@
     {
       "slug": "raiders-rulers-and-traders",
       "title": "Raiders, Rulers, and Traders",
+      "subtitle": null,
       "readwiseId": "55482222",
       "isbn": "9781324051473",
       "shelfOrder": null,
@@ -1917,6 +1937,7 @@
     {
       "slug": "rebel-island",
       "title": "Rebel Island",
+      "subtitle": null,
       "readwiseId": "46849377",
       "isbn": null,
       "shelfOrder": null,
@@ -2001,6 +2022,7 @@
     {
       "slug": "remains-of-life",
       "title": "Remains of Life",
+      "subtitle": null,
       "readwiseId": "46849379",
       "isbn": "9780231544641",
       "shelfOrder": null,
@@ -2062,6 +2084,7 @@
     {
       "slug": "ruined-by-design",
       "title": "Ruined by Design",
+      "subtitle": null,
       "readwiseId": "46849559",
       "isbn": null,
       "shelfOrder": 2,
@@ -2258,6 +2281,7 @@
     {
       "slug": "seeing-like-a-state",
       "title": "Seeing Like a State",
+      "subtitle": null,
       "readwiseId": "46849399",
       "isbn": "9780300252989",
       "shelfOrder": null,
@@ -2307,6 +2331,7 @@
     {
       "slug": "sibley-s-birding-basics",
       "title": "Sibley's Birding Basics",
+      "subtitle": null,
       "readwiseId": "65540215",
       "isbn": null,
       "shelfOrder": null,
@@ -2356,6 +2381,7 @@
     {
       "slug": "standout-designs-for-the-web",
       "title": "Standout Designs for the Web",
+      "subtitle": null,
       "readwiseId": null,
       "isbn": null,
       "shelfOrder": null,
@@ -2398,6 +2424,7 @@
     {
       "slug": "surprise-kill-vanish",
       "title": "Surprise, Kill, Vanish",
+      "subtitle": null,
       "readwiseId": "58444674",
       "isbn": "9780316441407",
       "shelfOrder": null,
@@ -2447,6 +2474,7 @@
     {
       "slug": "the-banished-immortal",
       "title": "The Banished Immortal",
+      "subtitle": null,
       "readwiseId": "46849380",
       "isbn": "9781984833365",
       "shelfOrder": null,
@@ -2531,6 +2559,7 @@
     {
       "slug": "the-beautiful-mystery",
       "title": "The Beautiful Mystery",
+      "subtitle": null,
       "readwiseId": "61698466",
       "isbn": "9781250015273",
       "shelfOrder": null,
@@ -2580,6 +2609,7 @@
     {
       "slug": "the-breakup",
       "title": "The Breakup",
+      "subtitle": null,
       "readwiseId": "63547616",
       "isbn": "9781984801395",
       "shelfOrder": null,
@@ -2650,6 +2680,7 @@
     {
       "slug": "the-cambridge-companion-to-the-guitar",
       "title": "The Cambridge Companion to the Guitar",
+      "subtitle": null,
       "readwiseId": "46849516",
       "isbn": null,
       "shelfOrder": null,
@@ -2743,6 +2774,7 @@
     {
       "slug": "the-classical-guitar-handbook",
       "title": "The Classical Guitar Handbook",
+      "subtitle": null,
       "readwiseId": "51282117",
       "isbn": null,
       "shelfOrder": null,
@@ -2787,6 +2819,7 @@
     {
       "slug": "the-death-of-stalin",
       "title": "The Death of Stalin",
+      "subtitle": null,
       "readwiseId": "58268668",
       "isbn": "9781913083700",
       "shelfOrder": null,
@@ -2843,6 +2876,7 @@
     {
       "slug": "the-dragon-republic",
       "title": "The Dragon Republic",
+      "subtitle": null,
       "readwiseId": "46849441",
       "isbn": "9780062662613",
       "shelfOrder": null,
@@ -2885,6 +2919,7 @@
     {
       "slug": "the-fire-agent",
       "title": "The Fire Agent",
+      "subtitle": null,
       "readwiseId": "62657807",
       "isbn": "9781966302018",
       "shelfOrder": null,
@@ -3012,6 +3047,7 @@
     {
       "slug": "the-grey-wolf",
       "title": "The Grey Wolf",
+      "subtitle": null,
       "readwiseId": "58579710",
       "isbn": "9781250328144",
       "shelfOrder": null,
@@ -3061,6 +3097,7 @@
     {
       "slug": "the-infernal-machine",
       "title": "The Infernal Machine",
+      "subtitle": null,
       "readwiseId": "48092565",
       "isbn": "9780593443965",
       "shelfOrder": null,
@@ -3124,6 +3161,7 @@
     {
       "slug": "the-madness-of-crowds",
       "title": "The Madness of Crowds",
+      "subtitle": null,
       "readwiseId": "61698465",
       "isbn": "9781250145284",
       "shelfOrder": null,
@@ -3173,6 +3211,7 @@
     {
       "slug": "the-man-with-the-compound-eyes",
       "title": "The Man With the Compound Eyes",
+      "subtitle": null,
       "readwiseId": "46849417",
       "isbn": "9780307907974",
       "shelfOrder": null,
@@ -3229,6 +3268,7 @@
     {
       "slug": "the-midlife-cyclist",
       "title": "The Midlife Cyclist",
+      "subtitle": null,
       "readwiseId": "46849392",
       "isbn": null,
       "shelfOrder": null,
@@ -3509,6 +3549,7 @@
     {
       "slug": "the-ministry-for-the-future",
       "title": "The Ministry for the Future",
+      "subtitle": null,
       "readwiseId": "46849514",
       "isbn": null,
       "shelfOrder": null,
@@ -3621,6 +3662,7 @@
     {
       "slug": "the-next-civil-war",
       "title": "The Next Civil War",
+      "subtitle": null,
       "readwiseId": "57518905",
       "isbn": "9781982123239",
       "shelfOrder": null,
@@ -3677,6 +3719,7 @@
     {
       "slug": "the-nord-stream-conspiracy",
       "title": "The Nord Stream Conspiracy",
+      "subtitle": null,
       "readwiseId": "64193390",
       "isbn": "9781250410443",
       "shelfOrder": null,
@@ -3719,6 +3762,7 @@
     {
       "slug": "the-pyrocene",
       "title": "The Pyrocene",
+      "subtitle": null,
       "readwiseId": "47854860",
       "isbn": "9780520383593",
       "shelfOrder": null,
@@ -3796,6 +3840,7 @@
     {
       "slug": "the-rest-is-noise",
       "title": "The Rest Is Noise",
+      "subtitle": null,
       "readwiseId": "46849513",
       "isbn": null,
       "shelfOrder": null,
@@ -4251,6 +4296,7 @@
     {
       "slug": "the-shanghai-factor",
       "title": "The Shanghai Factor",
+      "subtitle": null,
       "readwiseId": "55681731",
       "isbn": "9780802193308",
       "shelfOrder": null,
@@ -4307,6 +4353,7 @@
     {
       "slug": "the-spanish-civil-war",
       "title": "The Spanish Civil War",
+      "subtitle": null,
       "readwiseId": "59314425",
       "isbn": null,
       "shelfOrder": null,
@@ -4419,6 +4466,7 @@
     {
       "slug": "the-unwomanly-face-of-war",
       "title": "The Unwomanly Face of War",
+      "subtitle": null,
       "readwiseId": "58268666",
       "isbn": "9780399588730",
       "shelfOrder": null,
@@ -4517,6 +4565,7 @@
     {
       "slug": "the-wages-of-destruction",
       "title": "The Wages of Destruction",
+      "subtitle": null,
       "readwiseId": "55482225",
       "isbn": "9781101564950",
       "shelfOrder": null,
@@ -4573,6 +4622,7 @@
     {
       "slug": "to-rule-all-under-heaven",
       "title": "To Rule All Under Heaven",
+      "subtitle": null,
       "readwiseId": "61698463",
       "isbn": null,
       "shelfOrder": null,
@@ -4616,6 +4666,7 @@
     {
       "slug": "web-typography",
       "title": "Web Typography",
+      "subtitle": null,
       "readwiseId": "65540217",
       "isbn": null,
       "shelfOrder": null,

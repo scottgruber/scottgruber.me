@@ -17,3 +17,7 @@
 /import/libby/
 # Shelf suggestions list unpublished reading: never commit
 /import/shelf-suggestions.csv
+# Subtitle lookups list unpublished reading: never commit
+/import/subtitles.csv
+# Modern CSV's recovery copies of the review files
+/import/*.mcsv-recovery

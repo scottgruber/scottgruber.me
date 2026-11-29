@@ -107,6 +107,11 @@ margin: 0; }
 
 .item-favorite h3 a { color: var(--ink); }
 
+.item-favorite-subtitle {
+font-size: var(--font-size-s);
+line-height: 1.3;
+margin-block-start: var(--spacing-xs); }
+
 .item-favorite-author {
 color: var(--color-text-muted);
 font-family: var(--font-family-alt);
@@ -234,6 +239,16 @@ flex-wrap: wrap;
 gap: var(--spacing-r) var(--grid-column-gap); }
 
 .book-opener-cover { flex: 0 0 9rem; }
+
+.book-subtitle {
+font-family: var(--font-family-alt);
+font-size: clamp(1.25rem, 1rem + 1.25vw, 2rem);
+font-stretch: 100%;
+font-weight: 600;
+line-height: 1.15;
+margin-block: calc(-1 * var(--spacing-s)) var(--spacing-r);
+max-inline-size: 30ch;
+text-wrap: balance; }
 
 .book-opener-text {
 flex: 1 1 20rem;

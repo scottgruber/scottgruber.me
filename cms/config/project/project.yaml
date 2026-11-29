@@ -1,4 +1,4 @@
-dateModified: 1795967784
+dateModified: 1795993750
 email:
   fromEmail: scott@sg-notebook-cms.ddev.site
   fromName: 'Scott Gruber notebook'
@@ -74,6 +74,7 @@ meta:
     15162d94-0836-4856-aad7-ea389ffc691c: 'Readwise covers' # Readwise covers
     19108b11-a985-48c3-8a5c-8034996919a7: Link # Link
     35514c89-546f-4998-b9bf-1aa9fa8b92e2: Rides # Rides
+    45562b14-8c16-4976-a64e-4c114f9edeb0: Subtitle # Subtitle
     60638fa5-6ac6-4a30-97b0-5b4697b1a502: 'Ride photos' # Ride photos
     450704c8-0c4a-4407-9b8c-bdc766aab747: Caption # Caption
     890793fb-9435-41c7-a463-8a111447ab24: 'Chinese label' # Chinese label

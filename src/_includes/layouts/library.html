@@ -69,6 +69,7 @@
 <li class="item-favorite">
 {% if book.cover %}<a class="item-favorite-cover" href="/library/{{ book.slug }}/" tabindex="-1" aria-hidden="true">{% cover book.cover, "(min-width: 48em) 9rem, 40vw", "", book.slug %}</a>{% endif %}
 <h3><a href="/library/{{ book.slug }}/">{{ book.title }}</a></h3>
+{% if book.subtitle %}<p class="item-favorite-subtitle">{{ book.subtitle }}</p>{% endif %}
 {% if book.author %}<p class="item-favorite-author">{{ book.author }}</p>{% endif %}
 </li>
 {% endfor %}

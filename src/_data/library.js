@@ -38,6 +38,7 @@ const QUERY = `{
   books: entries(section: "books", orderBy: "title") {
     slug title
     ... on book_Entry {
+      subtitle
       readwiseId isbn shelfOrder readingStatus readYear readwiseCover note publish featured practice
       bookAuthors { slug title ... on author_Entry { sortName } }
       shelf { slug }
@@ -104,6 +105,7 @@ function fromCraft(entry) {
   const book = {
     slug: entry.slug,
     title: entry.title,
+    subtitle: entry.subtitle || "",
     author: joinNames(authors.map((a) => a.name)),
     authors,
     category: entry.shelf?.[0]?.slug === "articles" ? "articles" : "books",

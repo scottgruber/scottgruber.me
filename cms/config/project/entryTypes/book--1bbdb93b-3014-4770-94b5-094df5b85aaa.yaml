@@ -41,6 +41,23 @@ fieldLayouts:
             editCondition: null
             elementCondition: null
             elementEditCondition: null
+            fieldUid: 45562b14-8c16-4976-a64e-4c114f9edeb0 # Subtitle
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 1b3ba82b-1bdb-4dd6-bad4-3ea5cfe29531
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
             fieldUid: c493d132-d10a-4ed4-a06c-304b1f392112 # Authors
             handle: null
             instructions: null
