@@ -92,10 +92,6 @@
 
 
 
-
-
-
-
   <url>
     <loc>https://scottgruber.me/colophon/</loc>
   </url>
@@ -117,7 +113,7 @@
 
 
   <url>
-    <loc>https://scottgruber.me/library/a-bittersweet-season/</loc>
+    <loc>https://scottgruber.me/library/css-secrets/</loc>
   </url>
 
 
@@ -200,6 +196,30 @@
 
   <url>
     <loc>https://scottgruber.me/writing/tag/accessibility/</loc>
+  </url>
+
+
+
+
+
+
+
+
+
+
+
+  <url>
+    <loc>https://scottgruber.me/library/authors/</loc>
+  </url>
+
+
+
+
+
+
+
+  <url>
+    <loc>https://scottgruber.me/library/years/</loc>
   </url>
 
 
