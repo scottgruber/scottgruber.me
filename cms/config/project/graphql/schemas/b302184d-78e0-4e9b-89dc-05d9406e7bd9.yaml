@@ -10,3 +10,4 @@ scope:
   - 'volumes.60638fa5-6ac6-4a30-97b0-5b4697b1a502:read' # Ride photos
   - 'sections.b1ebda07-9a73-42e0-8854-71df2c50c666:read' # Features
   - 'volumes.f3a736bb-1374-467e-8998-37fe526fece9:read' # Feature images
+  - 'volumes.15162d94-0836-4856-aad7-ea389ffc691c:read' # Readwise covers

@@ -99,7 +99,7 @@ claude mcp add --scope local craft -- sh -c 'cd ~/Sites/scottgruber.me/cms && ex
 | Command | What it does |
 |---|---|
 | `notebook/sync` | Every sync |
-| `notebook/sync/readwise` | Every Readwise book → Books, *Publish* on only if tagged `publish` (articles only when tagged); highlights and Readwise cover refreshed every run |
+| `notebook/sync/readwise` | Every Readwise book → Books, *Publish* on only if tagged `publish` (articles only when tagged); highlights and Readwise cover refreshed every run; the cover is downloaded into the Readwise covers volume when its URL changes |
 | `notebook/sync/strava` | Outdoor rides since `--since` → Rides; year, distance, climb and route only. `--fixture=storage/<file>.json` uses a saved activity list |
 | `notebook/import/shelves` | One time: the original shelves |
 | `notebook/import/books` | One time: `import/library-books.csv` (paper books) |
@@ -116,10 +116,11 @@ Created by `migrations/m261128_120000_library_model.php`; the result is in `conf
 
 - **Shelves** (Structure): title, slug, `zh`, `aliases`, `intro`. Drag order = shelf order.
 - **Authors** (Channel): title, `sortName`.
-- **Books** (Channel): `bookAuthors`, `shelf`, `shelfOrder`, `readingStatus`, `finishedYear`, `cover`, `note`, `bookUrl`, `publish`; on the Readwise tab, `readwiseId`, `isbn`, `readwiseCover`, `highlights`.
+- **Books** (Channel): `bookAuthors`, `shelf`, `shelfOrder`, `readingStatus`, `finishedYear`, `cover`, `note`, `bookUrl`, `publish`; on the Readwise tab, `readwiseId`, `isbn`, `readwiseCover`, `readwiseCoverImage` (the local copy, and the books' thumbnail), `highlights`.
 - **Rides** (Channel): `featured`, `rideTitle`, `caption`, `photos`; on the Strava tab, `stravaId`, `sportType`, `rideYear`, `distanceMeters`, `climbMeters`, `polyline`. Created by `migrations/m261128_130000_rides_model.php`.
 - **Features** (Channel): `lede`, `layoutBlocks` (Matrix: `textBlock`, `imageBlock`, `pullquoteBlock`, `numeralBlock`, `spacerBlock`, `galleryBlock`), `postTopics`, `marginNote`, `isDraft`, `accentColor`, `layoutVariant`, `stylesheet`. Created by `migrations/m261128_140000_features_model.php`. Eleventy renders each block type with `src/_includes/blocks/<handle>.html`; add a partial when you add a block type.
 - **Covers** volume: `web/uploads/covers/`, tracked in git so builds work anywhere.
+- **Readwise covers** volume: `web/uploads/readwise-covers/`, gitignored. The sync fills it and can fill it again; without it, the build downloads the cover URLs. Created by `migrations/m261129_090000_readwise_cover_images.php`.
 - **Feature images** volume: `web/uploads/features/`, gitignored like ride photos.
 - **Ride photos** volume: `web/uploads/rides/`, gitignored (originals can carry GPS data; the site re-encodes them without metadata). Time Machine is their backup.
 

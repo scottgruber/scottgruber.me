@@ -12,3 +12,4 @@
 /web/uploads/features
 # Control panel thumbnails Craft generates next to the covers
 /web/uploads/covers/_*/
+/web/uploads/readwise-covers

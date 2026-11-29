@@ -23,8 +23,12 @@ const IS_PRODUCTION = process.env.ELEVENTY_ENV === "production";
 const NOTES_DIR = path.join(__dirname, "..", "notes");
 const CRAFT_URL = process.env.CRAFT_GRAPHQL_URL;
 const SNAPSHOT = path.join(__dirname, "..", "..", "snapshots", "craft-library.json");
-// Covers uploaded in Craft live in its Covers volume, tracked in git
+// Covers uploaded in Craft live in its Covers volume, tracked in git.
+// The sync's copies of Readwise covers live beside it, not in git; on a
+// fresh checkout they're missing and the build downloads the cover URL.
+const ROOT = path.join(__dirname, "..", "..");
 const COVERS_DIR = "cms/web/uploads/covers";
+const READWISE_COVERS_DIR = "cms/web/uploads/readwise-covers";
 
 const QUERY = `{
   shelves: entries(section: "shelves", orderBy: "lft") {
@@ -38,6 +42,7 @@ const QUERY = `{
       bookAuthors { slug title ... on author_Entry { sortName } }
       shelf { slug }
       cover { path }
+      readwiseCoverImage { path }
       bookUrl { url }
       highlights { text note location locationNumber url }
     }
@@ -82,7 +87,10 @@ function fromCraft(entry) {
     .filter((h) => h.text)
     .map((h) => ({ text: h.text, note: h.note || "", location: h.location || "", locationNumber: Number(h.locationNumber) || 0, url: h.url || "" }))
     .sort((a, b) => a.locationNumber - b.locationNumber);
-  const cover = entry.cover?.[0]?.path ? `file:${COVERS_DIR}/${entry.cover[0].path}` : (entry.readwiseCover || "");
+  const local = entry.readwiseCoverImage?.[0]?.path ? `${READWISE_COVERS_DIR}/${entry.readwiseCoverImage[0].path}` : "";
+  const cover = entry.cover?.[0]?.path ? `file:${COVERS_DIR}/${entry.cover[0].path}`
+    : local && fs.existsSync(path.join(ROOT, local)) ? `file:${local}`
+    : (entry.readwiseCover || "");
   const book = {
     slug: entry.slug,
     title: entry.title,

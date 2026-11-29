@@ -1,4 +1,4 @@
-dateModified: 1795900802
+dateModified: 1795921740
 email:
   fromEmail: scott@sg-notebook-cms.ddev.site
   fromName: 'Scott Gruber notebook'
@@ -18,6 +18,13 @@ fs:
       path: '@webroot/uploads/features'
     type: craft\fs\Local
     url: '@web/uploads/features'
+  readwiseCovers:
+    hasUrls: true
+    name: 'Readwise covers'
+    settings:
+      path: '@webroot/uploads/readwise-covers'
+    type: craft\fs\Local
+    url: '@web/uploads/readwise-covers'
   ridePhotos:
     hasUrls: true
     name: 'Ride photos'
@@ -46,6 +53,7 @@ meta:
     26cc7e19-bb6c-4ac3-b08d-875d0e8c50e2: Citation # Citation
     40c02064-9ee1-4880-808f-0d287132e81d: Shelf # Shelf
     40e2240e-c943-4a9a-8557-c0bc0dfab992: ISBN # ISBN
+    068b6d58-3cf5-4d28-9cdb-cd45e873dd1c: 'Readwise cover' # Readwise cover
     77fd8af6-77ea-42e8-8843-9f768aeec73c: Accent # Accent
     78e1d827-2212-4a13-957c-9dc64a17abec: Publish # Publish
     90ee564e-8247-4ea3-a293-0f8c7bd5dff2: 'Reading status' # Reading status
@@ -62,6 +70,7 @@ meta:
     4339b5ab-8a7b-484b-9de6-a89bd16423ac: 'Layout blocks' # Layout blocks
     6780bcad-7975-42df-9204-5987939b84fa: Shelves # Shelves
     6867cdfc-4a56-4a72-8f5f-cd05316ac7c0: Placement # Placement
+    15162d94-0836-4856-aad7-ea389ffc691c: 'Readwise covers' # Readwise covers
     19108b11-a985-48c3-8a5c-8034996919a7: Link # Link
     35514c89-546f-4998-b9bf-1aa9fa8b92e2: Rides # Rides
     60638fa5-6ac6-4a30-97b0-5b4697b1a502: 'Ride photos' # Ride photos

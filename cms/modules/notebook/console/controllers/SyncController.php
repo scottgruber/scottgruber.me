@@ -22,6 +22,9 @@ class SyncController extends Controller
     /** Readwise tag that brings a book into Craft. */
     private const PUBLISH_TAG = 'publish';
 
+    private int $coversFetched = 0;
+    private int $coverFailures = 0;
+
     /** Strava sport types that count as rides outdoors. */
     private const OUTDOOR = ['Ride', 'GravelRide', 'MountainBikeRide'];
 
@@ -123,7 +126,9 @@ class SyncController extends Controller
 
             // Readwise-owned: refreshed every run
             $cover = (string)($item['cover_image_url'] ?? '');
-            $entry->setFieldValue('readwiseCover', str_contains($cover, 'default-book-icon') ? '' : $cover);
+            $cover = str_contains($cover, 'default-book-icon') ? '' : $cover;
+            $this->refreshCoverImage($entry, $cover, $slug);
+            $entry->setFieldValue('readwiseCover', $cover);
             $entry->setFieldValue('highlights', $this->highlightRows($item['highlights'] ?? []));
 
             if (!Craft::$app->getElements()->saveElement($entry)) {
@@ -134,6 +139,7 @@ class SyncController extends Controller
         }
 
         $this->stdout("Readwise: $created new, $linked linked, " . ($updated - $linked) . " refreshed.\n", Console::FG_GREEN);
+        $this->stdout("Covers: {$this->coversFetched} downloaded" . ($this->coverFailures ? ", {$this->coverFailures} failed (the cover URL is still used)" : '') . ".\n", Console::FG_GREEN);
         foreach ($ambiguous as $title) {
             $this->stdout("  More than one unlinked book could be “{$title}”. Set its Readwise ID by hand.\n", Console::FG_YELLOW);
         }
@@ -328,6 +334,29 @@ class SyncController extends Controller
             && !preg_match('#(amazon|kindle|readwise)\.#', $item['source_url'])) {
             $entry->setFieldValue('bookUrl', ['type' => 'url', 'value' => $item['source_url']]);
         }
+    }
+
+    /**
+     * Keeps a local copy of the Readwise cover in the Readwise covers volume
+     * (not in git). Downloads only when there's no copy yet or the URL
+     * changed; if a download fails, the old copy stays.
+     */
+    private function refreshCoverImage(Entry $entry, string $url, string $slug): void
+    {
+        $current = $entry->id ? $entry->getFieldValue('readwiseCoverImage')->status(null)->one() : null;
+        if ($url === '' || ($current && (string)$entry->getFieldValue('readwiseCover') === $url)) {
+            return;
+        }
+        $id = Library::importCover($url, $entry->slug ?: $slug, 'readwiseCovers');
+        if (!$id) {
+            $this->coverFailures++;
+            return;
+        }
+        if ($current) {
+            Craft::$app->getElements()->deleteElement($current, true);
+        }
+        $entry->setFieldValue('readwiseCoverImage', [$id]);
+        $this->coversFetched++;
     }
 
     private function highlightRows(array $highlights): array

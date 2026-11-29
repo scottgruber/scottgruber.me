@@ -251,6 +251,23 @@ fieldLayouts:
             editCondition: null
             elementCondition: null
             elementEditCondition: null
+            fieldUid: 068b6d58-3cf5-4d28-9cdb-cd45e873dd1c # Readwise cover
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: fb888a42-50d6-4d5a-8355-03259c83bf64
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
             fieldUid: fd65379d-b2f3-44ee-a6f9-b7098d31af1d # Highlights
             handle: null
             instructions: null
@@ -266,7 +283,7 @@ fieldLayouts:
         name: Readwise
         uid: 40e6d4ef-4707-4252-82b8-afb9683ac29c
         userCondition: null
-    thumbFieldKey: null
+    thumbFieldKey: 'layoutElement:fb888a42-50d6-4d5a-8355-03259c83bf64'
 handle: book
 hasTitleField: true
 icon: null

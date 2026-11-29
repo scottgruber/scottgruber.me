@@ -52,7 +52,7 @@ Personal site on Eleventy 3, built from Andy Clarke's "Eleventy in a Box" boiler
 - A book with no `readwiseId` isn't linked to Readwise (a paper book). If the same book later appears in Readwise, the sync links it (ASIN = ISBN, or the same title slug) instead of duplicating it.
 - Book slugs are title-based and must not change: they're the `/library/<slug>/` URLs. ISBN is an optional field, never a URL.
 - `src/_data/library.js` reads Craft (or `snapshots/craft-library.json`) and builds three views: by topic (`/library/`), by author (`/library/authors/`), by year read (`/library/years/`, from `finishedYear`). On a shelf, books with a shelf order come first, lowest first; the rest follow by title.
-- Covers uploaded in Craft live in `cms/web/uploads/covers/` (tracked) and reach the `cover` shortcode as `file:cms/web/uploads/covers/…`. Readwise covers are downloaded at build time. Either way they're served from this site.
+- Covers uploaded in Craft live in `cms/web/uploads/covers/` (tracked) and reach the `cover` shortcode as `file:cms/web/uploads/covers/…`. The sync also downloads each Readwise cover into `cms/web/uploads/readwise-covers/` (gitignored, about 57 MB; field `readwiseCoverImage`, the books' thumbnail in the control panel), only when the URL changes. Order of preference: uploaded cover, then that local copy, then the cover URL, which the build downloads (a fresh checkout has no local copies). Either way they're served from this site.
 - With no Craft and no snapshot, dev builds use the sample exports in `src/notes/` and show a "Sample data" notice.
 
 ## Practice
