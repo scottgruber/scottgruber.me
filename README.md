@@ -154,7 +154,7 @@ Craft is the editing desk; Eleventy still builds every page. Craft runs only on 
 cd cms && ddev start
 ```
 
-Craft is headless, so its home page (https://sg-notebook-cms.ddev.site/) answers with a 404. That's expected. The two addresses that matter:
+Craft is headless and has no front end, so https://sg-notebook-cms.ddev.site/ redirects to the control panel. The two addresses that matter:
 
 - Control panel: https://sg-notebook-cms.ddev.site/admin. It sends you to the login page, which is right.
 - GraphQL API: https://sg-notebook-cms.ddev.site/api. It answers queries; Eleventy reads it here.

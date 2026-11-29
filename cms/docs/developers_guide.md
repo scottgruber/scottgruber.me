@@ -6,7 +6,7 @@ Craft 5, headless, behind scottgruber.me. Craft holds the content you edit; Elev
 
 - DDEV project `sg-notebook-cms`, matching Tahiti: nginx, PHP 8.5-FPM, MySQL 8.4.
 - `.ddev/nginx_full/nginx-site.conf` is modeled on Tahiti’s Craft vhosts (`~/Git/devops/servers/tahiti/conf/nginx/drjenniferfan.com.conf`): dotfiles 404, only `web/index.php` runs PHP, the same cache lifetimes and upload ceiling. Don’t put DDEV’s generated-file marker text anywhere in it, or DDEV overwrites it.
-- Headless mode: the control panel at `/admin` and GraphQL at `/api` (public, read only). No Twig templates.
+- Headless mode: the control panel at `/admin` and GraphQL at `/api` (public, read only). No Twig templates, so nginx redirects `/` to `/admin`.
 - `CRAFT_ENVIRONMENT=dev` in `.env` turns on dev mode and admin changes, as on the client sites.
 
 ## Start and stop
