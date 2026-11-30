@@ -55,6 +55,7 @@ function clean(subtitle) {
   let text = String(subtitle || "").replace(/\s+/g, " ").trim()
     .replace(/[,;:]?\s*(with|including) (a )?new (afterword|preface|introduction|foreword|epilogue).*$/i, "")
     .replace(/\s*\((?:[^)]*edition|[^)]*ed\.)\)$/i, "")
+    .replace(/[,;:]?\s*\(?(\d+(st|nd|rd|th)|second|third|fourth|fifth|new|revised|updated|expanded)( and (revised|updated|expanded))? (edition|ed\.?)\)?$/i, "")
     .replace(/[\s.:;,/-]+$/, "");
   if (/^(an? )?(novel|thriller|mystery|memoir|roman|novela|story|stories|poems|biography)$/i.test(text)) return "";
   return text;
