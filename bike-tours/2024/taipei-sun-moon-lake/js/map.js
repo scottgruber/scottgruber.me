@@ -9,8 +9,12 @@
 (function () {
   var BASE = window.TSML_BASEMAP;
 
+  function cssColor(name) {
+    return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  }
+
   function routeColor() {
-    return getComputedStyle(document.documentElement).getPropertyValue("--color-route").trim() || "#dc3caf";
+    return cssColor("--color-route") || "#e86a4a";
   }
 
   function initDayMap() {
@@ -39,7 +43,7 @@
       radius: 7,
       color: "#fff",
       weight: 2,
-      fillColor: "#7cffc4",
+      fillColor: cssColor("--color-theme"),
       fillOpacity: 1,
     })
       .addTo(map)
@@ -61,7 +65,7 @@
         radius: 5,
         color: "#fff",
         weight: 1.5,
-        fillColor: "#05192b",
+        fillColor: cssColor("--color-background"),
         fillOpacity: 1,
       })
         .addTo(map)

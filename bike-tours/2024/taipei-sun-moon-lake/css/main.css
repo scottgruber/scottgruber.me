@@ -1,4 +1,4 @@
-/* Taipei → Sun Moon Lake, 2023
+/* Taipei → Sun Moon Lake, 2024
    Design tokens, reset, and editorial components ported from
    ~/Sites/huandao/css/main.css (dark-navy/pink/mint bilingual theme), with
    the map/elevation/climb components ported and extended from
@@ -39,35 +39,24 @@
   --line-height-heading: 1.2;
   --line-height-heading-alt: 1;
 
-  /* Color — the 4 hues of Sanzo Wada combination #338
-     (wadacolors.com/combinations/338): deep red, gold, dark teal-green,
-     dusty mauve. Picked over Huandao's chalk pink/mint palette (and its
-     navy-black background) for a moody, post-typhoon mountain-temple feel:
-     the teal-green background reads as damp foothill forest rather than
-     night sky, gold and mauve carry legible text, and the red — too dark to
-     ever clear 4.5:1 on a dark background (2.81:1 even against near-black)
-     — is reserved for the map route line and light-text-on-red badge fills,
-     never for text drawn on the page background itself.
-     Ratios against --color-background (WCAG AA needs 4.5:1 text / 3:1
-     large-text & UI):
-       text (cream) on background   14.71:1
-       theme (gold) on background    9.88:1
-       text-muted (60% cream) on bg   6.4:1ish (alpha-blended, see below)
-       route (red) on background     2.54:1 — map line only, not UI/text
-       cream text on red fill        5.80:1 — safe for badges/buttons */
-  --color-background: #001f1a;
+  /* Color — "lake at dusk": deep lake navy, water teal for links and
+     controls, dusk apricot for secondary emphasis, and a vermilion route line.
+     Contrast (WCAG AA needs 4.5:1 text, 3:1 large text and graphics):
+       text on background             15.0:1
+       text on surface                12.4:1
+       theme (teal) on background      9.5:1
+       title (apricot) on background   8.6:1
+       route on a white map tile       3.2:1 — a line, never body text */
+  --color-background: #0f1e2e;
   --color-base: #000;
-  --color-border: #ad242f;
-  --color-theme: #f9b900; /* gold, wadacolors.com/combinations/338 */
-  --color-title: #c7b0b8; /* dusty mauve — secondary emphasis, hover state */
-  /* Deep red — reserved for the map route line and fills under light text
-     (badges/buttons). Never used as text color on the page background:
-     only 2.54:1 there, well under the 4.5:1 body-text minimum. */
-  --color-route: #ad242f;
-  --color-surface: #00473d;
-  --color-surface-border: rgba(199, 176, 184, 0.35);
-  --color-text-default: #f2ecdd;
-  --color-text-muted: rgba(242, 236, 221, 0.65);
+  --color-border: #e86a4a;
+  --color-theme: #7fd1c4; /* water teal */
+  --color-title: #f2a97e; /* dusk apricot — secondary emphasis, hover state */
+  --color-route: #e86a4a;
+  --color-surface: #1a2e42;
+  --color-surface-border: rgba(127, 209, 196, 0.28);
+  --color-text-default: #eef3f1;
+  --color-text-muted: rgba(238, 243, 241, 0.68);
   --color-text-link: var(--color-theme);
   --color-text-link-hover: var(--color-title);
   --color-text-link-underline: var(--color-text-link);
